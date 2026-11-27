@@ -1,0 +1,88 @@
+"""Chat-agent tools (agentic tool calling). Every number comes from the ledger (SQL).
+
+TOOL_SPECS is the Anthropic tool-calling schema; dispatch() executes a tool call
+deterministically. The LLM only chooses a tool + arguments and phrases the result.
+"""
+from __future__ import annotations
+
+import sqlite3
+from datetime import date
+from decimal import Decimal
+
+from . import ledger, retrieval
+
+TOOL_SPECS = [
+    {"name": "get_balance",
+     "description": "Exact outstanding balance and ageing buckets for one customer.",
+     "input_schema": {"type": "object",
+                      "properties": {"customer": {"type": "string"}}, "required": ["customer"]}},
+    {"name": "list_overdue",
+     "description": "Overdue invoices sorted by days overdue.",
+     "input_schema": {"type": "object",
+                      "properties": {"min_days": {"type": "integer", "default": 1}}}},
+    {"name": "search_invoices",
+     "description": "Fuzzy lookup of invoices by free text (items, supplier, customer).",
+     "input_schema": {"type": "object",
+                      "properties": {"query": {"type": "string"}}, "required": ["query"]}},
+    {"name": "record_payment",
+     "description": "Record a payment against an invoice. Requires user confirmation.",
+     "input_schema": {"type": "object",
+                      "properties": {"invoice_id": {"type": "integer"}, "amount": {"type": "string"},
+                                     "confirmed": {"type": "boolean"}},
+                      "required": ["invoice_id", "amount", "confirmed"]}},
+]
+
+
+def _jsonable(o):
+    if isinstance(o, Decimal):
+        return str(o)
+    if isinstance(o, dict):
+        return {k: _jsonable(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [_jsonable(v) for v in o]
+    return o
+
+
+def dispatch(con: sqlite3.Connection, name: str, args: dict, today: date | None = None) -> dict:
+    today = today or date.today()
+    if name == "get_balance":
+        cid = ledger.resolve_customer(con, args["customer"], create=False)
+        if cid is None:
+            return {"error": "customer_not_found", "customer": args["customer"]}
+        return _jsonable(ledger.customer_balance(con, cid, today))
+    if name == "list_overdue":
+        return _jsonable({"overdue": ledger.overdue_invoices(con, today, int(args.get("min_days", 1)))})
+    if name == "search_invoices":
+        return {"results": retrieval.search(con, args["query"])}
+    if name == "record_payment":
+        if not args.get("confirmed"):
+            return {"error": "confirmation_required"}
+        ledger.record_payment(con, int(args["invoice_id"]), Decimal(args["amount"]), today)
+        return {"ok": True,
+                "outstanding": str(ledger.invoice_outstanding(con, int(args["invoice_id"])))}
+    return {"error": f"unknown_tool:{name}"}
+
+
+def chat_turn(con: sqlite3.Connection, question: str, today: date | None = None,
+              model: str | None = None) -> str:
+    """One agent loop. LLM picks tools; code executes; LLM phrases the exact result."""
+    import json
+    import anthropic
+    client = anthropic.Anthropic()
+    model = model or "claude-sonnet-5-5"
+    msgs = [{"role": "user", "content": question}]
+    system = ("You are KhataAgent. Never compute or estimate money yourself; always call a tool "
+              "and quote its numbers exactly. Ask for confirmation before recording payments.")
+    for _ in range(5):
+        r = client.messages.create(model=model, max_tokens=800, system=system,
+                                   tools=TOOL_SPECS, messages=msgs)
+        if r.stop_reason != "tool_use":
+            return "".join(b.text for b in r.content if b.type == "text")
+        msgs.append({"role": "assistant", "content": r.content})
+        results = []
+        for b in r.content:
+            if b.type == "tool_use":
+                results.append({"type": "tool_result", "tool_use_id": b.id,
+                                "content": json.dumps(dispatch(con, b.name, b.input, today))})
+        msgs.append({"role": "user", "content": results})
+    return "Sorry, I could not complete that request."

@@ -1,0 +1,51 @@
+"""Run extraction systems on held-out invoices and write a results JSON.
+
+Usage:
+  python -m eval.run_extraction --images data/images --labels data/test/labels \
+      --systems vlm ocr_llm ocr_rules --out results/extraction.json
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from app.extractor import SYSTEMS
+from eval.metrics import load_gold, score_system
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--images", required=True)
+    ap.add_argument("--labels", required=True)
+    ap.add_argument("--systems", nargs="+", default=["vlm", "ocr_llm", "ocr_rules"])
+    ap.add_argument("--out", default="results/extraction.json")
+    a = ap.parse_args()
+
+    gold = load_gold(a.labels)
+    images = {p.stem: p for p in Path(a.images).iterdir()
+              if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}}
+    stems = sorted(set(gold) & set(images))
+    if len(stems) < 50:
+        print(f"WARNING: only {len(stems)} labelled test invoices; rubric D1 needs >= 50")
+
+    report = {}
+    for name in a.systems:
+        fn = SYSTEMS[name]
+        results = []
+        for s in stems:
+            pred, info = fn(str(images[s]))
+            results.append({"file": s, "pred": pred, "info": info})
+            print(f"{name} {s} {'ok' if pred else 'FAIL'} {info.latency_s:.1f}s")
+        report[name] = score_system(results, gold)
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(json.dumps(report, indent=2, default=str))
+    for name, r in report.items():
+        print(name, {k: round(v, 3) if isinstance(v, float) else v
+                     for k, v in r.items() if k in ("schema_valid_rate", "macro_field_accuracy",
+                                                    "line_item_f1", "latency_p50_s",
+                                                    "cost_per_invoice_usd")})
+
+
+if __name__ == "__main__":
+    main()

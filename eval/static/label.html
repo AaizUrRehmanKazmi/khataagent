@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice labelling</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1b1f24; --muted:#657080; --line:#dde2e8; --accent:#1f6f5c; --accent-ink:#fff; --bad:#b3261e; --warn:#b4540a; --ok:#1f7a3f; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14171a; --card:#1c2024; --ink:#e8ebee; --muted:#9aa5b1; --line:#2c3238; --accent:#4fb89b; --accent-ink:#0b1512; --bad:#f08a82; --warn:#e0a060; --ok:#6fcf8f; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); height:100vh; display:grid; grid-template-rows:auto 1fr; }
+  header { padding:8px 14px; background:var(--card); border-bottom:1px solid var(--line); display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  header b { font-size:15px; }
+  .muted { color:var(--muted); font-size:12.5px; }
+  .layout { display:grid; grid-template-columns:200px minmax(0,1.3fr) minmax(360px,1fr); min-height:0; }
+  .side, .viewer, .form { overflow:auto; min-height:0; }
+  .side { background:var(--card); border-right:1px solid var(--line); }
+  .side button { display:flex; width:100%; justify-content:space-between; gap:6px; text-align:left; padding:7px 10px; background:none; border:0; border-bottom:1px solid var(--line); color:var(--ink); cursor:pointer; font:inherit; font-size:12.5px; }
+  .side button.cur { background:var(--bg); font-weight:600; }
+  .dot { width:9px; height:9px; border-radius:50%; margin-top:5px; border:1px solid var(--muted); flex:none; }
+  .dot.done { background:var(--ok); border-color:var(--ok); }
+  .viewer { padding:10px; }
+  .vtools { position:sticky; top:0; display:flex; gap:6px; margin-bottom:8px; z-index:1; }
+  .vtools button, .btn { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:6px; padding:5px 11px; cursor:pointer; font:inherit; }
+  .btn.primary { background:var(--accent); color:var(--accent-ink); border-color:var(--accent); }
+  .btn.danger { color:var(--bad); }
+  .imgwrap { overflow:auto; border:1px solid var(--line); background:#888; }
+  .imgwrap img { display:block; transform-origin:top left; max-width:none; }
+  .form { padding:12px 14px; background:var(--card); border-left:1px solid var(--line); }
+  label { display:block; font-size:12px; color:var(--muted); margin:8px 0 2px; }
+  input[type=text], input[type=date], textarea { width:100%; font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:5px 7px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .three { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+  table { width:100%; border-collapse:collapse; margin-top:6px; }
+  td { padding:2px 2px; } td input { padding:4px 5px; }
+  .banner { padding:7px 10px; border-radius:6px; margin:8px 0; font-size:12.5px; border:1px solid var(--warn); color:var(--warn); }
+  .err { border:1px solid var(--bad); color:var(--bad); border-radius:6px; padding:7px 10px; margin:8px 0; font-size:12.5px; white-space:pre-wrap; }
+  .actions { position:sticky; bottom:0; background:var(--card); padding:10px 0; display:flex; gap:8px; flex-wrap:wrap; border-top:1px solid var(--line); margin-top:12px; }
+  .live { margin-top:8px; font-size:12.5px; }
+</style>
+</head>
+<body>
+<header><b>Invoice labelling</b><span class="muted" id="who"></span><span class="muted" id="progress"></span>
+  <span class="muted">Ctrl+Enter = save and next. Enter values exactly as printed.</span></header>
+<div class="layout">
+  <div class="side" id="side"></div>
+  <div class="viewer">
+    <div class="vtools"><button type="button" id="zout">−</button><button type="button" id="zin">+</button><button type="button" id="zfit">Fit width</button><span class="muted" id="zlabel"></span></div>
+    <div class="imgwrap" id="imgwrap"><img id="img" alt="invoice"></div>
+  </div>
+  <div class="form" id="form"></div>
+</div>
+<script>
+"use strict";
+// Server data (file names, prefilled text) is untrusted: it is only ever put in as text or input values.
+const $ = (s) => document.querySelector(s);
+function h(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") n.className = v; else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (k === "value") n.value = v ?? ""; else if (v !== false && v != null) n.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) if (kid != null) n.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  return n;
+}
+let items = [], cur = null, zoom = 1, started = 0, state = null;
+
+async function jget(u) { const r = await fetch(u); if (!r.ok) throw new Error(r.statusText); return r.json(); }
+function errText(d) {
+  if (!d) return "Request failed";
+  if (typeof d === "string") return d;
+  if (Array.isArray(d)) return d.map((e) => (e.loc || []).slice(1).join(".") + ": " + e.msg).join("\n");
+  if (d.issues) return d.issues.map((i) => "• " + i.message).join("\n") + "\n" + (d.hint || "");
+  return JSON.stringify(d);
+}
+
+async function loadItems() {
+  const d = await jget("/api/items"); items = d.items;
+  $("#who").textContent = "Annotator: " + d.annotator + (d.prefill ? "  |  PRE-FILL ON (" + d.prefill + ")" : "");
+  $("#progress").textContent = d.done + " / " + d.total + " labelled";
+  const side = $("#side"); side.replaceChildren();
+  for (const it of items) side.append(h("button", { class: it.stem === cur ? "cur" : "", onclick: () => openItem(it.stem) },
+    h("span", {}, it.stem), h("span", { title: it.split }, h("span", { class: "dot" + (it.labelled ? " done" : "") }))));
+}
+function nextUnlabelled(after) {
+  const i = items.findIndex((x) => x.stem === after);
+  const order = [...items.slice(i + 1), ...items.slice(0, i + 1)];
+  return order.find((x) => !x.labelled && x.stem !== after);
+}
+function setZoom(z) { zoom = Math.max(0.2, Math.min(4, z)); $("#img").style.transform = `scale(${zoom})`; $("#zlabel").textContent = Math.round(zoom * 100) + "%"; }
+$("#zin").onclick = () => setZoom(zoom * 1.25); $("#zout").onclick = () => setZoom(zoom / 1.25);
+$("#zfit").onclick = () => { const im = $("#img"); if (im.naturalWidth) setZoom($("#imgwrap").clientWidth / im.naturalWidth); };
+
+async function openItem(stem) {
+  cur = stem; await loadItems();
+  const d = await jget("/api/label/" + encodeURIComponent(stem));
+  state = d; started = Date.now();
+  const im = $("#img"); im.onload = () => $("#zfit").onclick(); im.src = "/api/image/" + encodeURIComponent(stem);
+  renderForm(d);
+}
+
+function field(label, id, value, type) { return h("div", {}, h("label", { for: id }, label), h("input", { type: type || "text", id, value: value ?? "" })); }
+function lineRow(li) {
+  const r = h("tr", {});
+  for (const k of ["description", "qty", "unit_price", "amount"]) r.append(h("td", { style: k === "description" ? "width:42%" : "" }, h("input", { type: "text", "data-k": k, value: li?.[k] ?? "" })));
+  r.append(h("td", {}, h("button", { type: "button", class: "btn danger", title: "Remove line", onclick: () => { r.remove(); live(); } }, "×")));
+  return r;
+}
+function renderForm(d) {
+  const L = d.label, f = $("#form"); f.replaceChildren();
+  if (d.source.startsWith("prefill")) f.append(h("div", { class: "banner" }, "Pre-filled by " + d.source.slice(8) + ". It can be wrong and anchors you: check EVERY field against the image. Your report must disclose this."));
+  if (d.source === "saved") f.append(h("div", { class: "muted" }, "Already saved by " + (d.meta?.annotator || "?") + ". Saving again overwrites it."));
+  f.append(h("div", { class: "two" }, field("Supplier", "supplier", L.supplier.name), field("Supplier tax ID (optional)", "supplier_tax", L.supplier.tax_id)),
+    h("div", { class: "two" }, field("Customer", "customer", L.customer.name), field("Customer tax ID (optional)", "customer_tax", L.customer.tax_id)),
+    h("div", { class: "three" }, field("Invoice no.", "invoice_no", L.invoice_no), field("Issue date", "issue_date", L.issue_date, "date"), field("Due date (blank if none)", "due_date", L.due_date, "date")),
+    h("div", { class: "three" }, field("Subtotal", "subtotal", L.subtotal), field("Tax", "tax", L.tax), field("Total", "total", L.total)),
+    field("Currency", "currency", L.currency),
+    h("label", {}, "Line items (description, qty, unit price, amount)"));
+  const tb = h("tbody", {}); (L.line_items || []).forEach((li) => tb.append(lineRow(li))); tb.id = "lines";
+  f.append(h("table", {}, tb), h("button", { type: "button", class: "btn", onclick: () => { tb.append(lineRow()); } }, "+ line"),
+    h("div", { class: "live", id: "live" }),
+    h("label", {}, h("input", { type: "checkbox", id: "inconsistent" }), " Printed inconsistent (the invoice's own numbers don't add up; record them as printed)"),
+    h("label", { for: "notes" }, "Notes (blurry, handwritten, odd layout…)"), h("textarea", { id: "notes", rows: "2" }),
+    h("div", { id: "err" }),
+    h("div", { class: "actions" },
+      h("button", { type: "button", class: "btn primary", onclick: save }, "Save and next"),
+      h("button", { type: "button", class: "btn", onclick: () => { const n = nextUnlabelled(cur); if (n) openItem(n.stem); } }, "Skip")));
+  if (d.meta) { $("#inconsistent").checked = !!d.meta.printed_inconsistent; $("#notes").value = d.meta.notes || ""; }
+  f.oninput = live; live();
+}
+const val = (id) => $("#" + id).value.trim();
+const orNull = (s) => (s === "" ? null : s);
+function collect() {
+  const lines = [...document.querySelectorAll("#lines tr")].map((tr) => { const o = {}; tr.querySelectorAll("input").forEach((i) => o[i.dataset.k] = i.value.trim()); return o; })
+    .filter((o) => Object.values(o).some((v) => v !== ""));
+  for (const o of lines) if (o.qty === "") o.qty = "1";
+  return { supplier: { name: val("supplier"), tax_id: orNull(val("supplier_tax")) }, customer: { name: val("customer"), tax_id: orNull(val("customer_tax")) },
+    invoice_no: val("invoice_no"), issue_date: val("issue_date"), due_date: orNull(val("due_date")), line_items: lines,
+    subtotal: val("subtotal"), tax: val("tax") || "0", total: val("total"), currency: val("currency") || "PKR" };
+}
+function live() {   // convenience check only; the server is the authority
+  const c = collect(), n = (x) => { const v = parseFloat(String(x).replace(/,/g, "")); return isNaN(v) ? null : v; };
+  const msgs = []; const sum = c.line_items.reduce((a, l) => a + (n(l.amount) ?? 0), 0);
+  if (c.line_items.length && n(c.subtotal) != null && Math.abs(sum - n(c.subtotal)) > 0.01) msgs.push(`lines sum to ${sum.toFixed(2)}, subtotal says ${c.subtotal}`);
+  if (n(c.subtotal) != null && n(c.total) != null && Math.abs(n(c.subtotal) + (n(c.tax) ?? 0) - n(c.total)) > 0.01) msgs.push(`subtotal + tax ≠ total`);
+  const el = $("#live"); if (el) { el.textContent = msgs.length ? "Check: " + msgs.join("; ") : "Totals add up."; el.style.color = msgs.length ? "var(--warn)" : "var(--ok)"; }
+}
+async function save() {
+  const err = $("#err"); err.replaceChildren();
+  const body = { label: collect(), printed_inconsistent: $("#inconsistent").checked, notes: $("#notes").value, seconds: (Date.now() - started) / 1000 };
+  const r = await fetch("/api/label/" + encodeURIComponent(cur), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => null);
+  if (!r.ok) { err.append(h("div", { class: "err" }, errText(j && j.detail))); return; }
+  await loadItems(); const n = nextUnlabelled(cur);
+  if (n) openItem(n.stem); else { $("#form").replaceChildren(h("p", {}, "All invoices are labelled. Nice.")); }
+}
+document.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && cur) { e.preventDefault(); save(); } });
+(async () => { await loadItems(); const first = items.find((x) => !x.labelled) || items[0]; if (first) openItem(first.stem); else $("#form").append(h("p", {}, "No images found in the folder.")); })();
+</script>
+</body>
+</html>

@@ -1,0 +1,561 @@
+[
+  {
+    "type": "overdue_min",
+    "q": "What is the total outstanding on invoices overdue 30+ days?",
+    "tool": "list_overdue",
+    "args": {
+      "min_days": 30
+    },
+    "gold": "2148679.70"
+  },
+  {
+    "type": "overdue_min",
+    "q": "What is the total outstanding on invoices overdue 60+ days?",
+    "tool": "list_overdue",
+    "args": {
+      "min_days": 60
+    },
+    "gold": "1497968.70"
+  },
+  {
+    "type": "balance_ageing",
+    "q": "How much of Khan Enterprises's balance is 90+ days overdue?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Khan Enterprises"
+    },
+    "bucket": "90+",
+    "gold": "0"
+  },
+  {
+    "type": "balance_ageing",
+    "q": "How much of Bismillah Store's balance is 90+ days overdue?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Bismillah Store"
+    },
+    "bucket": "90+",
+    "gold": "327509.00"
+  },
+  {
+    "type": "overdue_count",
+    "q": "How many invoices are overdue by at least 1 days?",
+    "tool": "list_overdue",
+    "args": {
+      "min_days": 1
+    },
+    "gold": "35"
+  },
+  {
+    "type": "balance",
+    "q": "How much does Metro Electric owe me?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Metro Electric"
+    },
+    "gold": "133576.00"
+  },
+  {
+    "type": "overdue_min",
+    "q": "What is the total outstanding on invoices overdue 60+ days?",
+    "tool": "list_overdue",
+    "args": {
+      "min_days": 60
+    },
+    "gold": "1497968.70"
+  },
+  {
+    "type": "balance_ageing",
+    "q": "How much of Metro Electric's balance is 1-30 days overdue?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Metro Electric"
+    },
+    "bucket": "1-30",
+    "gold": "133576.00"
+  },
+  {
+    "type": "balance",
+    "q": "How much does Ali Traders owe me?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Ali Traders"
+    },
+    "gold": "605222.00"
+  },
+  {
+    "type": "balance",
+    "q": "How much does Noor Hardware owe me?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Noor Hardware"
+    },
+    "gold": "622007.50"
+  },
+  {
+    "type": "balance_ageing",
+    "q": "How much of Metro Electric's balance is 1-30 days overdue?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Metro Electric"
+    },
+    "bucket": "1-30",
+    "gold": "133576.00"
+  },
+  {
+    "type": "overdue_min",
+    "q": "What is the total outstanding on invoices overdue 30+ days?",
+    "tool": "list_overdue",
+    "args": {
+      "min_days": 30
+    },
+    "gold": "2148679.70"
+  },
+  {
+    "type": "balance_ageing",
+    "q": "How much of Lahore Tiles's balance is 31-60 days overdue?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Lahore Tiles"
+    },
+    "bucket": "31-60",
+    "gold": "133812.00"
+  },
+  {
+    "type": "overdue_count",
+    "q": "How many invoices are overdue by at least 1 days?",
+    "tool": "list_overdue",
+    "args": {
+      "min_days": 1
+    },
+    "gold": "35"
+  },
+  {
+    "type": "balance",
+    "q": "How much does Green Valley Farms owe me?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Green Valley Farms"
+    },
+    "gold": "409047.00"
+  },
+  {
+    "type": "overdue_count",
+    "q": "How many invoices are overdue by at least 60 days?",
+    "tool": "list_overdue",
+    "args": {
+      "min_days": 60
+    },
+    "gold": "15"
+  },
+  {
+    "type": "balance",
+    "q": "How much does Zeeshan Foods owe me?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Zeeshan Foods"
+    },
+    "gold": "96010.70"
+  },
+  {
+    "type": "overdue_count",
+    "q": "How many invoices are overdue by at least 60 days?",
+    "tool": "list_overdue",
+    "args": {
+      "min_days": 60
+    },
+    "gold": "15"
+  },
+  {
+    "type": "overdue_count",
+    "q": "How many invoices are overdue by at least 1 days?",
+    "tool": "list_overdue",
+    "args": {
+      "min_days": 1
+    },
+    "gold": "35"
+  },
+  {
+    "type": "balance",
+    "q": "How much does Pak Steel owe me?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Pak Steel"
+    },
+    "gold": "600974.00"
+  },
+  {
+    "type": "balance",
+    "q": "How much does Zeeshan Foods owe me?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Zeeshan Foods"
+    },
+    "gold": "96010.70"
+  },
+  {
+    "type": "overdue_min",
+    "q": "What is the total outstanding on invoices overdue 1+ days?",
+    "tool": "list_overdue",
+    "args": {
+      "min_days": 1
+    },
+    "gold": "3301958.60"
+  },
+  {
+    "type": "balance",
+    "q": "How much does Noor Hardware owe me?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Noor Hardware"
+    },
+    "gold": "622007.50"
+  },
+  {
+    "type": "balance_ageing",
+    "q": "How much of Ali Traders's balance is 90+ days overdue?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Ali Traders"
+    },
+    "bucket": "90+",
+    "gold": "119357.00"
+  },
+  {
+    "type": "overdue_min",
+    "q": "What is the total outstanding on invoices overdue 30+ days?",
+    "tool": "list_overdue",
+    "args": {
+      "min_days": 30
+    },
+    "gold": "2148679.70"
+  },
+  {
+    "type": "balance",
+    "q": "How much does Metro Electric owe me?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Metro Electric"
+    },
+    "gold": "133576.00"
+  },
+  {
+    "type": "balance_ageing",
+    "q": "How much of Zeeshan Foods's balance is 61-90 days overdue?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Zeeshan Foods"
+    },
+    "bucket": "61-90",
+    "gold": "0"
+  },
+  {
+    "type": "balance",
+    "q": "How much does Zeeshan Foods owe me?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Zeeshan Foods"
+    },
+    "gold": "96010.70"
+  },
+  {
+    "type": "overdue_count",
+    "q": "How many invoices are overdue by at least 30 days?",
+    "tool": "list_overdue",
+    "args": {
+      "min_days": 30
+    },
+    "gold": "24"
+  },
+  {
+    "type": "balance",
+    "q": "How much does Khan Enterprises owe me?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Khan Enterprises"
+    },
+    "gold": "367841.40"
+  },
+  {
+    "type": "balance_ageing",
+    "q": "How much of Bismillah Store's balance is 1-30 days overdue?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Bismillah Store"
+    },
+    "bucket": "1-30",
+    "gold": "176882.00"
+  },
+  {
+    "type": "balance",
+    "q": "How much does Green Valley Farms owe me?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Green Valley Farms"
+    },
+    "gold": "409047.00"
+  },
+  {
+    "type": "overdue_min",
+    "q": "What is the total outstanding on invoices overdue 60+ days?",
+    "tool": "list_overdue",
+    "args": {
+      "min_days": 60
+    },
+    "gold": "1497968.70"
+  },
+  {
+    "type": "balance_ageing",
+    "q": "How much of Green Valley Farms's balance is 31-60 days overdue?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Green Valley Farms"
+    },
+    "bucket": "31-60",
+    "gold": "0"
+  },
+  {
+    "type": "balance_ageing",
+    "q": "How much of Pak Steel's balance is 90+ days overdue?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Pak Steel"
+    },
+    "bucket": "90+",
+    "gold": "134756.00"
+  },
+  {
+    "type": "balance",
+    "q": "How much does Pak Steel owe me?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Pak Steel"
+    },
+    "gold": "600974.00"
+  },
+  {
+    "type": "overdue_min",
+    "q": "What is the total outstanding on invoices overdue 1+ days?",
+    "tool": "list_overdue",
+    "args": {
+      "min_days": 1
+    },
+    "gold": "3301958.60"
+  },
+  {
+    "type": "overdue_count",
+    "q": "How many invoices are overdue by at least 30 days?",
+    "tool": "list_overdue",
+    "args": {
+      "min_days": 30
+    },
+    "gold": "24"
+  },
+  {
+    "type": "balance",
+    "q": "How much does Noor Hardware owe me?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Noor Hardware"
+    },
+    "gold": "622007.50"
+  },
+  {
+    "type": "balance_ageing",
+    "q": "How much of Pak Steel's balance is 1-30 days overdue?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Pak Steel"
+    },
+    "bucket": "1-30",
+    "gold": "128325.00"
+  },
+  {
+    "type": "balance",
+    "q": "How much does Khan Enterprises owe me?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Khan Enterprises"
+    },
+    "gold": "367841.40"
+  },
+  {
+    "type": "balance_ageing",
+    "q": "How much of Green Valley Farms's balance is 61-90 days overdue?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Green Valley Farms"
+    },
+    "bucket": "61-90",
+    "gold": "241900.00"
+  },
+  {
+    "type": "balance",
+    "q": "How much does Metro Electric owe me?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Metro Electric"
+    },
+    "gold": "133576.00"
+  },
+  {
+    "type": "overdue_count",
+    "q": "How many invoices are overdue by at least 30 days?",
+    "tool": "list_overdue",
+    "args": {
+      "min_days": 30
+    },
+    "gold": "24"
+  },
+  {
+    "type": "balance",
+    "q": "How much does Bismillah Store owe me?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Bismillah Store"
+    },
+    "gold": "597032.80"
+  },
+  {
+    "type": "balance",
+    "q": "How much does Noor Hardware owe me?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Noor Hardware"
+    },
+    "gold": "622007.50"
+  },
+  {
+    "type": "balance_ageing",
+    "q": "How much of Ali Traders's balance is 61-90 days overdue?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Ali Traders"
+    },
+    "bucket": "61-90",
+    "gold": "0"
+  },
+  {
+    "type": "overdue_count",
+    "q": "How many invoices are overdue by at least 30 days?",
+    "tool": "list_overdue",
+    "args": {
+      "min_days": 30
+    },
+    "gold": "24"
+  },
+  {
+    "type": "balance_ageing",
+    "q": "How much of Metro Electric's balance is 90+ days overdue?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Metro Electric"
+    },
+    "bucket": "90+",
+    "gold": "0"
+  },
+  {
+    "type": "balance_ageing",
+    "q": "How much of Pak Steel's balance is 31-60 days overdue?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Pak Steel"
+    },
+    "bucket": "31-60",
+    "gold": "185614.00"
+  },
+  {
+    "type": "balance_ageing",
+    "q": "How much of Zeeshan Foods's balance is 31-60 days overdue?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Zeeshan Foods"
+    },
+    "bucket": "31-60",
+    "gold": "0"
+  },
+  {
+    "type": "balance_ageing",
+    "q": "How much of Noor Hardware's balance is 31-60 days overdue?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Noor Hardware"
+    },
+    "bucket": "31-60",
+    "gold": "0"
+  },
+  {
+    "type": "balance_ageing",
+    "q": "How much of Pak Steel's balance is 90+ days overdue?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Pak Steel"
+    },
+    "bucket": "90+",
+    "gold": "134756.00"
+  },
+  {
+    "type": "balance",
+    "q": "How much does Pak Steel owe me?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Pak Steel"
+    },
+    "gold": "600974.00"
+  },
+  {
+    "type": "balance",
+    "q": "How much does Bismillah Store owe me?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Bismillah Store"
+    },
+    "gold": "597032.80"
+  },
+  {
+    "type": "balance",
+    "q": "How much does Ali Traders owe me?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Ali Traders"
+    },
+    "gold": "605222.00"
+  },
+  {
+    "type": "overdue_count",
+    "q": "How many invoices are overdue by at least 60 days?",
+    "tool": "list_overdue",
+    "args": {
+      "min_days": 60
+    },
+    "gold": "15"
+  },
+  {
+    "type": "overdue_min",
+    "q": "What is the total outstanding on invoices overdue 30+ days?",
+    "tool": "list_overdue",
+    "args": {
+      "min_days": 30
+    },
+    "gold": "2148679.70"
+  },
+  {
+    "type": "overdue_min",
+    "q": "What is the total outstanding on invoices overdue 60+ days?",
+    "tool": "list_overdue",
+    "args": {
+      "min_days": 60
+    },
+    "gold": "1497968.70"
+  },
+  {
+    "type": "balance_ageing",
+    "q": "How much of Bismillah Store's balance is 31-60 days overdue?",
+    "tool": "get_balance",
+    "args": {
+      "customer": "Bismillah Store"
+    },
+    "bucket": "31-60",
+    "gold": "19116.00"
+  }
+]

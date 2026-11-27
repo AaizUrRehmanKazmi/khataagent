@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+khata.db
+*.sqlite
+*.sqlite3
+uploads/
+
+.env
+.env.*
+
+results/extraction.json

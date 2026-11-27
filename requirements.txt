@@ -1,0 +1,12 @@
+pydantic>=2.6
+anthropic>=0.40
+pytesseract>=0.3.10
+Pillow>=10.0
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+httpx>=0.27
+numpy>=1.26
+pytest>=8.0
+# optional, for the dense/hybrid retrieval systems:
+# sentence-transformers>=3.0

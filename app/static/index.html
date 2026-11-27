@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KhataAgent</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1b1f24; --muted:#657080; --line:#e1e5ea;
+          --accent:#1f6f5c; --accent-ink:#fff; --warn:#b4540a; --bad:#b3261e; --ok:#1f7a3f; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14171a; --card:#1c2024; --ink:#e8ebee; --muted:#9aa5b1; --line:#2c3238;
+            --accent:#4fb89b; --accent-ink:#0b1512; --warn:#e0a060; --bad:#f08a82; --ok:#6fcf8f; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:14px 20px; border-bottom:1px solid var(--line); background:var(--card); display:flex; gap:16px; align-items:baseline; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:18px; }
+  header .sub { color:var(--muted); font-size:13px; }
+  nav { display:flex; gap:4px; padding:10px 20px 0; flex-wrap:wrap; }
+  nav button { background:none; border:1px solid transparent; border-bottom:none; padding:8px 14px; border-radius:8px 8px 0 0; cursor:pointer; color:var(--muted); font:inherit; }
+  nav button.active { background:var(--card); border-color:var(--line); color:var(--ink); font-weight:600; }
+  main { padding:0 20px 40px; max-width:1100px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:0 8px 8px 8px; padding:18px; }
+  h2 { margin:0 0 12px; font-size:16px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  button.btn { background:var(--accent); color:var(--accent-ink); border:0; border-radius:6px; padding:7px 14px; cursor:pointer; font:inherit; }
+  button.btn.secondary { background:none; color:var(--ink); border:1px solid var(--line); }
+  button.btn.danger { background:none; color:var(--bad); border:1px solid var(--bad); }
+  button.btn:disabled { opacity:.5; cursor:default; }
+  input, select, textarea { font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:6px 8px; }
+  textarea { width:100%; min-height:200px; font:12.5px/1.4 ui-monospace,Menlo,Consolas,monospace; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:8px 0; }
+  .muted { color:var(--muted); font-size:13px; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+  .pill.ok { color:var(--ok); border-color:var(--ok); } .pill.bad { color:var(--bad); border-color:var(--bad); } .pill.warn { color:var(--warn); border-color:var(--warn); }
+  .bars { display:grid; gap:6px; margin-top:10px; }
+  .bar { display:grid; grid-template-columns:70px 1fr 120px; gap:10px; align-items:center; font-size:13px; }
+  .bar .track { height:14px; background:var(--bg); border-radius:7px; overflow:hidden; border:1px solid var(--line); }
+  .bar .fill { height:100%; background:var(--accent); }
+  .bar.late .fill { background:var(--warn); } .bar.very .fill { background:var(--bad); }
+  .card { border:1px solid var(--line); border-radius:8px; padding:12px; margin:10px 0; }
+  .chat-log { max-height:360px; overflow:auto; margin-bottom:10px; }
+  .msg { padding:8px 12px; border-radius:8px; margin:6px 0; white-space:pre-wrap; max-width:80%; }
+  .msg.user { background:var(--accent); color:var(--accent-ink); margin-left:auto; }
+  .msg.bot { background:var(--bg); border:1px solid var(--line); }
+  #toast { position:fixed; bottom:18px; right:18px; background:var(--ink); color:var(--bg); padding:10px 14px; border-radius:8px; display:none; max-width:360px; }
+  .grid4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-bottom:14px; }
+  .stat { border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .stat b { display:block; font-size:20px; font-variant-numeric:tabular-nums; }
+</style>
+</head>
+<body>
+<header><h1>KhataAgent</h1><span class="sub">Invoice capture, ledger and payment reminders</span></header>
+<nav id="nav"></nav>
+<main><section id="view"></section></main>
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+// All text from the server (customer names, OCR output, reasons) is untrusted, so
+// everything is rendered as text nodes via h(); no markup is ever built from server data.
+const $ = (s) => document.querySelector(s);
+function h(tag, attrs, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") n.className = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) n.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) if (kid != null) n.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  return n;
+}
+async function api(path, opts) {
+  const r = await fetch(path, opts);
+  let body = null;
+  try { body = await r.json(); } catch (_) {}
+  if (!r.ok) throw new Error((body && (typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail))) || r.statusText);
+  return body;
+}
+const post = (p, data) => api(p, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data ?? {}) });
+const money = (s) => Number(s).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+let toastTimer;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(toastTimer); toastTimer = setTimeout(() => t.style.display = "none", 4000); }
+function guard(fn) { return async (...a) => { try { await fn(...a); } catch (e) { toast(e.message || String(e)); } }; }
+
+const tabs = { Ledger: ledger, Upload: upload, "Review queue": review, Reminders: remindersView, Chat: chat, Stats: stats };
+let current = "Ledger";
+function renderNav() {
+  const nav = $("#nav"); nav.replaceChildren();
+  for (const name of Object.keys(tabs))
+    nav.append(h("button", { class: name === current ? "active" : "", onclick: () => { current = name; renderNav(); show(); } }, name));
+}
+function show() { const v = $("#view"); v.replaceChildren(h("p", { class: "muted" }, "Loading…")); guard(async () => { v.replaceChildren(await tabs[current]()); })(); }
+
+// ---------- Ledger ----------
+async function ledger() {
+  const customers = await api("/customers");
+  const detail = h("div");
+  const rows = customers.map((c) => h("tr", {},
+    h("td", {}, c.name), h("td", {}, c.email || h("span", { class: "muted" }, "no email")),
+    h("td", { class: "num" }, money(c.outstanding)),
+    h("td", {}, h("button", { class: "btn secondary", onclick: guard(() => showBalance(c, detail)) }, "Ageing"))));
+  return h("div", {}, h("h2", {}, "Customer balances"),
+    customers.length ? h("table", {}, h("tr", {}, h("th", {}, "Customer"), h("th", {}, "Email"), h("th", { class: "num" }, "Outstanding"), h("th")), rows)
+                     : h("p", { class: "muted" }, "No customers yet. Upload an invoice first."),
+    detail);
+}
+async function showBalance(c, box) {
+  const b = await api(`/customers/${c.id}/balance`);
+  const max = Math.max(1, ...Object.values(b.ageing).map(Number));
+  const cls = { current: "", "1-30": "", "31-60": "late", "61-90": "late", "90+": "very" };
+  box.replaceChildren(h("h2", { style: "margin-top:18px" }, `Ageing: ${c.name}`),
+    h("div", { class: "bars" }, Object.entries(b.ageing).map(([k, v]) =>
+      h("div", { class: "bar " + cls[k] }, h("span", {}, k === "current" ? "Current" : k + " d"),
+        h("div", { class: "track" }, h("div", { class: "fill", style: `width:${(Number(v) / max) * 100}%` })),
+        h("span", { style: "text-align:right" }, money(v))))),
+    h("p", { class: "muted" }, `Outstanding total: ${money(b.outstanding)}. Computed by the ledger in code, not by the model.`));
+}
+
+// ---------- Upload ----------
+async function upload() {
+  const file = h("input", { type: "file", accept: ".png,.jpg,.jpeg,.webp" });
+  const sys = h("select", {}, h("option", { value: "vlm" }, "Vision-language model"), h("option", { value: "ocr_llm" }, "OCR + LLM (baseline)"), h("option", { value: "ocr_rules" }, "OCR + rules (baseline)"));
+  const out = h("div");
+  const btn = h("button", { class: "btn", onclick: guard(async () => {
+    if (!file.files[0]) return toast("Choose an invoice image first");
+    btn.disabled = true; out.replaceChildren(h("p", { class: "muted" }, "Extracting and validating…"));
+    try {
+      const fd = new FormData(); fd.append("file", file.files[0]);
+      const r = await api(`/invoices?system=${encodeURIComponent(sys.value)}`, { method: "POST", body: fd });
+      out.replaceChildren(r.status === "accepted"
+        ? h("p", {}, h("span", { class: "pill ok" }, "Accepted"), ` Invoice #${r.invoice_id} passed every check and was added to the ledger.`)
+        : h("div", {}, h("span", { class: "pill warn" }, "Sent to review"), h("p", {}, r.reason), h("p", { class: "muted" }, "Open the Review queue tab to correct it.")));
+    } finally { btn.disabled = false; }
+  }) }, "Upload and extract");
+  return h("div", {}, h("h2", {}, "Add an invoice"), h("div", { class: "row" }, file, sys, btn), out,
+    h("p", { class: "muted" }, "Totals, dates and line items are checked by code. Anything that fails goes to the review queue instead of the ledger."));
+}
+
+// ---------- Review queue ----------
+async function review() {
+  const items = await api("/review-queue");
+  const wrap = h("div", {}, h("h2", {}, `Needs review (${items.length})`));
+  if (!items.length) wrap.append(h("p", { class: "muted" }, "Nothing waiting."));
+  for (const it of items) {
+    let pretty = it.extracted_json;
+    try { pretty = JSON.stringify(JSON.parse(it.extracted_json), null, 2); } catch (_) {}
+    const ta = h("textarea", { spellcheck: "false" }); ta.value = pretty;
+    const msg = h("p", { class: "muted" });
+    wrap.append(h("div", { class: "card" },
+      h("div", {}, h("span", { class: "pill warn" }, it.system), " ", h("span", { class: "muted" }, `#${it.id} · ${it.created_on}`)),
+      h("p", {}, h("b", {}, "Why: "), it.reason),
+      ta, msg,
+      h("div", { class: "row" },
+        h("button", { class: "btn", onclick: guard(async () => {
+          let data; try { data = JSON.parse(ta.value); } catch (e) { return toast("That is not valid JSON"); }
+          const r = await post(`/review-queue/${it.id}/approve`, data);
+          if (r.status === "still_invalid") msg.textContent = "Still failing: " + r.issues.map((i) => i.message).join("; ");
+          else { toast("Added to the ledger"); show(); }
+        }) }, "Correct and approve"),
+        h("button", { class: "btn danger", onclick: guard(async () => { await post(`/review-queue/${it.id}/reject`); show(); }) }, "Reject"))));
+  }
+  return wrap;
+}
+
+// ---------- Reminders ----------
+async function remindersView() {
+  const [customers, pending, all] = await Promise.all([api("/customers"), api("/reminders?status=pending_approval"), api("/reminders")]);
+  const preview = h("div");
+  const run = (mode) => guard(async () => {
+    const r = await post("/reminders/run", { mode });
+    preview.replaceChildren(h("h2", { style: "margin-top:16px" }, mode === "dry_run" ? "Preview (nothing sent)" : "Result"),
+      r.length ? r.map((x) => h("div", { class: "card" }, h("div", {}, h("span", { class: "pill" }, x.status), ` ${x.customer} · invoice ${x.invoice_no} · level ${x.level}`), x.body ? h("pre", { style: "white-space:pre-wrap" }, x.body) : null))
+               : h("p", { class: "muted" }, "No overdue invoices need a reminder."));
+    if (mode !== "dry_run") show();
+  });
+  const emailRows = customers.map((c) => { const i = h("input", { type: "email", placeholder: "customer@example.com", value: c.email || "" });
+    return h("div", { class: "row" }, h("span", { style: "min-width:180px" }, c.name), i,
+      h("button", { class: "btn secondary", onclick: guard(async () => { await api(`/customers/${c.id}/email`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: i.value }) }); toast("Email saved"); }) }, "Save")); });
+  return h("div", {}, h("h2", {}, "Payment reminders"),
+    h("div", { class: "row" }, h("button", { class: "btn secondary", onclick: run("dry_run") }, "Preview"), h("button", { class: "btn", onclick: run("approval") }, "Queue for approval")),
+    preview,
+    h("h2", { style: "margin-top:20px" }, `Waiting for approval (${pending.length})`),
+    pending.length ? pending.map((p) => h("div", { class: "card" }, h("div", { class: "muted" }, `To ${p.to_addr} · invoice #${p.invoice_id} · level ${p.level}`), h("pre", { style: "white-space:pre-wrap" }, p.message),
+      h("div", { class: "row" }, h("button", { class: "btn", onclick: guard(async () => { const r = await post(`/reminders/${p.id}/approve`); toast("Reminder " + r.status); show(); }) }, "Approve and send"),
+        h("button", { class: "btn danger", onclick: guard(async () => { await post(`/reminders/${p.id}/reject`); show(); }) }, "Reject")))) : h("p", { class: "muted" }, "None."),
+    h("h2", { style: "margin-top:20px" }, "Customer emails"), emailRows,
+    h("h2", { style: "margin-top:20px" }, "History"),
+    all.length ? h("table", {}, h("tr", {}, h("th", {}, "Date"), h("th", {}, "To"), h("th", {}, "Level"), h("th", {}, "Status")),
+      all.map((r) => h("tr", {}, h("td", {}, r.sent_on), h("td", {}, r.to_addr), h("td", {}, r.level), h("td", {}, r.status)))) : h("p", { class: "muted" }, "No reminders yet."));
+}
+
+// ---------- Chat ----------
+const chatHistory = [];
+async function chat() {
+  const log = h("div", { class: "chat-log" });
+  const draw = () => log.replaceChildren(...chatHistory.map((m) => h("div", { class: "msg " + m.role }, m.text)));
+  draw();
+  const input = h("input", { type: "text", style: "flex:1;min-width:220px", placeholder: "How much does Ali Traders owe me?" });
+  const send = guard(async () => {
+    const q = input.value.trim(); if (!q) return;
+    chatHistory.push({ role: "user", text: q }); input.value = ""; draw();
+    try { const r = await post("/chat", { question: q }); chatHistory.push({ role: "bot", text: r.answer }); }
+    catch (e) { chatHistory.push({ role: "bot", text: "Sorry, the assistant is unavailable: " + e.message }); }
+    draw(); log.scrollTop = log.scrollHeight;
+  });
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
+  return h("div", {}, h("h2", {}, "Ask about balances"), log, h("div", { class: "row" }, input, h("button", { class: "btn", onclick: send }, "Send")),
+    h("p", { class: "muted" }, "Every figure comes from a ledger tool call; the model only chooses the tool and words the answer."));
+}
+
+// ---------- Stats ----------
+async function stats() {
+  const s = await api("/stats");
+  const stat = (label, val) => h("div", { class: "stat" }, h("span", { class: "muted" }, label), h("b", {}, val));
+  return h("div", {}, h("h2", {}, "Pipeline statistics"),
+    h("div", { class: "grid4" }, stat("Extraction runs", s.runs), stat("Auto-accept rate", (s.auto_accept_rate * 100).toFixed(1) + "%"), stat("Median latency", s.latency_p50_s.toFixed(2) + " s")),
+    h("table", {}, h("tr", {}, h("th", {}, "Outcome"), h("th", { class: "num" }, "Count")),
+      Object.entries(s.outcomes).map(([k, v]) => h("tr", {}, h("td", {}, k), h("td", { class: "num" }, v)))));
+}
+
+renderNav(); show();
+</script>
+</body>
+</html>
