@@ -112,8 +112,10 @@ def answer_llm_only(con, q, client=None, model: str = "claude-haiku-4-5-20251001
     import os
     import re
     if client is None:
-        import anthropic
-        client = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
+        # Anthropic by default; KHATA_LLM_PROVIDER=ollama uses the local open-source model
+        from app.llm_local import get_client, resolve_model
+        client = get_client()
+        model = resolve_model(model, model)
     context = _ledger_context(con)
     prompt = (
         f"{context}\n\n"
@@ -197,8 +199,11 @@ def main():
     ap.add_argument("--score")
     ap.add_argument("--mode", default="tools", choices=["tools", "llm_only", "agent"])
     ap.add_argument("--model", default="claude-haiku-4-5-20251001")
-    ap.add_argument("--out", help="write per-query results as JSON (agent mode)")
+    ap.add_argument("--out", help="write per-query results as JSON (agent and llm_only modes)")
+    ap.add_argument("--limit", type=int, help="score only the first N queries (quick smoke test)")
     a = ap.parse_args()
+    from app.llm_local import provider, resolve_model
+    label = f"{provider()}:{resolve_model(a.model, a.model)}"
     con = build_ledger()
     if a.build:
         qs = build_queries(con)
@@ -207,12 +212,14 @@ def main():
         print(f"wrote {len(qs)} queries")
     if a.score:
         qs = json.loads(Path(a.score).read_text())
+        if a.limit:
+            qs = qs[:a.limit]
         if a.mode == "tools":
             ok = sum(Decimal(answer_with_tools(con, q)) == Decimal(q["gold"]) for q in qs)
             print(f"tools exact-match: {ok}/{len(qs)}")
         elif a.mode == "agent":
             res = score_agent(con, qs, model=a.model)
-            print(f"agent ({a.model}) on {res['n']} queries: tool selection {res['tool_selection_acc']:.1%}, "
+            print(f"agent ({label}) on {res['n']} queries: tool selection {res['tool_selection_acc']:.1%}, "
                   f"tool arguments {res['tool_args_acc']:.1%}, answer exact-match {res['answer_exact_match']:.1%}, "
                   f"errors {res['errors']}, latency p50 {res['latency_p50_s']:.2f}s p95 {res['latency_p95_s']:.2f}s")
             for t, v in res["by_type"].items():
@@ -222,12 +229,26 @@ def main():
                 Path(a.out).write_text(json.dumps(res, indent=2))
                 print(f"wrote {a.out}")
         else:
-            ok = 0
+            import time
+            rows = []
             for q in qs:
-                pred = answer_llm_only(con, q, model=a.model)
-                if pred is not None and Decimal(pred) == Decimal(q["gold"]):
-                    ok += 1
-            print(f"llm_only exact-match: {ok}/{len(qs)}")
+                t0 = time.time()
+                try:
+                    pred, error = answer_llm_only(con, q, model=a.model), None
+                except Exception as e:
+                    pred, error = None, f"{type(e).__name__}: {e}"[:200]
+                ok = pred is not None and Decimal(pred) == Decimal(q["gold"])
+                rows.append({"type": q["type"], "q": q["q"], "gold": q["gold"], "pred": pred,
+                             "answer_ok": ok, "latency_s": round(time.time() - t0, 3), "error": error})
+            n_ok = sum(r["answer_ok"] for r in rows)
+            lat = sorted(r["latency_s"] for r in rows)
+            print(f"llm_only ({label}) exact-match: {n_ok}/{len(rows)}, errors {sum(r['error'] is not None for r in rows)}, "
+                  f"latency p50 {lat[len(lat) // 2]:.2f}s")
+            if a.out:
+                Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+                Path(a.out).write_text(json.dumps({"model": label, "n": len(rows), "answer_exact_match": n_ok / len(rows),
+                                                   "rows": rows}, indent=2))
+                print(f"wrote {a.out}")
 
 
 if __name__ == "__main__":
