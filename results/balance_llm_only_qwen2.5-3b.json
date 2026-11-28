@@ -1,0 +1,277 @@
+{
+  "model": "ollama:qwen2.5:3b",
+  "n": 30,
+  "answer_exact_match": 0.0,
+  "rows": [
+    {
+      "type": "overdue_min",
+      "q": "What is the total outstanding on invoices overdue 30+ days?",
+      "gold": "2148679.70",
+      "pred": "111111.4",
+      "answer_ok": false,
+      "latency_s": 3.379,
+      "error": null
+    },
+    {
+      "type": "overdue_min",
+      "q": "What is the total outstanding on invoices overdue 60+ days?",
+      "gold": "1497968.70",
+      "pred": "244845.0",
+      "answer_ok": false,
+      "latency_s": 3.429,
+      "error": null
+    },
+    {
+      "type": "balance_ageing",
+      "q": "How much of Khan Enterprises's balance is 90+ days overdue?",
+      "gold": "0",
+      "pred": "125929.6",
+      "answer_ok": false,
+      "latency_s": 3.958,
+      "error": null
+    },
+    {
+      "type": "balance_ageing",
+      "q": "How much of Bismillah Store's balance is 90+ days overdue?",
+      "gold": "327509.00",
+      "pred": "19116.0",
+      "answer_ok": false,
+      "latency_s": 3.309,
+      "error": null
+    },
+    {
+      "type": "overdue_count",
+      "q": "How many invoices are overdue by at least 1 days?",
+      "gold": "35",
+      "pred": "12",
+      "answer_ok": false,
+      "latency_s": 3.618,
+      "error": null
+    },
+    {
+      "type": "balance",
+      "q": "How much does Metro Electric owe me?",
+      "gold": "133576.00",
+      "pred": "30798",
+      "answer_ok": false,
+      "latency_s": 2.4,
+      "error": null
+    },
+    {
+      "type": "overdue_min",
+      "q": "What is the total outstanding on invoices overdue 60+ days?",
+      "gold": "1497968.70",
+      "pred": "123428.0",
+      "answer_ok": false,
+      "latency_s": 3.259,
+      "error": null
+    },
+    {
+      "type": "balance_ageing",
+      "q": "How much of Metro Electric's balance is 1-30 days overdue?",
+      "gold": "133576.00",
+      "pred": "59590",
+      "answer_ok": false,
+      "latency_s": 3.092,
+      "error": null
+    },
+    {
+      "type": "balance",
+      "q": "How much does Ali Traders owe me?",
+      "gold": "605222.00",
+      "pred": "135405.00",
+      "answer_ok": false,
+      "latency_s": 3.31,
+      "error": null
+    },
+    {
+      "type": "balance",
+      "q": "How much does Noor Hardware owe me?",
+      "gold": "622007.50",
+      "pred": "268804.0",
+      "answer_ok": false,
+      "latency_s": 3.049,
+      "error": null
+    },
+    {
+      "type": "balance_ageing",
+      "q": "How much of Metro Electric's balance is 1-30 days overdue?",
+      "gold": "133576.00",
+      "pred": "59590",
+      "answer_ok": false,
+      "latency_s": 2.989,
+      "error": null
+    },
+    {
+      "type": "overdue_min",
+      "q": "What is the total outstanding on invoices overdue 30+ days?",
+      "gold": "2148679.70",
+      "pred": "123428.0",
+      "answer_ok": false,
+      "latency_s": 3.311,
+      "error": null
+    },
+    {
+      "type": "balance_ageing",
+      "q": "How much of Lahore Tiles's balance is 31-60 days overdue?",
+      "gold": "133812.00",
+      "pred": "154049.0",
+      "answer_ok": false,
+      "latency_s": 3.524,
+      "error": null
+    },
+    {
+      "type": "overdue_count",
+      "q": "How many invoices are overdue by at least 1 days?",
+      "gold": "35",
+      "pred": "12",
+      "answer_ok": false,
+      "latency_s": 3.459,
+      "error": null
+    },
+    {
+      "type": "balance",
+      "q": "How much does Green Valley Farms owe me?",
+      "gold": "409047.00",
+      "pred": "196942.0",
+      "answer_ok": false,
+      "latency_s": 2.702,
+      "error": null
+    },
+    {
+      "type": "overdue_count",
+      "q": "How many invoices are overdue by at least 60 days?",
+      "gold": "15",
+      "pred": "12",
+      "answer_ok": false,
+      "latency_s": 2.142,
+      "error": null
+    },
+    {
+      "type": "balance",
+      "q": "How much does Zeeshan Foods owe me?",
+      "gold": "96010.70",
+      "pred": "152928.0",
+      "answer_ok": false,
+      "latency_s": 2.549,
+      "error": null
+    },
+    {
+      "type": "overdue_count",
+      "q": "How many invoices are overdue by at least 60 days?",
+      "gold": "15",
+      "pred": "12",
+      "answer_ok": false,
+      "latency_s": 1.953,
+      "error": null
+    },
+    {
+      "type": "overdue_count",
+      "q": "How many invoices are overdue by at least 1 days?",
+      "gold": "35",
+      "pred": "12",
+      "answer_ok": false,
+      "latency_s": 1.633,
+      "error": null
+    },
+    {
+      "type": "balance",
+      "q": "How much does Pak Steel owe me?",
+      "gold": "600974.00",
+      "pred": "139948.0",
+      "answer_ok": false,
+      "latency_s": 2.417,
+      "error": null
+    },
+    {
+      "type": "balance",
+      "q": "How much does Zeeshan Foods owe me?",
+      "gold": "96010.70",
+      "pred": "152928.0",
+      "answer_ok": false,
+      "latency_s": 2.689,
+      "error": null
+    },
+    {
+      "type": "overdue_min",
+      "q": "What is the total outstanding on invoices overdue 1+ days?",
+      "gold": "3301958.60",
+      "pred": "100000.0",
+      "answer_ok": false,
+      "latency_s": 2.746,
+      "error": null
+    },
+    {
+      "type": "balance",
+      "q": "How much does Noor Hardware owe me?",
+      "gold": "622007.50",
+      "pred": "268804.0",
+      "answer_ok": false,
+      "latency_s": 2.581,
+      "error": null
+    },
+    {
+      "type": "balance_ageing",
+      "q": "How much of Ali Traders's balance is 90+ days overdue?",
+      "gold": "119357.00",
+      "pred": "135405.00",
+      "answer_ok": false,
+      "latency_s": 2.772,
+      "error": null
+    },
+    {
+      "type": "overdue_min",
+      "q": "What is the total outstanding on invoices overdue 30+ days?",
+      "gold": "2148679.70",
+      "pred": "123428.0",
+      "answer_ok": false,
+      "latency_s": 3.688,
+      "error": null
+    },
+    {
+      "type": "balance",
+      "q": "How much does Metro Electric owe me?",
+      "gold": "133576.00",
+      "pred": "30798",
+      "answer_ok": false,
+      "latency_s": 1.912,
+      "error": null
+    },
+    {
+      "type": "balance_ageing",
+      "q": "How much of Zeeshan Foods's balance is 61-90 days overdue?",
+      "gold": "0",
+      "pred": "121486.7",
+      "answer_ok": false,
+      "latency_s": 2.522,
+      "error": null
+    },
+    {
+      "type": "balance",
+      "q": "How much does Zeeshan Foods owe me?",
+      "gold": "96010.70",
+      "pred": "152928.0",
+      "answer_ok": false,
+      "latency_s": 2.585,
+      "error": null
+    },
+    {
+      "type": "overdue_count",
+      "q": "How many invoices are overdue by at least 30 days?",
+      "gold": "24",
+      "pred": "14",
+      "answer_ok": false,
+      "latency_s": 1.906,
+      "error": null
+    },
+    {
+      "type": "balance",
+      "q": "How much does Khan Enterprises owe me?",
+      "gold": "367841.40",
+      "pred": "265028.0",
+      "answer_ok": false,
+      "latency_s": 2.518,
+      "error": null
+    }
+  ]
+}
