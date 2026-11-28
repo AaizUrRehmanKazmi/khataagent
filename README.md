@@ -85,6 +85,23 @@ Before a real send, give customers an email with `PUT /customers/{id}/email`, us
 
 The API has no authentication yet, so do not expose it publicly with real customer data until you add it.
 
+## Local Docker deployment
+
+From a fresh demo checkout, start Docker Desktop in Linux container mode. Run the following in PowerShell from the repository root. Compose mounts `khata.db` as a file, so create it before starting the container. The demo commands use `NUL` as the Compose environment file. Run them in a shell without Gmail or Anthropic credentials set.
+
+```powershell
+if (-not (Test-Path -LiteralPath khata.db)) { New-Item -ItemType File -Path khata.db | Out-Null }
+docker compose --env-file NUL up --build -d --wait --wait-timeout 180
+docker compose --env-file NUL ps
+curl.exe -fsS http://127.0.0.1:8000/stats
+```
+
+Open the [dashboard](http://127.0.0.1:8000/). The Compose status should show `healthy`, and `/stats` should return JSON. The SQLite ledger starts empty. If an earlier attempt left a directory named `khata.db`, use a fresh checkout to run these steps.
+
+To stop the demo, run `docker compose --env-file NUL down`.
+
+On 28 November 2026, Compose accepted the configuration, the dashboard handler returned the KhataAgent HTML file, and the `/stats` handler returned pipeline metrics. End-to-end Docker verification is pending because this session could not access the Docker Engine. Render required sign-in, so there is no public demo URL.
+
 ## Honest notes for your viva
 
 - The balance benchmark's gold answers are computed by the same ledger code the tools call, so the tools score 100% by construction. That checks tool selection and plumbing, not the arithmetic. To make it a real comparison, add an **LLM-only (no tools) answerer** and show its error rate against the tool-calling agent. That is the result that justifies "code owns the numbers".
