@@ -157,12 +157,33 @@ def corpus_from_ledger(con) -> list[Doc]:
     return [(r["id"], r["search_text"]) for r in con.execute("SELECT id, search_text FROM invoices ORDER BY id")]
 
 
-def search(con, query: str, limit: int = 5, retriever_factory=BM25Retriever) -> list[dict]:
-    """Used by the chat tool. BM25 by default (no model download); pass a hybrid factory in production."""
+_EMBEDDERS: dict = {}
+
+
+# Dense retriever for the live product. The embedding model is loaded once per process
+# and reused, since loading it takes a few seconds on a CPU.
+def dense_factory(docs: Sequence[Doc]) -> DenseRetriever:
+    import os
+    name = os.getenv("KHATA_EMBED_MODEL", "BAAI/bge-small-en-v1.5")
+    if name not in _EMBEDDERS:
+        _EMBEDDERS[name] = sentence_transformers_embedder(name)
+    embed, prefix = _EMBEDDERS[name]
+    return DenseRetriever(docs, embed, prefix)
+
+
+def _default_factory():
+    # KHATA_RETRIEVER=dense switches the chat tool to embeddings (best on our benchmark);
+    # BM25 stays the default so the app runs without downloading a model.
+    import os
+    return dense_factory if os.getenv("KHATA_RETRIEVER", "bm25").lower() == "dense" else BM25Retriever
+
+
+def search(con, query: str, limit: int = 5, retriever_factory=None) -> list[dict]:
+    """Used by the chat tool."""
     docs = corpus_from_ledger(con)
     if not docs:
         return []
-    ids = retriever_factory(docs).rank(query, limit)
+    ids = (retriever_factory or _default_factory())(docs).rank(query, limit)
     rows = {r["id"]: r for r in con.execute(
         "SELECT id, invoice_no, issue_date FROM invoices WHERE id IN (%s)" % ",".join("?" * len(ids)), ids)} if ids else {}
     return [{"invoice_id": i, "invoice_no": rows[i]["invoice_no"], "issue_date": rows[i]["issue_date"]}
