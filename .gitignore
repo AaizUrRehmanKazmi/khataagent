@@ -13,3 +13,9 @@ uploads/
 .env.*
 
 results/extraction.json
+
+# LaTeX build output and editor swap files
+*.aux
+*.log
+*.out
+*.swp
