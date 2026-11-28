@@ -13,19 +13,25 @@ Safety properties (explain these in the viva):
 """
 from __future__ import annotations
 
+import base64
 import os
 import re
 import smtplib
 import sqlite3
+import ssl
 from datetime import date, timedelta
 from decimal import Decimal
 from email.message import EmailMessage
+from pathlib import Path
 from typing import Callable, Optional, Protocol
 
 from . import ledger
 
 MIN_GAP_DAYS = 7
 MODES = ("dry_run", "approval", "send")
+GMAIL_SEND_SCOPE = "https://www.googleapis.com/auth/gmail.send"
+GMAIL_TOKEN_FILE = ".env.gmail-token.json"
+GMAIL_SEND_URL = "https://gmail.googleapis.com/gmail/v1/users/me/messages/send"
 
 
 def level_for(days_overdue: int) -> int:
@@ -103,6 +109,13 @@ class Sender(Protocol):
     def send(self, to: str, subject: str, body: str) -> None: ...
 
 
+def _email_message(user: str, to: str, subject: str, body: str) -> EmailMessage:
+    message = EmailMessage()
+    message["From"], message["To"], message["Subject"] = user, to, subject
+    message.set_content(body)
+    return message
+
+
 class SMTPSender:
     """Gmail via SMTP with an app password (GMAIL_USER, GMAIL_APP_PASSWORD env vars).
     EmailMessage rejects newlines in headers, which blocks header injection."""
@@ -114,12 +127,52 @@ class SMTPSender:
         self.host, self.port = host, port
 
     def send(self, to: str, subject: str, body: str) -> None:
-        msg = EmailMessage()
-        msg["From"], msg["To"], msg["Subject"] = self.user, to, subject
-        msg.set_content(body)
-        with smtplib.SMTP_SSL(self.host, self.port, timeout=20) as s:
+        msg = _email_message(self.user, to, subject, body)
+        with smtplib.SMTP_SSL(self.host, self.port, timeout=20, context=ssl.create_default_context()) as s:
             s.login(self.user, self.password)
             s.send_message(msg)
+
+
+def _gmail_session(token_file: Path):
+    from google.auth.transport.requests import AuthorizedSession
+    from google.oauth2.credentials import Credentials
+
+    credentials = Credentials.from_authorized_user_file(str(token_file), [GMAIL_SEND_SCOPE])
+    return AuthorizedSession(credentials, refresh_timeout=20)
+
+
+class GmailAPISender:
+    def __init__(self, user: str, token_file: Path):
+        self.user = user
+        self.token_file = token_file
+
+    def send(self, to: str, subject: str, body: str) -> None:
+        message = _email_message(self.user, to, subject, body)
+        raw = base64.urlsafe_b64encode(message.as_bytes()).decode("ascii")
+        with _gmail_session(self.token_file) as session:
+            response = session.post(GMAIL_SEND_URL, json={"raw": raw}, timeout=20)
+            if response.status_code != 200:
+                raise RuntimeError(f"Gmail API rejected the message (HTTP {response.status_code}).")
+            if not response.json().get("id"):
+                raise RuntimeError("Gmail API returned no message ID. Check the inbox before retrying.")
+
+
+def configured_sender() -> Sender:
+    transport = os.getenv("KHATA_GMAIL_TRANSPORT", "smtp").strip().lower()
+    user = os.getenv("GMAIL_USER", "").strip()
+    if transport not in {"api", "smtp"}:
+        raise ValueError("Set KHATA_GMAIL_TRANSPORT to api or smtp.")
+    if not user:
+        raise ValueError("Set GMAIL_USER to the authorized sender address.")
+    if transport == "api":
+        token_file = Path(os.getenv("GMAIL_TOKEN_FILE", GMAIL_TOKEN_FILE))
+        if not token_file.is_file():
+            raise ValueError("Gmail OAuth token file is missing. Authorize Gmail API delivery first.")
+        return GmailAPISender(user, token_file)
+    password = "".join(os.getenv("GMAIL_APP_PASSWORD", "").split())
+    if not password:
+        raise ValueError("Set GMAIL_APP_PASSWORD for Gmail SMTP delivery.")
+    return SMTPSender(user, password)
 
 
 def _candidates(con: sqlite3.Connection, today: date) -> list[dict]:
@@ -193,10 +246,19 @@ def approve_reminder(con: sqlite3.Connection, reminder_id: int, sender: Sender,
         raise KeyError(reminder_id)
     if r["status"] != "pending_approval":
         raise ValueError(f"reminder is {r['status']}")
-    if ledger.invoice_outstanding(con, r["invoice_id"]) <= 0:      # paid since it was drafted
+    outstanding = ledger.invoice_outstanding(con, r["invoice_id"])
+    if outstanding <= 0:
         con.execute("UPDATE reminders SET status='cancelled' WHERE id=?", (reminder_id,))
         con.commit()
         return {"status": "cancelled", "reason": "invoice_paid"}
+    invoice = con.execute("SELECT invoice_no, currency FROM invoices WHERE id=?",
+                          (r["invoice_id"],)).fetchone()
+    facts = {"invoice_no": _clean(invoice["invoice_no"], 40), "currency": invoice["currency"],
+             "outstanding": outstanding}
+    if not guardrail_ok(r["message"], facts):
+        con.execute("UPDATE reminders SET status='cancelled' WHERE id=?", (reminder_id,))
+        con.commit()
+        return {"status": "cancelled", "reason": "stale_or_invalid_draft"}
     try:
         sender.send(r["to_addr"], r["subject"], r["message"])
     except Exception as e:

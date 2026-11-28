@@ -1,5 +1,10 @@
+import base64
+from contextlib import nullcontext
 from datetime import date, timedelta
 from decimal import Decimal
+from email import policy
+from email.parser import BytesParser
+from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
@@ -135,6 +140,70 @@ def test_approval_flow_and_cancel_if_paid(con):
     rid2 = con.execute("SELECT MAX(id) FROM reminders").fetchone()[0]
     assert reminders.approve_reminder(con, rid2, s, TODAY)["status"] == "cancelled"
     assert len(s.sent) == 1
+
+
+def test_gmail_api_sends_encoded_message_only_after_approval(con, monkeypatch, tmp_path):
+    seed(con)
+    calls = []
+
+    def post(url, *, json, timeout):
+        assert url == "https://gmail.googleapis.com/gmail/v1/users/me/messages/send"
+        assert timeout == 20
+        calls.append(BytesParser(policy=policy.default).parsebytes(base64.urlsafe_b64decode(json["raw"])))
+        return SimpleNamespace(status_code=200, json=lambda: {"id": "test-message-id"})
+
+    monkeypatch.setattr(reminders, "_gmail_session", lambda _: nullcontext(SimpleNamespace(post=post)))
+    sender = reminders.GmailAPISender("shop@example.com", tmp_path / "token.json")
+    assert reminders.run_reminders(con, TODAY, sender, mode="dry_run")[0]["status"] == "dry_run"
+    assert reminders.run_reminders(con, TODAY, sender, mode="approval")[0]["status"] == "pending_approval"
+    assert not calls
+    reminder_id = con.execute("SELECT id FROM reminders").fetchone()[0]
+    assert reminders.approve_reminder(con, reminder_id, sender, TODAY)["status"] == "sent"
+    assert con.execute("SELECT status FROM reminders WHERE id=?", (reminder_id,)).fetchone()[0] == "sent"
+    assert len(calls) == 1
+    assert calls[0]["From"] == "shop@example.com"
+    assert calls[0]["To"] == "ali@example.com"
+    assert "A-1" in calls[0]["Subject"]
+    assert "PKR 1,234.50" in calls[0].get_content()
+
+
+def test_approval_cancels_draft_after_partial_payment(con):
+    invoice_id = seed(con)
+    sender = FakeSender()
+    reminders.run_reminders(con, TODAY, sender, mode="approval")
+    reminder_id = con.execute("SELECT id FROM reminders").fetchone()[0]
+    ledger.record_payment(con, invoice_id, Decimal("100"), TODAY)
+    assert reminders.approve_reminder(con, reminder_id, sender, TODAY) == {
+        "status": "cancelled", "reason": "stale_or_invalid_draft",
+    }
+    assert not sender.sent
+    assert reminders.run_reminders(con, TODAY, sender, mode="approval")[0]["outstanding"] == "1134.50"
+
+
+def test_gmail_smtp_delivery_records_sent_status(con, monkeypatch):
+    seed(con)
+    calls = []
+
+    def connect(host, port, *, timeout, context):
+        assert (host, port, timeout) == ("smtp.gmail.com", 465, 20)
+        assert context.check_hostname
+        return nullcontext(SimpleNamespace(
+            login=lambda user, password: calls.append((user, password)),
+            send_message=calls.append,
+        ))
+
+    monkeypatch.setattr(reminders.smtplib, "SMTP_SSL", connect)
+    monkeypatch.setenv("KHATA_GMAIL_TRANSPORT", "smtp")
+    monkeypatch.setenv("GMAIL_USER", "shop@example.com")
+    monkeypatch.setenv("GMAIL_APP_PASSWORD", "test password")
+    reminders.run_reminders(con, TODAY, mode="approval")
+    assert not calls
+    reminder_id = con.execute("SELECT id FROM reminders").fetchone()[0]
+    assert reminders.approve_reminder(con, reminder_id, reminders.configured_sender(), TODAY)["status"] == "sent"
+    assert con.execute("SELECT status FROM reminders WHERE id=?", (reminder_id,)).fetchone()[0] == "sent"
+    assert calls[0] == ("shop@example.com", "testpassword")
+    assert calls[1]["To"] == "ali@example.com"
+    assert "PKR 1,234.50" in calls[1].get_content()
 
 
 def test_mode_validation(con):

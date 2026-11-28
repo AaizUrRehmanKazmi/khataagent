@@ -134,10 +134,12 @@ def create_app(db_path: str | None = None, upload_dir: str | None = None,
         return {"status": "rejected"}
 
     def get_sender():
-        s = sender or (reminders.SMTPSender() if os.getenv("GMAIL_USER") else None)
-        if s is None:
-            raise HTTPException(503, "email sender not configured (set GMAIL_USER and GMAIL_APP_PASSWORD)")
-        return s
+        if sender is not None:
+            return sender
+        try:
+            return reminders.configured_sender()
+        except ValueError as exc:
+            raise HTTPException(503, str(exc)) from exc
 
     @app.put("/customers/{customer_id}/email")
     def set_email(customer_id: int, body: CustomerPatch):
