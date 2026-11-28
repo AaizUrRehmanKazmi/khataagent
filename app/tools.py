@@ -17,7 +17,7 @@ TOOL_SPECS = [
      "input_schema": {"type": "object",
                       "properties": {"customer": {"type": "string"}}, "required": ["customer"]}},
     {"name": "list_overdue",
-     "description": "Overdue invoices sorted by days overdue.",
+     "description": "Overdue invoices sorted by days overdue, with their count and total outstanding.",
      "input_schema": {"type": "object",
                       "properties": {"min_days": {"type": "integer", "default": 1}}}},
     {"name": "search_invoices",
@@ -51,7 +51,10 @@ def dispatch(con: sqlite3.Connection, name: str, args: dict, today: date | None 
             return {"error": "customer_not_found", "customer": args["customer"]}
         return _jsonable(ledger.customer_balance(con, cid, today))
     if name == "list_overdue":
-        return _jsonable({"overdue": ledger.overdue_invoices(con, today, int(args.get("min_days", 1)))})
+        rows = ledger.overdue_invoices(con, today, int(args.get("min_days", 1)))
+        # count and total are computed here so the model never has to add up the list itself
+        return _jsonable({"overdue": rows, "count": len(rows),
+                          "total_outstanding": sum((r["outstanding"] for r in rows), Decimal("0"))})
     if name == "search_invoices":
         return {"results": retrieval.search(con, args["query"])}
     if name == "record_payment":
@@ -64,11 +67,15 @@ def dispatch(con: sqlite3.Connection, name: str, args: dict, today: date | None 
 
 
 def chat_turn(con: sqlite3.Connection, question: str, today: date | None = None,
-              model: str | None = None) -> str:
+              model: str | None = None, client=None, trace: list | None = None) -> str:
     """One agent loop. LLM picks tools; code executes; LLM phrases the exact result."""
+    # client is an optional Anthropic-compatible client, so tests can pass a fake one.
+    # trace, when given, collects every tool call as {"name", "args", "result"} so the
+    # benchmark can score tool selection separately from the final answer.
     import json
-    import anthropic
-    client = anthropic.Anthropic()
+    if client is None:
+        import anthropic
+        client = anthropic.Anthropic()
     model = model or "claude-sonnet-5-5"
     msgs = [{"role": "user", "content": question}]
     system = ("You are KhataAgent. Never compute or estimate money yourself; always call a tool "
@@ -82,7 +89,10 @@ def chat_turn(con: sqlite3.Connection, question: str, today: date | None = None,
         results = []
         for b in r.content:
             if b.type == "tool_use":
+                out = dispatch(con, b.name, b.input, today)
+                if trace is not None:
+                    trace.append({"name": b.name, "args": dict(b.input), "result": out})
                 results.append({"type": "tool_result", "tool_use_id": b.id,
-                                "content": json.dumps(dispatch(con, b.name, b.input, today))})
+                                "content": json.dumps(out)})
         msgs.append({"role": "user", "content": results})
     return "Sorry, I could not complete that request."

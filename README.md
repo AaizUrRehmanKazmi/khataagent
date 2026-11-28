@@ -47,20 +47,25 @@ AI-4009 Generative AI, Assignment 3 starter. Track: **Pure Product** (confirm wi
 5. **Discipline:** tune prompts only on `data/dev`. Run `eval.run_extraction --images data/images --labels data/test/labels` once the prompts are frozen, and only report test numbers. Do not edit test labels after seeing system errors, except for a genuine labelling mistake you can justify and log.
 6. Note: `eval.run_extraction` takes one image folder and one label folder, so point `--images` at `data/images` (it only evaluates names that have a label in `--labels`).
 
-## Retrieval results (SYNTHETIC corpus, dense/hybrid not yet run)
+## Retrieval results (SYNTHETIC corpus)
 
-Output of `python -m eval.retrieval_benchmark` (150 invoices, 64 queries: 15 lexical, 19 partial, 30 semantic):
+Output of `python -m eval.retrieval_benchmark --dense <model>` (150 invoices, 64 queries: 15 lexical, 19 partial, 30 semantic). Full output is in `results/retrieval_bge_small.json` and `results/retrieval_e5_small.json`:
 
 | System | MRR | Recall@3 | Recall@5 | Recall@10 | nDCG@10 | MRR lexical / partial / semantic |
 | --- | --- | --- | --- | --- | --- | --- |
 | keyword (baseline, product code) | 0.558 | 0.368 | 0.480 | 0.699 | 0.533 | 0.779 / 0.806 / 0.291 |
 | BM25 | 0.598 | 0.394 | 0.491 | 0.705 | 0.559 | 0.950 / 0.911 / 0.223 |
 | char TF-IDF | 0.572 | 0.341 | 0.388 | 0.628 | 0.502 | 0.900 / 0.947 / 0.171 |
-| dense (BGE) | not run | | | | | |
-| hybrid BM25 + dense | not run | | | | | |
+| dense, BAAI/bge-small-en-v1.5 | 0.838 | 0.683 | 0.808 | 0.895 | 0.798 | 0.950 / 0.965 / 0.701 |
+| dense, intfloat/e5-small-v2 | 0.850 | 0.708 | 0.817 | 0.925 | 0.830 | 0.891 / 0.974 / 0.751 |
+| hybrid BM25 + dense (BGE) | 0.756 | 0.596 | 0.707 | 0.890 | 0.741 | 0.967 / 0.930 / 0.541 |
+| hybrid BM25 + dense (E5) | 0.759 | 0.573 | 0.698 | 0.867 | 0.732 | 0.967 / 0.965 / 0.525 |
 
 How to read this honestly:
-- Word-matching methods do well when the query shares words with the invoice text and poorly when it does not (the 30 "semantic" queries, such as "concrete binder" for a cement invoice). That is the gap a dense or hybrid retriever is supposed to close. The dense numbers are NOT in this table because no embedding model could be downloaded where this was built. Do not claim an improvement until you have run it.
+- Word-matching methods do well when the query shares words with the invoice text and poorly when it does not (the 30 "semantic" queries, such as "concrete binder" for a cement invoice). Dense retrieval closes most of that gap: semantic MRR rises from 0.22 (BM25) to 0.70 (BGE) and 0.75 (E5).
+- The dense gain is real on this corpus: the bootstrap 95% interval on overall MRR is 0.77 to 0.91 for BGE and 0.78 to 0.92 for E5, with no overlap with BM25 (0.49 to 0.70). BGE and E5 overlap each other, so neither embedding model is meaningfully better. E5 was run without its recommended "query:"/"passage:" prefixes, so its number may be slightly low.
+- Hybrid (reciprocal rank fusion) is worse than dense alone, because it gives BM25 equal weight and BM25 fails on the semantic half of the queries. A weighted fusion or dense-only is the better choice here.
+- The chat tool `search_invoices` uses BM25 by default so the app runs without a model download. Set `KHATA_RETRIEVER=dense` (and optionally `KHATA_EMBED_MODEL`) to use embeddings in the live product.
 - Query types are computed from the data (does the query share a word with the relevant invoices' item text?), not declared by hand.
 - The bootstrap 95% intervals on overall MRR overlap heavily (keyword 0.46 to 0.67, BM25 0.49 to 0.70, char TF-IDF 0.47 to 0.68), so the three lexical systems are NOT meaningfully different overall. With only 30 semantic queries, the differences on that slice (0.17 to 0.29) are noise too. The one clear pattern is lexical/partial versus semantic. See `MRR_CI95` in `results/retrieval.json`.
 - The corpus is synthetic and its vocabulary is small, so absolute numbers say little about real invoices. The value of this benchmark is the harness and metrics; rebuild it from real data for the report.
@@ -72,6 +77,9 @@ pip install -r requirements.txt
 python -m pytest -q
 python -m eval.balance_benchmark --build results/balance_queries.json
 python -m eval.balance_benchmark --score results/balance_queries.json
+# with ANTHROPIC_API_KEY set: LLM-only baseline, and the full agent (tool selection, arguments, exact answer, latency)
+python -m eval.balance_benchmark --score results/balance_queries.json --mode llm_only
+python -m eval.balance_benchmark --score results/balance_queries.json --mode agent --model claude-sonnet-5-5 --out results/balance_agent.json
 python -m eval.retrieval_benchmark                       # lexical systems
 pip install sentence-transformers && python -m eval.retrieval_benchmark --dense BAAI/bge-small-en-v1.5
 export ANTHROPIC_API_KEY=...
