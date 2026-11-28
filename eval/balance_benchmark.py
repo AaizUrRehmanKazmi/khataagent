@@ -94,11 +94,48 @@ def answer_with_tools(con, q) -> str:
     return str(sum((Decimal(x["outstanding"]) for x in r["overdue"]), Decimal("0")))
 
 
+def _ledger_context(con) -> str:
+    """Serialize all customers, invoices, and payments into plain text for the LLM-only baseline."""
+    rows = con.execute(
+        "SELECT i.id, c.canonical_name, i.invoice_no, i.issue_date, i.due_date, i.total, "
+        "COALESCE((SELECT SUM(p.amount) FROM payments p WHERE p.invoice_id = i.id), 0) AS paid "
+        "FROM invoices i JOIN customers c ON c.id = i.customer_id ORDER BY i.id"
+    ).fetchall()
+    lines = [f"Today is {TODAY.isoformat()}.", "Invoices (id | customer | no | issue | due | total | paid):"]
+    for r in rows:
+        lines.append(f"{r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]} | {r[5]} | {r[6]}")
+    return "\n".join(lines)
+
+
+def answer_llm_only(con, q, client=None, model: str = "claude-haiku-4-5-20251001") -> str | None:
+    """LLM-only baseline (no tools): serializes the ledger into the prompt and asks for a single number."""
+    import os
+    import re
+    if client is None:
+        import anthropic
+        client = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
+    context = _ledger_context(con)
+    prompt = (
+        f"{context}\n\n"
+        f"Question: {q['q']}\n"
+        "Reply with ONLY the exact numeric answer (no currency symbol, no commas, no explanation)."
+    )
+    resp = client.messages.create(
+        model=model,
+        max_tokens=64,
+        messages=[{"role": "user", "content": prompt}],
+    )
+    text = resp.content[0].text.strip().replace(",", "")
+    m = re.search(r"-?\d+(?:\.\d+)?", text)
+    return m.group(0) if m else None
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--build")
     ap.add_argument("--score")
-    ap.add_argument("--mode", default="tools", choices=["tools"])
+    ap.add_argument("--mode", default="tools", choices=["tools", "llm_only"])
+    ap.add_argument("--model", default="claude-haiku-4-5-20251001")
     a = ap.parse_args()
     con = build_ledger()
     if a.build:
@@ -108,8 +145,16 @@ def main():
         print(f"wrote {len(qs)} queries")
     if a.score:
         qs = json.loads(Path(a.score).read_text())
-        ok = sum(Decimal(answer_with_tools(con, q)) == Decimal(q["gold"]) for q in qs)
-        print(f"tools exact-match: {ok}/{len(qs)}")
+        if a.mode == "tools":
+            ok = sum(Decimal(answer_with_tools(con, q)) == Decimal(q["gold"]) for q in qs)
+            print(f"tools exact-match: {ok}/{len(qs)}")
+        else:
+            ok = 0
+            for q in qs:
+                pred = answer_llm_only(con, q, model=a.model)
+                if pred is not None and Decimal(pred) == Decimal(q["gold"]):
+                    ok += 1
+            print(f"llm_only exact-match: {ok}/{len(qs)}")
 
 
 if __name__ == "__main__":

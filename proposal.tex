@@ -1,0 +1,174 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{KhataAgent: An AI-Assisted Invoice Ledger, Retrieval, and Payment Reminder System for Small Retailers}
+
+\author{
+\IEEEauthorblockN{Aaiz Ur Rehman Kazmi}
+\IEEEauthorblockA{\textit{Department of Computer Science} \\
+Roll No: [ROLL-NO-1] \\
+Email: [EMAIL-1]}
+\and
+\IEEEauthorblockN{[Teammate 2 Name]}
+\IEEEauthorblockA{\textit{Department of Computer Science} \\
+Roll No: [ROLL-NO-2] \\
+Email: [EMAIL-2]}
+\and
+\IEEEauthorblockN{[Teammate 3 Name]}
+\IEEEauthorblockA{\textit{Department of Computer Science} \\
+Roll No: [ROLL-NO-3] \\
+Email: [EMAIL-3]}
+}
+
+\maketitle
+
+\begin{abstract}
+Small and medium retailers in emerging markets rely heavily on paper registers (\textit{khata}) and ad-hoc messaging to track credit sales, supplier invoices, and overdue customer payments. Manual entry is slow, error-prone, and lacks automated follow-up. We present \textbf{KhataAgent}, a Pure Product AI system that digitizes Urdu/English invoices into a deterministic SQLite ledger, flags arithmetic or duplicate anomalies in a human-in-the-loop review queue, supports natural-language ledger queries via tool calling, and dispatches guardrail-protected payment reminders. We compare three extraction pipelines (vision-language model, OCR+LLM, and OCR+rules), evaluate five retrieval strategies (keyword, BM25, character TF-IDF, dense, and hybrid), and benchmark tool-calling chat against an LLM-only baseline.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Invoice Extraction, Optical Character Recognition, Tool-Calling Agents, Information Retrieval, Guardrails, FinTech
+\end{IEEEkeywords}
+
+\section{Problem Statement and Motivation}
+Small retail shopkeepers manage hundreds of credit transactions monthly using handwritten notebooks or unindexed photos of paper bills. This leads to three recurring failures: (1) transcription errors in line-item totals and tax calculations, (2) forgotten or delayed follow-ups on overdue receivables, and (3) inability to quickly answer basic operational questions such as a customer's exact outstanding balance or ageing breakdown. Existing enterprise accounting suites are too complex and expensive for single-shop workflows, while generic chatbots hallucinate numbers when asked to perform arithmetic over raw text.
+
+\section{Proposed Solution: KhataAgent}
+KhataAgent bridges paper-first retail operations and reliable digital bookkeeping through a four-stage pipeline:
+\begin{enumerate}
+    \item \textbf{Invoice Extraction:} Converts uploaded invoice images or PDFs into a strict JSON schema (\texttt{ExtractedInvoice}) with automatic retry on validation errors.
+    \item \textbf{Deterministic Validation \& Ledger:} Verifies line-item arithmetic, subtotals, taxes, non-negative amounts, and date ordering before committing to an ACID-compliant SQLite ledger (with PostgreSQL planned for multi-tenant deployment in Assignment~4).
+    \item \textbf{Human-in-the-Loop Review Queue:} Routes failed, duplicate, or unreadable invoices to a review dashboard where a human operator edits and re-validates entries.
+    \item \textbf{Tool-Calling Chat \& Guardrailed Reminders:} Exposes exact SQL-backed tools (\texttt{get\_balance}, \texttt{list\_overdue}, \texttt{search\_invoices}, \texttt{record\_payment}) to a chat agent and enforces deterministic guardrails on outgoing Gmail payment reminders.
+\end{enumerate}
+
+\section{System Architecture}
+KhataAgent is structured as a modular FastAPI web application (\texttt{app/api.py}) backed by SQLite (\texttt{app/ledger.py}) and a single-page HTML/JS dashboard (\texttt{app/static/}). Fig.~\ref{fig:arch} summarizes the data flow from invoice ingestion to ledger persistence, retrieval, and reminder dispatch.
+
+\begin{table}[htbp]
+\caption{Core System Modules and Responsibilities}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Module} & \textbf{Responsibility} \\
+\midrule
+\texttt{app/extractor.py} & Vision LLM, OCR+LLM, and OCR+rules pipelines \\
+\texttt{app/validators.py} & Arithmetic, date, and non-negativity checks \\
+\texttt{app/ledger.py} & SQLite schema, ageing buckets, fuzzy matching \\
+\texttt{app/retrieval.py} & Keyword, BM25, char TF-IDF, dense, hybrid search \\
+\texttt{app/tools.py} & Deterministic tool-calling dispatch for chat \\
+\texttt{app/reminders.py} & 3-level escalation, 7-day gap, Gmail guardrails \\
+\bottomrule
+\end{tabular}
+\label{tab:modules}
+\end{center}
+\end{table}
+
+\section{User Workflow}
+A shopkeeper's daily workflow consists of: (1) uploading an invoice photo via the Upload tab, (2) inspecting any flagged items in the Review Queue, (3) querying customer balances or overdue invoices in the Chat tab, and (4) approving drafted payment reminders in the Reminders tab before any email is sent.
+
+\section{Existing Products and Market Gap}
+Commercial tools such as Khatabook, Udhaar Book, and QuickBooks address parts of this workflow. However, local khata apps require manual data entry and lack multi-pipeline invoice OCR, while enterprise tools (QuickBooks, Zoho Books) assume clean digital PDFs and formal accounting literacy. KhataAgent targets the gap between zero-entry AI extraction and deterministic, auditable local ledgers.
+
+\section{Target Users, Ethics, and Privacy}
+Our primary users are small retail shopkeepers and wholesale distributors. Because real invoices contain customer names, phone numbers, and transaction histories, we enforce strict data minimization:
+\begin{itemize}
+    \item Pilot shopkeepers provide explicit consent before their invoices are collected.
+    \item All collected invoices are anonymized prior to annotation and evaluation.
+    \item Credentials and API keys are excluded via \texttt{.gitignore} and environment variables.
+\end{itemize}
+
+\section{Extraction and Validation Design}
+We compare three extraction architectures on the same \texttt{ExtractedInvoice} Pydantic schema:
+\begin{itemize}
+    \item \textbf{Vision Model:} Direct multimodal LLM extraction from invoice images.
+    \item \textbf{OCR + LLM:} Tesseract OCR text extraction followed by structured LLM parsing.
+    \item \textbf{OCR + Rules:} Tesseract OCR paired with regex/heuristic field extraction (fast, zero-LLM-cost baseline).
+\end{itemize}
+If \texttt{validators.validate\_invoice} detects arithmetic mismatches (line-item sum vs.\ subtotal, subtotal + tax vs.\ total), negative values, or invalid dates, the extractor retries with the validation error message before routing unresolved cases to the review queue.
+
+\section{Retrieval and Chat Agent Design}
+To support free-text invoice lookup, \texttt{app/retrieval.py} implements five retrieval methods: exact keyword matching, BM25, character $n$-gram TF-IDF (robust to OCR typos), dense embeddings, and hybrid rank fusion.
+
+For conversational queries, the chat agent uses Anthropic tool calling (\texttt{app/tools.py}). Every numeric figure is computed deterministically by SQLite rather than by the LLM. Write actions (\texttt{record\_payment}) require explicit \texttt{confirmed=True}.
+
+\section{Reminder Guardrails}
+Automated payment reminders (\texttt{app/reminders.py}) follow a 3-level escalation schedule with a mandatory 7-day cooldown and automatic cancellation if the invoice is paid. Every outgoing message must pass \texttt{guardrail\_ok}, which verifies: (1) the exact outstanding amount appears in the body, (2) the exact invoice number appears, and (3) no URLs or external links are present.
+
+\section{Evaluation Plan and Metrics}
+We evaluate KhataAgent across four dimensions using a deterministic filename-hash dev/test split (\texttt{eval/split.py}):
+\begin{enumerate}
+    \item \textbf{Dataset \& Agreement:} $\sim$70 anonymized real invoices labeled by three team members; inter-annotator agreement measured via \texttt{eval/agreement.py}.
+    \item \textbf{Extraction Accuracy:} Field-level exact match, line-item F1, and end-to-end validation pass rate across the three extractors, plus latency and API cost (\texttt{eval/metrics.py}).
+    \item \textbf{Retrieval Quality:} Recall@$k$ and MRR on 50+ real queries across all five retrieval methods.
+    \item \textbf{Chat \& Usability:} Exact-match accuracy on 60 balance/overdue queries comparing tool calling vs.\ an LLM-only baseline (\texttt{eval/balance\_benchmark.py}), plus a 5-user usability study (3 invoices each, timed against manual entry).
+\end{enumerate}
+
+\section{Lean Canvas and Funding}
+\begin{table}[htbp]
+\caption{KhataAgent Lean Canvas Summary}
+\begin{center}
+\begin{tabular}{@{}p{2.6cm}p{5.4cm}@{}}
+\toprule
+\textbf{Dimension} & \textbf{Summary} \\
+\midrule
+Problem & Manual khata entry errors; forgotten overdue follow-ups \\
+Customer Segments & Small retailers, hardware/grocery stores, wholesalers \\
+Unique Value Prop. & Zero-entry invoice capture + exact SQL-backed AI chat \\
+Channels & Local merchant associations, WhatsApp/word-of-mouth \\
+Revenue Streams & Freemium SaaS (tiered monthly invoice volume) \\
+Cost Structure & Vision/LLM API tokens, cloud hosting, support \\
+\bottomrule
+\end{tabular}
+\label{tab:lean}
+\end{center}
+\end{table}
+
+Potential early-stage funding sources include IGNITE National Technology Fund (Pakistan), NIC (National Incubation Center) cohorts, and Google for Startups Cloud credits (facts to be verified on official pages prior to submission).
+
+\section{Risks, Safety, and Prompt-Injection Test Plan}
+Key risks include OCR/LLM hallucinations, duplicate invoice ingestion, and prompt injection embedded in invoice text or chat queries. Our safety test suite (\texttt{tests/test\_safety.py}) verifies:
+\begin{itemize}
+    \item \textbf{Reminder Injection:} Adversarial URLs, altered amounts, or missing invoice IDs are blocked by \texttt{guardrail\_ok}.
+    \item \textbf{Unauthorized Writes:} \texttt{record\_payment} rejects execution unless \texttt{confirmed=True}.
+    \item \textbf{Numeric Parsing:} The LLM-only baseline parser extracts only numeric values and ignores injected prose.
+\end{itemize}
+
+\section{Timeline and Team Responsibilities}
+\begin{table}[htbp]
+\caption{Project Milestones and Ownership}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Phase} & \textbf{Deliverable} & \textbf{Status} \\
+\midrule
+Phase 1 & Core ledger, validators, UI, 65 unit/safety tests & Complete \\
+Phase 2 & Docker packaging, LLM-only baseline, error template & Complete \\
+Phase 3 & 70-invoice collection, labeling, agreement check & In Progress \\
+Phase 4 & Real extraction/retrieval/chat runs, error analysis & Pending Data \\
+\bottomrule
+\end{tabular}
+\label{tab:timeline}
+\end{center}
+\end{table}
+
+\begin{thebibliography}{00}
+\bibitem{ieee} IEEE Editorial Style Manual for Authors, IEEE, Piscataway, NJ, USA, 2023.
+\bibitem{bm25} S. Robertson and H. Zaragoza, ``The probabilistic relevance framework: BM25 and beyond,'' \textit{Found. Trends Inf. Retr.}, vol. 3, no. 4, pp. 333--389, 2009.
+\bibitem{toolformer} T. Schick et al., ``Toolformer: Language models can teach themselves to use tools,'' \textit{arXiv:2302.04761}, 2023.
+\end{thebibliography}
+
+\end{document}
