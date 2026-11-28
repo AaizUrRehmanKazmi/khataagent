@@ -100,7 +100,7 @@ Open the [dashboard](http://127.0.0.1:8000/). The Compose status should show `he
 
 To stop the demo, run `docker compose --env-file NUL down`.
 
-On 28 November 2026, Compose accepted the configuration, the dashboard handler returned the KhataAgent HTML file, and the `/stats` handler returned pipeline metrics. End-to-end Docker verification is pending because this session could not access the Docker Engine. Render required sign-in, so there is no public demo URL.
+Verified locally with Docker Compose on 28 November 2026. The image built successfully, Compose reported the container as `healthy`, and `/stats` returned JSON with zero extraction runs on the fresh ledger. The dashboard loaded at `http://127.0.0.1:8000/` and its Stats tab displayed the pipeline metrics. Render required sign-in, so there is no public demo URL.
 
 ## Honest notes for your viva
 
