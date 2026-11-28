@@ -1,0 +1,1801 @@
+{
+  "synthetic": true,
+  "n_docs": 150,
+  "n_queries": 64,
+  "queries": [
+    {
+      "q": "Zeeshan Food paint",
+      "relevant": [
+        3,
+        110,
+        130
+      ],
+      "type": "lexical",
+      "customer": "Zeeshan Foods",
+      "category": "paint"
+    },
+    {
+      "q": "staple cereal for Zeeshan Foods",
+      "relevant": [
+        41,
+        121,
+        123
+      ],
+      "type": "semantic",
+      "customer": "Zeeshan Foods",
+      "category": "rice"
+    },
+    {
+      "q": "invoice with rebar from City Mart",
+      "relevant": [
+        15,
+        47,
+        72,
+        84
+      ],
+      "type": "semantic",
+      "customer": "City Mart",
+      "category": "steel"
+    },
+    {
+      "q": "electrical cable for Citymart",
+      "relevant": [
+        43
+      ],
+      "type": "semantic",
+      "customer": "City Mart",
+      "category": "wire"
+    },
+    {
+      "q": "Pak Steels bathroom surfaces",
+      "relevant": [
+        97
+      ],
+      "type": "semantic",
+      "customer": "Pak Steel",
+      "category": "tiles"
+    },
+    {
+      "q": "sunflower oil for noor",
+      "relevant": [
+        5,
+        11,
+        29,
+        93
+      ],
+      "type": "partial",
+      "customer": "Noor Hardware",
+      "category": "oil"
+    },
+    {
+      "q": "invoice with rebar from Noor Hardware",
+      "relevant": [
+        62,
+        109
+      ],
+      "type": "semantic",
+      "customer": "Noor Hardware",
+      "category": "steel"
+    },
+    {
+      "q": "rice for pak steel",
+      "relevant": [
+        31,
+        76
+      ],
+      "type": "lexical",
+      "customer": "Pak Steel",
+      "category": "rice"
+    },
+    {
+      "q": "Green Valley Farms floor tiles",
+      "relevant": [
+        136
+      ],
+      "type": "lexical",
+      "customer": "Green Valley Farms",
+      "category": "tiles"
+    },
+    {
+      "q": "green valley portland bags",
+      "relevant": [
+        64,
+        150
+      ],
+      "type": "lexical",
+      "customer": "Green Valley Farms",
+      "category": "cement"
+    },
+    {
+      "q": "Metro Electrics decorating coating",
+      "relevant": [
+        118
+      ],
+      "type": "semantic",
+      "customer": "Metro Electric",
+      "category": "paint"
+    },
+    {
+      "q": "invoice with light bulbs from ali traders",
+      "relevant": [
+        68,
+        134
+      ],
+      "type": "partial",
+      "customer": "Ali Traders",
+      "category": "lighting"
+    },
+    {
+      "q": "lamps for Metro Electrics",
+      "relevant": [
+        16,
+        21
+      ],
+      "type": "semantic",
+      "customer": "Metro Electric",
+      "category": "lighting"
+    },
+    {
+      "q": "electrical cable for Bismillah Store",
+      "relevant": [
+        17,
+        138
+      ],
+      "type": "semantic",
+      "customer": "Bismillah Store",
+      "category": "wire"
+    },
+    {
+      "q": "invoice with sunflower oil from ali traders",
+      "relevant": [
+        19,
+        59
+      ],
+      "type": "partial",
+      "customer": "Ali Traders",
+      "category": "oil"
+    },
+    {
+      "q": "Zeeshan Foods electrical cable",
+      "relevant": [
+        36,
+        145
+      ],
+      "type": "semantic",
+      "customer": "Zeeshan Foods",
+      "category": "wire"
+    },
+    {
+      "q": "invoice with ceramic from zeeshan",
+      "relevant": [
+        36,
+        130
+      ],
+      "type": "partial",
+      "customer": "Zeeshan Foods",
+      "category": "tiles"
+    },
+    {
+      "q": "invoice with copper wire from Noor Hardwares",
+      "relevant": [
+        1,
+        52,
+        148
+      ],
+      "type": "partial",
+      "customer": "Noor Hardware",
+      "category": "wire"
+    },
+    {
+      "q": "rebar for Lahore Tile",
+      "relevant": [
+        27,
+        79,
+        83
+      ],
+      "type": "partial",
+      "customer": "Lahore Tiles",
+      "category": "steel"
+    },
+    {
+      "q": "steel rods for bismillah",
+      "relevant": [
+        67,
+        87,
+        88,
+        138
+      ],
+      "type": "partial",
+      "customer": "Bismillah Store",
+      "category": "steel"
+    },
+    {
+      "q": "green valley decorating coating",
+      "relevant": [
+        77,
+        78
+      ],
+      "type": "semantic",
+      "customer": "Green Valley Farms",
+      "category": "paint"
+    },
+    {
+      "q": "invoice with emulsion from Khan Enterprises",
+      "relevant": [
+        40,
+        92
+      ],
+      "type": "semantic",
+      "customer": "Khan Enterprises",
+      "category": "paint"
+    },
+    {
+      "q": "invoice with floor tiles from Metro Electric",
+      "relevant": [
+        9,
+        32,
+        99,
+        126,
+        149
+      ],
+      "type": "lexical",
+      "customer": "Metro Electric",
+      "category": "tiles"
+    },
+    {
+      "q": "illumination fixtures for Green Valley Farm",
+      "relevant": [
+        54,
+        89
+      ],
+      "type": "semantic",
+      "customer": "Green Valley Farms",
+      "category": "lighting"
+    },
+    {
+      "q": "invoice with cooking oil from green valley",
+      "relevant": [
+        64,
+        75,
+        82,
+        143
+      ],
+      "type": "partial",
+      "customer": "Green Valley Farms",
+      "category": "oil"
+    },
+    {
+      "q": "Noor Hardwares portland bags",
+      "relevant": [
+        45
+      ],
+      "type": "lexical",
+      "customer": "Noor Hardware",
+      "category": "cement"
+    },
+    {
+      "q": "bathroom surfaces for Noor Hardwares",
+      "relevant": [
+        1,
+        5,
+        46,
+        63,
+        80
+      ],
+      "type": "semantic",
+      "customer": "Noor Hardware",
+      "category": "tiles"
+    },
+    {
+      "q": "cooking oil for zeeshan",
+      "relevant": [
+        12,
+        65,
+        101,
+        103
+      ],
+      "type": "partial",
+      "customer": "Zeeshan Foods",
+      "category": "oil"
+    },
+    {
+      "q": "lamps for Bismillah Stores",
+      "relevant": [
+        55,
+        91,
+        114
+      ],
+      "type": "semantic",
+      "customer": "Bismillah Store",
+      "category": "lighting"
+    },
+    {
+      "q": "invoice with steel rods from ali traders",
+      "relevant": [
+        6,
+        57,
+        68
+      ],
+      "type": "lexical",
+      "customer": "Ali Traders",
+      "category": "steel"
+    },
+    {
+      "q": "khan cement",
+      "relevant": [
+        111,
+        131
+      ],
+      "type": "lexical",
+      "customer": "Khan Enterprises",
+      "category": "cement"
+    },
+    {
+      "q": "Metro Electric cooking oil",
+      "relevant": [
+        8,
+        48,
+        139
+      ],
+      "type": "partial",
+      "customer": "Metro Electric",
+      "category": "oil"
+    },
+    {
+      "q": "electrical cable for Khan Enterprises",
+      "relevant": [
+        96,
+        105,
+        147
+      ],
+      "type": "semantic",
+      "customer": "Khan Enterprises",
+      "category": "wire"
+    },
+    {
+      "q": "electrical cable for Metro Electrics",
+      "relevant": [
+        106,
+        118
+      ],
+      "type": "semantic",
+      "customer": "Metro Electric",
+      "category": "wire"
+    },
+    {
+      "q": "sunflower oil for lahore",
+      "relevant": [
+        28,
+        73,
+        132
+      ],
+      "type": "partial",
+      "customer": "Lahore Tiles",
+      "category": "oil"
+    },
+    {
+      "q": "Noor Hardwares illumination fixtures",
+      "relevant": [
+        22
+      ],
+      "type": "semantic",
+      "customer": "Noor Hardware",
+      "category": "lighting"
+    },
+    {
+      "q": "lahore staple cereal",
+      "relevant": [
+        30,
+        135,
+        144
+      ],
+      "type": "semantic",
+      "customer": "Lahore Tiles",
+      "category": "rice"
+    },
+    {
+      "q": "Metro Electrics portland bags",
+      "relevant": [
+        2,
+        32,
+        35,
+        74
+      ],
+      "type": "partial",
+      "customer": "Metro Electric",
+      "category": "cement"
+    },
+    {
+      "q": "sunflower oil for Khan Enterprise",
+      "relevant": [
+        26,
+        129,
+        140
+      ],
+      "type": "partial",
+      "customer": "Khan Enterprises",
+      "category": "oil"
+    },
+    {
+      "q": "invoice with copper wire from Lahore Tile",
+      "relevant": [
+        4,
+        49,
+        107
+      ],
+      "type": "partial",
+      "customer": "Lahore Tiles",
+      "category": "wire"
+    },
+    {
+      "q": "lahore floor tiles",
+      "relevant": [
+        132,
+        141
+      ],
+      "type": "lexical",
+      "customer": "Lahore Tiles",
+      "category": "tiles"
+    },
+    {
+      "q": "portland bags for Bismillah Store",
+      "relevant": [
+        20,
+        23,
+        55,
+        91,
+        108
+      ],
+      "type": "partial",
+      "customer": "Bismillah Store",
+      "category": "cement"
+    },
+    {
+      "q": "invoice with basmati from Ali Trader",
+      "relevant": [
+        25,
+        116
+      ],
+      "type": "lexical",
+      "customer": "Ali Traders",
+      "category": "rice"
+    },
+    {
+      "q": "pak steel metal conductors",
+      "relevant": [
+        120
+      ],
+      "type": "semantic",
+      "customer": "Pak Steel",
+      "category": "wire"
+    },
+    {
+      "q": "invoice with cement from Zeeshan Food",
+      "relevant": [
+        65,
+        133,
+        145
+      ],
+      "type": "lexical",
+      "customer": "Zeeshan Foods",
+      "category": "cement"
+    },
+    {
+      "q": "decorating coating for bismillah",
+      "relevant": [
+        95
+      ],
+      "type": "semantic",
+      "customer": "Bismillah Store",
+      "category": "paint"
+    },
+    {
+      "q": "invoice with ceramic from Citymart",
+      "relevant": [
+        94
+      ],
+      "type": "lexical",
+      "customer": "City Mart",
+      "category": "tiles"
+    },
+    {
+      "q": "green valley metal conductors",
+      "relevant": [
+        54,
+        89,
+        98
+      ],
+      "type": "semantic",
+      "customer": "Green Valley Farms",
+      "category": "wire"
+    },
+    {
+      "q": "invoice with ceramic from Bismillah Stores",
+      "relevant": [
+        10
+      ],
+      "type": "lexical",
+      "customer": "Bismillah Store",
+      "category": "tiles"
+    },
+    {
+      "q": "Metro Electrics reinforcing iron",
+      "relevant": [
+        99,
+        124
+      ],
+      "type": "semantic",
+      "customer": "Metro Electric",
+      "category": "steel"
+    },
+    {
+      "q": "invoice with concrete binder from Ali Traders",
+      "relevant": [
+        59,
+        90
+      ],
+      "type": "semantic",
+      "customer": "Ali Traders",
+      "category": "cement"
+    },
+    {
+      "q": "invoice with light bulbs from Pak Steels",
+      "relevant": [
+        24
+      ],
+      "type": "lexical",
+      "customer": "Pak Steel",
+      "category": "lighting"
+    },
+    {
+      "q": "invoice with emulsion from Lahore Tile",
+      "relevant": [
+        4,
+        53,
+        58
+      ],
+      "type": "semantic",
+      "customer": "Lahore Tiles",
+      "category": "paint"
+    },
+    {
+      "q": "Zeeshan Food lamps",
+      "relevant": [
+        7,
+        71,
+        101,
+        102,
+        142
+      ],
+      "type": "partial",
+      "customer": "Zeeshan Foods",
+      "category": "lighting"
+    },
+    {
+      "q": "invoice with illumination fixtures from lahore",
+      "relevant": [
+        141,
+        144
+      ],
+      "type": "semantic",
+      "customer": "Lahore Tiles",
+      "category": "lighting"
+    },
+    {
+      "q": "Green Valley Farm rebar",
+      "relevant": [
+        82,
+        128,
+        136
+      ],
+      "type": "partial",
+      "customer": "Green Valley Farms",
+      "category": "steel"
+    },
+    {
+      "q": "invoice with decorating coating from Citymart",
+      "relevant": [
+        43,
+        44
+      ],
+      "type": "semantic",
+      "customer": "City Mart",
+      "category": "paint"
+    },
+    {
+      "q": "portland bags for Pak Steels",
+      "relevant": [
+        31,
+        39,
+        42
+      ],
+      "type": "partial",
+      "customer": "Pak Steel",
+      "category": "cement"
+    },
+    {
+      "q": "Khan Enterprise staple cereal",
+      "relevant": [
+        100,
+        104,
+        112,
+        127
+      ],
+      "type": "semantic",
+      "customer": "Khan Enterprises",
+      "category": "rice"
+    },
+    {
+      "q": "basmati for green valley",
+      "relevant": [
+        61,
+        75,
+        77,
+        98
+      ],
+      "type": "partial",
+      "customer": "Green Valley Farms",
+      "category": "rice"
+    },
+    {
+      "q": "metal conductors for Ali Traders",
+      "relevant": [
+        6,
+        56
+      ],
+      "type": "semantic",
+      "customer": "Ali Traders",
+      "category": "wire"
+    },
+    {
+      "q": "Bismillah Stores sunflower oil",
+      "relevant": [
+        87
+      ],
+      "type": "lexical",
+      "customer": "Bismillah Store",
+      "category": "oil"
+    },
+    {
+      "q": "invoice with kitchen fats from Pak Steel",
+      "relevant": [
+        50,
+        51
+      ],
+      "type": "semantic",
+      "customer": "Pak Steel",
+      "category": "oil"
+    },
+    {
+      "q": "ali traders bathroom surfaces",
+      "relevant": [
+        14,
+        66,
+        85
+      ],
+      "type": "semantic",
+      "customer": "Ali Traders",
+      "category": "tiles"
+    }
+  ],
+  "results": {
+    "keyword (baseline)": {
+      "n": 64,
+      "MRR": 0.5579613095238095,
+      "nDCG@10": 0.5330412640557779,
+      "Recall@3": 0.3677083333333333,
+      "Recall@5": 0.47994791666666664,
+      "Recall@10": 0.69921875,
+      "Hit@1": 0.4375,
+      "by_type": {
+        "lexical": {
+          "n": 15,
+          "MRR": 0.7788888888888889,
+          "nDCG@10": 0.7947541904612039,
+          "Recall@3": 0.74,
+          "Recall@5": 0.8666666666666667,
+          "Recall@10": 0.9333333333333333,
+          "Hit@1": 0.6666666666666666
+        },
+        "partial": {
+          "n": 19,
+          "MRR": 0.8058479532163743,
+          "nDCG@10": 0.6525620523625473,
+          "Recall@3": 0.4359649122807017,
+          "Recall@5": 0.4903508771929824,
+          "Recall@10": 0.7114035087719298,
+          "Hit@1": 0.7368421052631579
+        },
+        "semantic": {
+          "n": 30,
+          "MRR": 0.2905026455026455,
+          "nDCG@10": 0.3264883015921109,
+          "Recall@3": 0.13833333333333334,
+          "Recall@5": 0.28,
+          "Recall@10": 0.5744444444444444,
+          "Hit@1": 0.13333333333333333
+        }
+      },
+      "MRR_CI95": [
+        0.4623263888888889,
+        0.669047619047619
+      ]
+    },
+    "bm25": {
+      "n": 64,
+      "MRR": 0.5978422619047619,
+      "nDCG@10": 0.5594298705812627,
+      "Recall@3": 0.39427083333333335,
+      "Recall@5": 0.490625,
+      "Recall@10": 0.7049479166666667,
+      "Hit@1": 0.515625,
+      "by_type": {
+        "lexical": {
+          "n": 15,
+          "MRR": 0.95,
+          "nDCG@10": 0.9391730039993917,
+          "Recall@3": 0.84,
+          "Recall@5": 0.9666666666666667,
+          "Recall@10": 1.0,
+          "Hit@1": 0.9333333333333333
+        },
+        "partial": {
+          "n": 19,
+          "MRR": 0.9110275689223059,
+          "nDCG@10": 0.6880921903696597,
+          "Recall@3": 0.4526315789473684,
+          "Recall@5": 0.5324561403508772,
+          "Recall@10": 0.7070175438596491,
+          "Hit@1": 0.8947368421052632
+        },
+        "semantic": {
+          "n": 30,
+          "MRR": 0.22341269841269842,
+          "nDCG@10": 0.28807216800621327,
+          "Recall@3": 0.13444444444444445,
+          "Recall@5": 0.2261111111111111,
+          "Recall@10": 0.5561111111111111,
+          "Hit@1": 0.06666666666666667
+        }
+      },
+      "MRR_CI95": [
+        0.4912140376984127,
+        0.7027467757936507
+      ]
+    },
+    "tfidf_char": {
+      "n": 64,
+      "MRR": 0.5723710317460318,
+      "nDCG@10": 0.5022677019769451,
+      "Recall@3": 0.340625,
+      "Recall@5": 0.38776041666666666,
+      "Recall@10": 0.6278645833333333,
+      "Hit@1": 0.5,
+      "by_type": {
+        "lexical": {
+          "n": 15,
+          "MRR": 0.9,
+          "nDCG@10": 0.8136117326103206,
+          "Recall@3": 0.7177777777777777,
+          "Recall@5": 0.7177777777777777,
+          "Recall@10": 0.851111111111111,
+          "Hit@1": 0.8666666666666667
+        },
+        "partial": {
+          "n": 19,
+          "MRR": 0.9473684210526315,
+          "nDCG@10": 0.671371834610567,
+          "Recall@3": 0.45,
+          "Recall@5": 0.5210526315789474,
+          "Recall@10": 0.6543859649122807,
+          "Hit@1": 0.9473684210526315
+        },
+        "semantic": {
+          "n": 30,
+          "MRR": 0.17105820105820105,
+          "nDCG@10": 0.23949640265896363,
+          "Recall@3": 0.08277777777777778,
+          "Recall@5": 0.13833333333333334,
+          "Recall@10": 0.4994444444444444,
+          "Hit@1": 0.03333333333333333
+        }
+      },
+      "MRR_CI95": [
+        0.46762152777777777,
+        0.676171875
+      ]
+    },
+    "dense": {
+      "n": 64,
+      "MRR": 0.8377604166666667,
+      "nDCG@10": 0.797646105586975,
+      "Recall@3": 0.6833333333333333,
+      "Recall@5": 0.8080729166666667,
+      "Recall@10": 0.89453125,
+      "Hit@1": 0.75,
+      "by_type": {
+        "lexical": {
+          "n": 15,
+          "MRR": 0.95,
+          "nDCG@10": 0.8892649094614608,
+          "Recall@3": 0.7622222222222222,
+          "Recall@5": 0.9,
+          "Recall@10": 0.9444444444444444,
+          "Hit@1": 0.9333333333333333
+        },
+        "partial": {
+          "n": 19,
+          "MRR": 0.9649122807017543,
+          "nDCG@10": 0.8371792595724143,
+          "Recall@3": 0.6684210526315789,
+          "Recall@5": 0.7657894736842106,
+          "Recall@10": 0.8640350877192983,
+          "Hit@1": 0.9473684210526315
+        },
+        "semantic": {
+          "n": 30,
+          "MRR": 0.7011111111111111,
+          "nDCG@10": 0.7267990394589539,
+          "Recall@3": 0.6533333333333334,
+          "Recall@5": 0.788888888888889,
+          "Recall@10": 0.888888888888889,
+          "Hit@1": 0.5333333333333333
+        }
+      },
+      "MRR_CI95": [
+        0.7666666666666667,
+        0.9059895833333333
+      ]
+    },
+    "hybrid (bm25+dense)": {
+      "n": 64,
+      "MRR": 0.7562686011904762,
+      "nDCG@10": 0.7409290239635834,
+      "Recall@3": 0.5955729166666667,
+      "Recall@5": 0.70703125,
+      "Recall@10": 0.8901041666666667,
+      "Hit@1": 0.640625,
+      "by_type": {
+        "lexical": {
+          "n": 15,
+          "MRR": 0.9666666666666667,
+          "nDCG@10": 0.9511924247954425,
+          "Recall@3": 0.8955555555555555,
+          "Recall@5": 0.9444444444444444,
+          "Recall@10": 1.0,
+          "Hit@1": 0.9333333333333333
+        },
+        "partial": {
+          "n": 19,
+          "MRR": 0.9298245614035089,
+          "nDCG@10": 0.7953208523513443,
+          "Recall@3": 0.5526315789473685,
+          "Recall@5": 0.6614035087719298,
+          "Recall@10": 0.8464912280701754,
+          "Hit@1": 0.8947368421052632
+        },
+        "semantic": {
+          "n": 30,
+          "MRR": 0.5411507936507937,
+          "nDCG@10": 0.6013491655687386,
+          "Recall@3": 0.4727777777777778,
+          "Recall@5": 0.6172222222222222,
+          "Recall@10": 0.8627777777777778,
+          "Hit@1": 0.3333333333333333
+        }
+      },
+      "MRR_CI95": [
+        0.6724702380952381,
+        0.8350260416666667
+      ]
+    }
+  },
+  "failure_examples": [
+    {
+      "system": "keyword (baseline)",
+      "query": "staple cereal for Zeeshan Foods",
+      "type": "semantic",
+      "relevant": [
+        41,
+        121,
+        123
+      ],
+      "top3": [
+        3,
+        7,
+        12
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "keyword (baseline)",
+      "query": "invoice with rebar from City Mart",
+      "type": "semantic",
+      "relevant": [
+        15,
+        47,
+        72,
+        84
+      ],
+      "top3": [
+        13,
+        15,
+        18
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "keyword (baseline)",
+      "query": "electrical cable for Citymart",
+      "type": "semantic",
+      "relevant": [
+        43
+      ],
+      "top3": [
+        1,
+        49,
+        6
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "keyword (baseline)",
+      "query": "Pak Steels bathroom surfaces",
+      "type": "semantic",
+      "relevant": [
+        97
+      ],
+      "top3": [
+        24,
+        31,
+        39
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "keyword (baseline)",
+      "query": "invoice with rebar from Noor Hardware",
+      "type": "semantic",
+      "relevant": [
+        62,
+        109
+      ],
+      "top3": [
+        1,
+        5,
+        11
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "keyword (baseline)",
+      "query": "rice for pak steel",
+      "type": "lexical",
+      "relevant": [
+        31,
+        76
+      ],
+      "top3": [
+        15,
+        31,
+        42
+      ],
+      "cause": "customer_or_ranking_error"
+    },
+    {
+      "system": "keyword (baseline)",
+      "query": "green valley portland bags",
+      "type": "lexical",
+      "relevant": [
+        64,
+        150
+      ],
+      "top3": [
+        54,
+        61,
+        64
+      ],
+      "cause": "customer_or_ranking_error"
+    },
+    {
+      "system": "keyword (baseline)",
+      "query": "Metro Electrics decorating coating",
+      "type": "semantic",
+      "relevant": [
+        118
+      ],
+      "top3": [
+        2,
+        8,
+        9
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "keyword (baseline)",
+      "query": "invoice with light bulbs from ali traders",
+      "type": "partial",
+      "relevant": [
+        68,
+        134
+      ],
+      "top3": [
+        6,
+        14,
+        19
+      ],
+      "cause": "customer_or_ranking_error"
+    },
+    {
+      "system": "keyword (baseline)",
+      "query": "lamps for Metro Electrics",
+      "type": "semantic",
+      "relevant": [
+        16,
+        21
+      ],
+      "top3": [
+        2,
+        6,
+        8
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "keyword (baseline)",
+      "query": "electrical cable for Bismillah Store",
+      "type": "semantic",
+      "relevant": [
+        17,
+        138
+      ],
+      "top3": [
+        88,
+        138,
+        1
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "keyword (baseline)",
+      "query": "Zeeshan Foods electrical cable",
+      "type": "semantic",
+      "relevant": [
+        36,
+        145
+      ],
+      "top3": [
+        1,
+        3,
+        7
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "bm25",
+      "query": "staple cereal for Zeeshan Foods",
+      "type": "semantic",
+      "relevant": [
+        41,
+        121,
+        123
+      ],
+      "top3": [
+        7,
+        12,
+        41
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "bm25",
+      "query": "invoice with rebar from City Mart",
+      "type": "semantic",
+      "relevant": [
+        15,
+        47,
+        72,
+        84
+      ],
+      "top3": [
+        18,
+        37,
+        38
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "bm25",
+      "query": "electrical cable for Citymart",
+      "type": "semantic",
+      "relevant": [
+        43
+      ],
+      "top3": [
+        49,
+        1
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "bm25",
+      "query": "Pak Steels bathroom surfaces",
+      "type": "semantic",
+      "relevant": [
+        97
+      ],
+      "top3": [
+        86,
+        113,
+        117
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "bm25",
+      "query": "invoice with rebar from Noor Hardware",
+      "type": "semantic",
+      "relevant": [
+        62,
+        109
+      ],
+      "top3": [
+        11,
+        22,
+        46
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "bm25",
+      "query": "Metro Electrics decorating coating",
+      "type": "semantic",
+      "relevant": [
+        118
+      ],
+      "top3": [
+        2,
+        9,
+        16
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "bm25",
+      "query": "lamps for Metro Electrics",
+      "type": "semantic",
+      "relevant": [
+        16,
+        21
+      ],
+      "top3": [
+        2,
+        9,
+        16
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "bm25",
+      "query": "electrical cable for Bismillah Store",
+      "type": "semantic",
+      "relevant": [
+        17,
+        138
+      ],
+      "top3": [
+        49,
+        1,
+        10
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "bm25",
+      "query": "Zeeshan Foods electrical cable",
+      "type": "semantic",
+      "relevant": [
+        36,
+        145
+      ],
+      "top3": [
+        49,
+        1,
+        7
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "bm25",
+      "query": "steel rods for bismillah",
+      "type": "partial",
+      "relevant": [
+        67,
+        87,
+        88,
+        138
+      ],
+      "top3": [
+        113,
+        117,
+        57
+      ],
+      "cause": "customer_or_ranking_error"
+    },
+    {
+      "system": "bm25",
+      "query": "green valley decorating coating",
+      "type": "semantic",
+      "relevant": [
+        77,
+        78
+      ],
+      "top3": [
+        61,
+        78,
+        128
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "bm25",
+      "query": "illumination fixtures for Green Valley Farm",
+      "type": "semantic",
+      "relevant": [
+        54,
+        89
+      ],
+      "top3": [
+        61,
+        78,
+        128
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "tfidf_char",
+      "query": "staple cereal for Zeeshan Foods",
+      "type": "semantic",
+      "relevant": [
+        41,
+        121,
+        123
+      ],
+      "top3": [
+        133,
+        71,
+        102
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "tfidf_char",
+      "query": "invoice with rebar from City Mart",
+      "type": "semantic",
+      "relevant": [
+        15,
+        47,
+        72,
+        84
+      ],
+      "top3": [
+        37,
+        69,
+        115
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "tfidf_char",
+      "query": "electrical cable for Citymart",
+      "type": "semantic",
+      "relevant": [
+        43
+      ],
+      "top3": [
+        49,
+        1,
+        139
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "tfidf_char",
+      "query": "Pak Steels bathroom surfaces",
+      "type": "semantic",
+      "relevant": [
+        97
+      ],
+      "top3": [
+        86,
+        113,
+        117
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "tfidf_char",
+      "query": "invoice with rebar from Noor Hardware",
+      "type": "semantic",
+      "relevant": [
+        62,
+        109
+      ],
+      "top3": [
+        63,
+        80,
+        52
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "tfidf_char",
+      "query": "rice for pak steel",
+      "type": "lexical",
+      "relevant": [
+        31,
+        76
+      ],
+      "top3": [
+        86,
+        76,
+        113
+      ],
+      "cause": "customer_or_ranking_error"
+    },
+    {
+      "system": "tfidf_char",
+      "query": "Metro Electrics decorating coating",
+      "type": "semantic",
+      "relevant": [
+        118
+      ],
+      "top3": [
+        139,
+        16,
+        149
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "tfidf_char",
+      "query": "lamps for Metro Electrics",
+      "type": "semantic",
+      "relevant": [
+        16,
+        21
+      ],
+      "top3": [
+        149,
+        16,
+        2
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "tfidf_char",
+      "query": "electrical cable for Bismillah Store",
+      "type": "semantic",
+      "relevant": [
+        17,
+        138
+      ],
+      "top3": [
+        49,
+        88,
+        114
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "tfidf_char",
+      "query": "Zeeshan Foods electrical cable",
+      "type": "semantic",
+      "relevant": [
+        36,
+        145
+      ],
+      "top3": [
+        49,
+        1,
+        12
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "tfidf_char",
+      "query": "green valley decorating coating",
+      "type": "semantic",
+      "relevant": [
+        77,
+        78
+      ],
+      "top3": [
+        75,
+        128,
+        61
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "tfidf_char",
+      "query": "invoice with emulsion from Khan Enterprises",
+      "type": "semantic",
+      "relevant": [
+        40,
+        92
+      ],
+      "top3": [
+        112,
+        127,
+        105
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "dense",
+      "query": "staple cereal for Zeeshan Foods",
+      "type": "semantic",
+      "relevant": [
+        41,
+        121,
+        123
+      ],
+      "top3": [
+        12,
+        121,
+        123
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "dense",
+      "query": "invoice with rebar from City Mart",
+      "type": "semantic",
+      "relevant": [
+        15,
+        47,
+        72,
+        84
+      ],
+      "top3": [
+        79,
+        67,
+        18
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "dense",
+      "query": "electrical cable for Citymart",
+      "type": "semantic",
+      "relevant": [
+        43
+      ],
+      "top3": [
+        49,
+        106,
+        38
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "dense",
+      "query": "Pak Steels bathroom surfaces",
+      "type": "semantic",
+      "relevant": [
+        97
+      ],
+      "top3": [
+        86,
+        97,
+        39
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "dense",
+      "query": "invoice with rebar from Noor Hardware",
+      "type": "semantic",
+      "relevant": [
+        62,
+        109
+      ],
+      "top3": [
+        1,
+        79,
+        63
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "dense",
+      "query": "Metro Electrics decorating coating",
+      "type": "semantic",
+      "relevant": [
+        118
+      ],
+      "top3": [
+        9,
+        118,
+        99
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "dense",
+      "query": "invoice with emulsion from Khan Enterprises",
+      "type": "semantic",
+      "relevant": [
+        40,
+        92
+      ],
+      "top3": [
+        26,
+        110,
+        146
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "dense",
+      "query": "electrical cable for Khan Enterprises",
+      "type": "semantic",
+      "relevant": [
+        96,
+        105,
+        147
+      ],
+      "top3": [
+        49,
+        105,
+        96
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "dense",
+      "query": "electrical cable for Metro Electrics",
+      "type": "semantic",
+      "relevant": [
+        106,
+        118
+      ],
+      "top3": [
+        49,
+        106,
+        1
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "dense",
+      "query": "sunflower oil for lahore",
+      "type": "partial",
+      "relevant": [
+        28,
+        73,
+        132
+      ],
+      "top3": [
+        26,
+        19,
+        73
+      ],
+      "cause": "customer_or_ranking_error"
+    },
+    {
+      "system": "dense",
+      "query": "decorating coating for bismillah",
+      "type": "semantic",
+      "relevant": [
+        95
+      ],
+      "top3": [
+        10,
+        95,
+        20
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "dense",
+      "query": "invoice with concrete binder from Ali Traders",
+      "type": "semantic",
+      "relevant": [
+        59,
+        90
+      ],
+      "top3": [
+        66,
+        85,
+        90
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "hybrid (bm25+dense)",
+      "query": "staple cereal for Zeeshan Foods",
+      "type": "semantic",
+      "relevant": [
+        41,
+        121,
+        123
+      ],
+      "top3": [
+        12,
+        41,
+        103
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "hybrid (bm25+dense)",
+      "query": "invoice with rebar from City Mart",
+      "type": "semantic",
+      "relevant": [
+        15,
+        47,
+        72,
+        84
+      ],
+      "top3": [
+        18,
+        38,
+        72
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "hybrid (bm25+dense)",
+      "query": "electrical cable for Citymart",
+      "type": "semantic",
+      "relevant": [
+        43
+      ],
+      "top3": [
+        49,
+        1,
+        106
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "hybrid (bm25+dense)",
+      "query": "Pak Steels bathroom surfaces",
+      "type": "semantic",
+      "relevant": [
+        97
+      ],
+      "top3": [
+        86,
+        97,
+        113
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "hybrid (bm25+dense)",
+      "query": "invoice with rebar from Noor Hardware",
+      "type": "semantic",
+      "relevant": [
+        62,
+        109
+      ],
+      "top3": [
+        63,
+        62,
+        80
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "hybrid (bm25+dense)",
+      "query": "Metro Electrics decorating coating",
+      "type": "semantic",
+      "relevant": [
+        118
+      ],
+      "top3": [
+        9,
+        2,
+        35
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "hybrid (bm25+dense)",
+      "query": "Zeeshan Foods electrical cable",
+      "type": "semantic",
+      "relevant": [
+        36,
+        145
+      ],
+      "top3": [
+        7,
+        49,
+        103
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "hybrid (bm25+dense)",
+      "query": "steel rods for bismillah",
+      "type": "partial",
+      "relevant": [
+        67,
+        87,
+        88,
+        138
+      ],
+      "top3": [
+        113,
+        117,
+        88
+      ],
+      "cause": "customer_or_ranking_error"
+    },
+    {
+      "system": "hybrid (bm25+dense)",
+      "query": "illumination fixtures for Green Valley Farm",
+      "type": "semantic",
+      "relevant": [
+        54,
+        89
+      ],
+      "top3": [
+        78,
+        54,
+        89
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "hybrid (bm25+dense)",
+      "query": "lamps for Bismillah Stores",
+      "type": "semantic",
+      "relevant": [
+        55,
+        91,
+        114
+      ],
+      "top3": [
+        10,
+        17,
+        114
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "hybrid (bm25+dense)",
+      "query": "electrical cable for Khan Enterprises",
+      "type": "semantic",
+      "relevant": [
+        96,
+        105,
+        147
+      ],
+      "top3": [
+        49,
+        1,
+        105
+      ],
+      "cause": "item_not_matched"
+    },
+    {
+      "system": "hybrid (bm25+dense)",
+      "query": "electrical cable for Metro Electrics",
+      "type": "semantic",
+      "relevant": [
+        106,
+        118
+      ],
+      "top3": [
+        49,
+        1,
+        21
+      ],
+      "cause": "item_not_matched"
+    }
+  ]
+}
