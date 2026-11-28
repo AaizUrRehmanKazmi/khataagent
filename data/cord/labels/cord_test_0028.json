@@ -1,0 +1,37 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0028",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "SAMGYOPSAL",
+      "qty": "2",
+      "unit_price": "97000.00",
+      "amount": "194000"
+    },
+    {
+      "description": "SUL LUNG TANG",
+      "qty": "1",
+      "unit_price": "75000.00",
+      "amount": "75000"
+    },
+    {
+      "description": "MAKOLI",
+      "qty": "1",
+      "unit_price": "100000.00",
+      "amount": "100000"
+    }
+  ],
+  "subtotal": "369000",
+  "tax": "38745",
+  "total": "426195",
+  "currency": "IDR"
+}

@@ -1,0 +1,55 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0014",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "RedVelvet Cheese Slc",
+      "qty": "1",
+      "unit_price": "38000.00",
+      "amount": "38000"
+    },
+    {
+      "description": "Chicken Baked Rice",
+      "qty": "1",
+      "unit_price": "55000.00",
+      "amount": "55000"
+    },
+    {
+      "description": "Fish n Chips",
+      "qty": "1",
+      "unit_price": "65000.00",
+      "amount": "65000"
+    },
+    {
+      "description": "Mushroom Soup",
+      "qty": "1",
+      "unit_price": "35000.00",
+      "amount": "35000"
+    },
+    {
+      "description": "Chamomile",
+      "qty": "1",
+      "unit_price": "25000.00",
+      "amount": "25000"
+    },
+    {
+      "description": "Iced Tea",
+      "qty": "1",
+      "unit_price": "20000.00",
+      "amount": "20000"
+    }
+  ],
+  "subtotal": "238000",
+  "tax": "25585",
+  "total": "281435",
+  "currency": "IDR"
+}

@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0040",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "Snack Lestari All",
+      "qty": "2",
+      "unit_price": "27000.00",
+      "amount": "54000"
+    },
+    {
+      "description": "Bakery Aneka Sisir Banana,Pizza,yoko,Mar mer,Daging,abon,keju,cokelat,dll",
+      "qty": "2",
+      "unit_price": "7000.00",
+      "amount": "14000"
+    }
+  ],
+  "subtotal": "68000",
+  "tax": "0",
+  "total": "68000",
+  "currency": "IDR"
+}

@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0056",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "AIR MINERAL",
+      "qty": "1",
+      "unit_price": "8181.00",
+      "amount": "8181"
+    }
+  ],
+  "subtotal": "8181",
+  "tax": "818",
+  "total": "8999",
+  "currency": "IDR"
+}

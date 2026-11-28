@@ -1,0 +1,37 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0033",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "GRILLED BABY POTATO (R",
+      "qty": "1",
+      "unit_price": "50500.00",
+      "amount": "50500"
+    },
+    {
+      "description": "HOT TUNA",
+      "qty": "1",
+      "unit_price": "67000.00",
+      "amount": "67000"
+    },
+    {
+      "description": "HOT TUNA",
+      "qty": "1",
+      "unit_price": "67000.00",
+      "amount": "67000"
+    }
+  ],
+  "subtotal": "117500",
+  "tax": "19557",
+  "total": "148127",
+  "currency": "IDR"
+}

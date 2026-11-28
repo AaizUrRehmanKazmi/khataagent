@@ -1,0 +1,323 @@
+{
+  "ocr_rules": {
+    "n": 60,
+    "schema_valid_rate": 0.0,
+    "field_accuracy": {
+      "supplier": 0.0,
+      "customer": 0.0,
+      "invoice_no": 0.0,
+      "issue_date": 0.0,
+      "due_date": 0.0,
+      "subtotal": 0.0,
+      "tax": 0.0,
+      "total": 0.0
+    },
+    "macro_field_accuracy": 0.0,
+    "line_item_f1": 0.0,
+    "latency_p50_s": 0.00015413761138916016,
+    "latency_p95_s": 0.00017189979553222656,
+    "cost_per_invoice_usd": 0.0,
+    "failures": [
+      {
+        "file": "cord_test_0000",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0001",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0002",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0003",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0004",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0005",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0006",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0007",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0008",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0009",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0010",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0011",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0012",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0013",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0014",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0015",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0016",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0017",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0018",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0019",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0020",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0021",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0022",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0023",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0024",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0025",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0026",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0027",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0028",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0029",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0030",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0031",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0032",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0033",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0034",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0035",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0036",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0037",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0038",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0039",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0040",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0041",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0042",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0043",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0044",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0045",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0046",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0047",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0048",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0049",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0050",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0051",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0052",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0053",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0054",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0055",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0056",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0057",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0058",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      },
+      {
+        "file": "cord_test_0059",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "No module named 'pytesseract'"
+      }
+    ]
+  }
+}

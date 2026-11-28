@@ -1,0 +1,37 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0039",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "LUNCH BOX 3P SET W/RED BAG & SP00 N.",
+      "qty": "8",
+      "unit_price": "243000.00",
+      "amount": "1944000"
+    },
+    {
+      "description": "RICE CASE 7L W/CUP",
+      "qty": "5",
+      "unit_price": "195000.00",
+      "amount": "975000"
+    },
+    {
+      "description": "LUNCH BOX 3P SET W/BLACK BAG & SP OON",
+      "qty": "4",
+      "unit_price": "243000.00",
+      "amount": "972000"
+    }
+  ],
+  "subtotal": "3891000",
+  "tax": "0",
+  "total": "3891000",
+  "currency": "IDR"
+}

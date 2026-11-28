@@ -1,0 +1,49 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0020",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "cashew nuts chkn",
+      "qty": "1",
+      "unit_price": "64500.00",
+      "amount": "64500"
+    },
+    {
+      "description": "garlic pepper beef",
+      "qty": "1",
+      "unit_price": "79500.00",
+      "amount": "79500"
+    },
+    {
+      "description": "red curry beef",
+      "qty": "1",
+      "unit_price": "69500.00",
+      "amount": "69500"
+    },
+    {
+      "description": "phad thai",
+      "qty": "1",
+      "unit_price": "64500.00",
+      "amount": "64500"
+    },
+    {
+      "description": "steamed rice",
+      "qty": "4",
+      "unit_price": "11900.00",
+      "amount": "47600"
+    }
+  ],
+  "subtotal": "325600",
+  "tax": "34351",
+  "total": "377859",
+  "currency": "IDR"
+}

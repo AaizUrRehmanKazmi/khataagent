@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0049",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "Ptgs Eggtart",
+      "qty": "1",
+      "unit_price": "12000.00",
+      "amount": "12000"
+    },
+    {
+      "description": "Choco Melt",
+      "qty": "1",
+      "unit_price": "11000.00",
+      "amount": "11000"
+    }
+  ],
+  "subtotal": "23000",
+  "tax": "0",
+  "total": "23000",
+  "currency": "IDR"
+}

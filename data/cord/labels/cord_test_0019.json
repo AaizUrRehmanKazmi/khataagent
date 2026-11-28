@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0019",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "AMBUSH DBL CHS",
+      "qty": "4",
+      "unit_price": "15000.00",
+      "amount": "60000"
+    },
+    {
+      "description": "AMBUSH CHS BUR",
+      "qty": "10",
+      "unit_price": "10000.00",
+      "amount": "100000"
+    }
+  ],
+  "subtotal": "160000",
+  "tax": "16000",
+  "total": "176000",
+  "currency": "IDR"
+}

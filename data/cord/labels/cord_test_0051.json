@@ -1,0 +1,43 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0051",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "(TA) NASI GRG TERI MEDAN",
+      "qty": "4",
+      "unit_price": "41365.00",
+      "amount": "165460"
+    },
+    {
+      "description": "(TA) BIHUN GORENG SEAFOOD",
+      "qty": "1",
+      "unit_price": "40456.00",
+      "amount": "40456"
+    },
+    {
+      "description": "(TA) KWETIAW SEAFOOD SIRAM",
+      "qty": "1",
+      "unit_price": "42274.00",
+      "amount": "42274"
+    },
+    {
+      "description": "(TA) NASI GORENG",
+      "qty": "2",
+      "unit_price": "27728.00",
+      "amount": "55456"
+    }
+  ],
+  "subtotal": "303646",
+  "tax": "30365",
+  "total": "334000",
+  "currency": "IDR"
+}

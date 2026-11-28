@@ -1,0 +1,37 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0026",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "Nasi Cap Cay Porsi B esar",
+      "qty": "1",
+      "unit_price": "65.00",
+      "amount": "65.000"
+    },
+    {
+      "description": "Teh Tawar",
+      "qty": "2",
+      "unit_price": "0.00",
+      "amount": "0"
+    },
+    {
+      "description": "Fu Yung Hai",
+      "qty": "1",
+      "unit_price": "65.00",
+      "amount": "65.000"
+    }
+  ],
+  "subtotal": "138.000",
+  "tax": "0",
+  "total": "138.000",
+  "currency": "IDR"
+}

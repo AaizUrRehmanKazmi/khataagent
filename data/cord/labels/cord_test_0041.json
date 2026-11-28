@@ -1,0 +1,79 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0041",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "Chicken Maryland",
+      "qty": "1",
+      "unit_price": "47619.00",
+      "amount": "47619.00"
+    },
+    {
+      "description": "Cappucino (Hot/Iced)",
+      "qty": "1",
+      "unit_price": "30303.00",
+      "amount": "30303.00"
+    },
+    {
+      "description": "Naga Lychee Juice",
+      "qty": "1",
+      "unit_price": "34632.00",
+      "amount": "34632.00"
+    },
+    {
+      "description": "Cafe Latte",
+      "qty": "1",
+      "unit_price": "30303.00",
+      "amount": "30303.00"
+    },
+    {
+      "description": "Hot Chocolate Marshmallo",
+      "qty": "1",
+      "unit_price": "30303.00",
+      "amount": "30303.00"
+    },
+    {
+      "description": "Chicken Cesar Salad",
+      "qty": "1",
+      "unit_price": "43290.00",
+      "amount": "43290.00"
+    },
+    {
+      "description": "Mineral Water",
+      "qty": "1",
+      "unit_price": "12987.00",
+      "amount": "12987.00"
+    },
+    {
+      "description": "Mineral Water",
+      "qty": "1",
+      "unit_price": "12987.00",
+      "amount": "12987.00"
+    },
+    {
+      "description": "Lychee/Peach/Lemon/Mango",
+      "qty": "1",
+      "unit_price": "25974.00",
+      "amount": "25974.00"
+    },
+    {
+      "description": "Chicken Maryland",
+      "qty": "1",
+      "unit_price": "47619.00",
+      "amount": "47619.00"
+    }
+  ],
+  "subtotal": "316017.00",
+  "tax": "0",
+  "total": "365000.00",
+  "currency": "IDR"
+}

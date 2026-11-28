@@ -111,7 +111,7 @@ Automated payment reminders (\texttt{app/reminders.py}) follow a 3-level escalat
 \section{Evaluation Plan and Metrics}
 We evaluate KhataAgent across four dimensions using a deterministic filename-hash dev/test split (\texttt{eval/split.py}):
 \begin{enumerate}
-    \item \textbf{Dataset \& Agreement:} $\sim$70 anonymized real invoices labeled by three team members; inter-annotator agreement measured via \texttt{eval/agreement.py}.
+    \item \textbf{Dataset \& Agreement:} For A3 initial benchmarking, we use 60+ labelled receipts from the public CORD v2 dataset (\texttt{naver-clova-ix/cord-v2}) converted to \texttt{ExtractedInvoice} JSON (\texttt{eval/convert\_cord.py}). In A4, we will collect $\sim$70 anonymized local shopkeeper invoices labeled by three team members, with inter-annotator agreement measured via \texttt{eval/agreement.py}.
     \item \textbf{Extraction Accuracy:} Field-level exact match, line-item F1, and end-to-end validation pass rate across the three extractors, plus latency and API cost (\texttt{eval/metrics.py}).
     \item \textbf{Retrieval Quality:} Recall@$k$ and MRR on 50+ real queries across all five retrieval methods.
     \item \textbf{Chat \& Usability:} Exact-match accuracy on 60 balance/overdue queries comparing tool calling vs.\ an LLM-only baseline (\texttt{eval/balance\_benchmark.py}), plus a 5-user usability study (3 invoices each, timed against manual entry).

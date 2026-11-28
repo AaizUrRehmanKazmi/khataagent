@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0043",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "Cheese Tart",
+      "qty": "6",
+      "unit_price": "27500.00",
+      "amount": "165000.00"
+    }
+  ],
+  "subtotal": "165000.00",
+  "tax": "15000.00",
+  "total": "165000.00",
+  "currency": "IDR"
+}

@@ -1,0 +1,37 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0025",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "TWIST STRAWBERRY DONUT",
+      "qty": "1",
+      "unit_price": "10000.00",
+      "amount": "10000"
+    },
+    {
+      "description": "TLJ CROQUETTE",
+      "qty": "1",
+      "unit_price": "17000.00",
+      "amount": "17000"
+    },
+    {
+      "description": "POTATO PEPPER BAGEL",
+      "qty": "1",
+      "unit_price": "16000.00",
+      "amount": "16000"
+    }
+  ],
+  "subtotal": "43000",
+  "tax": "0",
+  "total": "43000",
+  "currency": "IDR"
+}

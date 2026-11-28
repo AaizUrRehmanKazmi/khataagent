@@ -1,0 +1,37 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0001",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "J.STB PROMO",
+      "qty": "1",
+      "unit_price": "17500.00",
+      "amount": "17500"
+    },
+    {
+      "description": "Y.B.BAT",
+      "qty": "1",
+      "unit_price": "46000.00",
+      "amount": "46000"
+    },
+    {
+      "description": "Y.BASO PROM",
+      "qty": "1",
+      "unit_price": "27500.00",
+      "amount": "27500"
+    }
+  ],
+  "subtotal": "91000",
+  "tax": "0",
+  "total": "91000",
+  "currency": "IDR"
+}
