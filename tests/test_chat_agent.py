@@ -29,7 +29,7 @@ class FakeClient:
             name, args = self.pick(last)
             return SimpleNamespace(stop_reason="tool_use", content=[_tool_use(name, args)])
         result = json.loads(last[0]["content"])
-        if "outstanding" in result and "ageing" in result:
+        if "outstanding" in result:
             value = result["outstanding"]
         else:
             value = result.get("total_outstanding")
