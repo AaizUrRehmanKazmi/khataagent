@@ -16,7 +16,7 @@ from typing import Optional
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.responses import FileResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from . import ledger, reminders, service, tools
 from .schemas import ExtractedInvoice
@@ -33,7 +33,9 @@ class PaymentIn(BaseModel):
 
 
 class ChatIn(BaseModel):
-    question: str
+    # a question is one or two sentences; the cap keeps pasted documents and prompt
+    # stuffing out of the agent
+    question: str = Field(min_length=1, max_length=1000)
 
 
 class CustomerPatch(BaseModel):
@@ -193,7 +195,13 @@ def create_app(db_path: str | None = None, upload_dir: str | None = None,
 
     @app.post("/chat")
     def chat_endpoint(body: ChatIn):
-        return {"answer": chat(con, body.question)}
+        question = body.question.strip()
+        if not question:
+            raise HTTPException(422, "Please type a question.")
+        try:
+            return {"answer": chat(con, question)}
+        except tools.ChatUnavailable as e:
+            raise HTTPException(503, str(e))
 
     return app
 

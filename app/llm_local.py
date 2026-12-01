@@ -26,8 +26,12 @@ DEFAULT_VISION_MODEL = "qwen2.5vl:3b"
 
 # Raised with a message a person can act on (start Ollama, pull the model, ...),
 # so callers can show it or route the item to human review instead of crashing.
+# transient is True when trying again may succeed (server down, timeout, 5xx) and
+# False when it cannot (model not installed, bad request).
 class OllamaError(RuntimeError):
-    pass
+    def __init__(self, message: str, transient: bool = False):
+        super().__init__(message)
+        self.transient = transient
 
 
 def provider() -> str:
@@ -157,11 +161,14 @@ class OllamaClient:
         try:
             r = httpx.post(f"{self.host}/api/chat", json=body, timeout=self.timeout)
         except httpx.ConnectError as e:
-            raise OllamaError(f"Ollama is not reachable at {self.host}. Start it with 'ollama serve'.") from e
+            raise OllamaError(f"Ollama is not reachable at {self.host}. Start it with 'ollama serve'.",
+                              transient=True) from e
         except httpx.TimeoutException as e:
-            raise OllamaError(f"Ollama did not answer within {self.timeout:.0f} s (model {model}).") from e
+            raise OllamaError(f"Ollama did not answer within {self.timeout:.0f} s (model {model}).",
+                              transient=True) from e
         if r.status_code == 404:
             raise OllamaError(f"Model '{model}' is not installed. Run 'ollama pull {model}'.")
         if r.status_code >= 400:
-            raise OllamaError(f"Ollama returned HTTP {r.status_code}: {r.text[:200]}")
+            raise OllamaError(f"Ollama returned HTTP {r.status_code}: {r.text[:200]}",
+                              transient=r.status_code >= 500)
         return from_ollama_response(r.json())
