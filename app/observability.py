@@ -100,6 +100,8 @@ class LoggedClient:
         usage = getattr(r, "usage", None)
         tin = getattr(usage, "input_tokens", 0) or 0
         tout = getattr(usage, "output_tokens", 0) or 0
+        # log the model that actually answered (an image request is routed to the vision model)
+        record["model"] = getattr(r, "model", None) or model
         write({**record, "latency_s": round(latency, 4), "input_tokens": tin, "output_tokens": tout,
                "cost_usd": round(cost_usd(self.provider, model, tin, tout, latency), 8),
                "stop_reason": getattr(r, "stop_reason", None), "status": "ok", "error": None})

@@ -89,3 +89,11 @@ def test_logging_can_be_turned_off(monkeypatch):
     monkeypatch.setenv("KHATA_LLM_LOG", "")
     observability.write({"kind": "llm"})
     assert observability.read_records() == []
+
+
+def test_log_records_the_model_that_actually_answered():
+    reply = _reply("end_turn", [])
+    reply.model = "qwen2.5vl:3b"
+    client = observability.LoggedClient(_Inner([reply]), "ollama", "extraction", "v1")
+    client.messages.create(model="qwen2.5:3b", messages=[])
+    assert observability.read_records()[0]["model"] == "qwen2.5vl:3b"
