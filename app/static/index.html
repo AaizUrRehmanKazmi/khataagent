@@ -199,7 +199,7 @@ async function chat() {
   const log = h("div", { class: "chat-log" });
   const draw = () => log.replaceChildren(...chatHistory.map((m) => h("div", { class: "msg " + m.role }, m.text)));
   draw();
-  const input = h("input", { type: "text", style: "flex:1;min-width:220px", placeholder: "How much does Ali Traders owe me?" });
+  const input = h("input", { type: "text", maxlength: "1000", style: "flex:1;min-width:220px", placeholder: "How much does Ali Traders owe me?" });
   const send = guard(async () => {
     const q = input.value.trim(); if (!q) return;
     chatHistory.push({ role: "user", text: q }); input.value = ""; draw();

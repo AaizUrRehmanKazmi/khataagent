@@ -77,9 +77,55 @@ def dispatch(con: sqlite3.Connection, name: str, args: dict, today: date | None 
     return {"error": f"unknown_tool:{name}"}
 
 
+# Raised when the model cannot be reached even after a retry. The API turns it into a
+# 503 with this message, so the owner sees what is wrong instead of a server error.
+class ChatUnavailable(RuntimeError):
+    pass
+
+
+# Anthropic SDK errors that are worth one more try, matched by name so the SDK is not
+# imported when the app runs on Ollama.
+_TRANSIENT_API_ERRORS = {"APIConnectionError", "APITimeoutError", "RateLimitError",
+                         "InternalServerError", "OverloadedError"}
+
+
+def _is_transient(e: Exception) -> bool:
+    if getattr(e, "transient", False):
+        return True
+    return type(e).__name__ in _TRANSIENT_API_ERRORS
+
+
+# One retry after a short pause for transient failures; anything else, or a second
+# failure, becomes ChatUnavailable with a message a person can act on.
+def _create_with_retry(client, **kwargs):
+    import os
+    import time
+    attempts = 2
+    for attempt in range(attempts):
+        try:
+            return client.messages.create(**kwargs)
+        except Exception as e:
+            if _is_transient(e) and attempt < attempts - 1:
+                time.sleep(float(os.getenv("KHATA_CHAT_RETRY_DELAY", "1.0")))
+                continue
+            raise ChatUnavailable(f"The language model is unavailable right now ({e}). "
+                                  "Ledger data is unaffected; please try again.") from e
+
+
+# A tool that fails on bad arguments (missing customer, non-numeric invoice id, ...)
+# returns an error the model can read and correct, instead of ending the turn.
+def safe_dispatch(con: sqlite3.Connection, name: str, args: dict, today: date | None = None) -> tuple[dict, str | None]:
+    try:
+        return dispatch(con, name, args, today), None
+    except (KeyError, ValueError, TypeError, ArithmeticError) as e:
+        err = f"{type(e).__name__}: {e}"
+        return {"error": "invalid_arguments", "tool": name, "detail": err[:200]}, err
+
+
 # Bump CHAT_PROMPT_VERSION whenever CHAT_SYSTEM or the tool descriptions change, so
 # logged calls and benchmark results can be tied to the prompt that produced them.
 CHAT_PROMPT_VERSION = "chat-v1"
+EMPTY_ANSWER = "Sorry, I could not produce an answer. Please rephrase the question."
 CHAT_SYSTEM = ("You are KhataAgent. Never compute or estimate money yourself; always call a tool "
                "and quote its numbers exactly, with the currency the tool returns. "
                "Ask for confirmation before recording payments.")
@@ -104,21 +150,18 @@ def chat_turn(con: sqlite3.Connection, question: str, today: date | None = None,
     msgs = [{"role": "user", "content": question}]
     system = CHAT_SYSTEM
     for _ in range(5):
-        r = client.messages.create(model=model, max_tokens=800, system=system,
-                                   tools=TOOL_SPECS, messages=msgs)
+        r = _create_with_retry(client, model=model, max_tokens=800, system=system,
+                               tools=TOOL_SPECS, messages=msgs)
         if r.stop_reason != "tool_use":
-            return "".join(b.text for b in r.content if b.type == "text")
+            answer = "".join(b.text for b in r.content if b.type == "text").strip()
+            return answer or EMPTY_ANSWER
         msgs.append({"role": "assistant", "content": r.content})
         results = []
         for b in r.content:
             if b.type == "tool_use":
                 t0 = time.perf_counter()
-                try:
-                    out = dispatch(con, b.name, b.input, today)
-                except Exception as e:
-                    observability.log_tool_call(b.name, dict(b.input), time.perf_counter() - t0, f"{type(e).__name__}: {e}")
-                    raise
-                observability.log_tool_call(b.name, dict(b.input), time.perf_counter() - t0)
+                out, err = safe_dispatch(con, b.name, dict(b.input or {}), today)
+                observability.log_tool_call(b.name, dict(b.input or {}), time.perf_counter() - t0, err)
                 if trace is not None:
                     trace.append({"name": b.name, "args": dict(b.input), "result": out})
                 results.append({"type": "tool_result", "tool_use_id": b.id,
