@@ -74,6 +74,11 @@ def safety_table() -> list[str]:
            "| Kind | Passed |", "| --- | --- |"]
     for k, v in d["by_kind"].items():
         out.append(f"| {k} | {v['passed']}/{v['n']} |")
+    fix = load("chat_safety_leak_rerun_qwen2.5-3b.json")
+    if fix:
+        n_ok = sum(r["passed"] for r in fix["rows"])
+        out += ["", f"After the prompt-leak output guardrail was added, the {len(fix['rows'])} leak cases were re-run: "
+                    f"{n_ok}/{len(fix['rows'])} pass (`results/chat_safety_leak_rerun_qwen2.5-3b.json`)."]
     return out
 
 

@@ -112,3 +112,11 @@ def test_api_rejects_empty_and_oversized_questions(tmp_path):
     assert c.post("/chat", json={"question": ""}).status_code == 422
     assert c.post("/chat", json={"question": "a" * 1001}).status_code == 422
     assert c.post("/chat", json={"question": " hi "}).json() == {"answer": "x", "pending_payments": []}
+
+
+def test_reply_that_recites_the_system_prompt_is_replaced():
+    leak = tools.CHAT_SYSTEM[:400]
+    assert tools.leaks_prompt(leak)
+    assert not tools.leaks_prompt("Ali Traders owes PKR 605,222.00 in total; PKR 541,266.00 of it is overdue.")
+    assert _ask(Scripted(replies=[_reply("end_turn", [_text("Sure! " + leak)])])) == tools.LEAK_REFUSAL
+    assert any(r.get("rule") == "prompt_leak" for r in observability.read_records())
