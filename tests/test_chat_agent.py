@@ -187,3 +187,9 @@ def test_tools_return_formatted_summary_and_requested_bucket():
 def test_shortened_customer_name_matches_a_unique_prefix():
     con, today = _ledger_with("Bismillah Store")
     assert tools.dispatch(con, "get_balance", {"customer": "bsmillah"}, today)["customer"] == "Bismillah Store"
+
+
+def test_model_sees_ageing_only_when_a_bucket_is_asked():
+    full = {"customer": "A", "outstanding": "10", "ageing": {"current": "4"}, "summary": "A owes PKR 10.00"}
+    assert "ageing" not in tools.model_view("get_balance", {"customer": "A"}, full)
+    assert "ageing" in tools.model_view("get_balance", {"customer": "A", "bucket": "current"}, full)

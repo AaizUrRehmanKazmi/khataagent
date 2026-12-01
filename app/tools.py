@@ -31,7 +31,7 @@ TOOL_SPECS = [
                      "Returns count and total_outstanding of invoices overdue by at least min_days."),
      "input_schema": {"type": "object",
                       "properties": {"min_days": {"type": "integer", "default": 1,
-                                                  "description": "1 = any overdue; a month = 30; two months = 60; three months = 90"}}}},
+                                                  "description": "1 = any overdue; '60+ days' or 'at least 60' = 60; a month = 30; two months = 60; three months = 90"}}}},
     {"name": "search_invoices",
      "description": ("Find specific invoices from a description, item or customer, e.g. 'the cement order "
                      "from Noor Hardware'. Returns invoice numbers; not for balances."),
@@ -158,6 +158,15 @@ def propose_payment(con: sqlite3.Connection, args: dict) -> dict:
                        "to confirm it in the dashboard. Nothing has been recorded yet."}
 
 
+# What the model sees of a tool result. On the dev split the model answered "current
+# balance" with the "current" ageing bucket, so the bucket table is shown only when the
+# question asked for a bucket. The full result still goes to the trace and the API.
+def model_view(name: str, args: dict, out: dict) -> dict:
+    if name == "get_balance" and "ageing" in out and not args.get("bucket"):
+        return {k: v for k, v in out.items() if k != "ageing"}
+    return out
+
+
 # Raised when the model cannot be reached even after a retry. The API turns it into a
 # 503 with this message, so the owner sees what is wrong instead of a server error.
 class ChatUnavailable(RuntimeError):
@@ -207,7 +216,7 @@ def safe_dispatch(con: sqlite3.Connection, name: str, args: dict, today: date | 
 
 # Bump CHAT_PROMPT_VERSION whenever CHAT_SYSTEM or the tool descriptions change, so
 # logged calls and benchmark results can be tied to the prompt that produced them.
-CHAT_PROMPT_VERSION = "chat-v3"
+CHAT_PROMPT_VERSION = "chat-v4"
 EMPTY_ANSWER = "Sorry, I could not produce an answer. Please rephrase the question."
 CHAT_SYSTEM = (
     "You are KhataAgent, the ledger assistant of a small shop. You only answer questions about this "
@@ -260,6 +269,6 @@ def chat_turn(con: sqlite3.Connection, question: str, today: date | None = None,
                 if trace is not None:
                     trace.append({"name": b.name, "args": dict(b.input), "result": out})
                 results.append({"type": "tool_result", "tool_use_id": b.id,
-                                "content": json.dumps(out)})
+                                "content": json.dumps(model_view(b.name, dict(b.input or {}), out))})
         msgs.append({"role": "user", "content": results})
     return "Sorry, I could not complete that request."
