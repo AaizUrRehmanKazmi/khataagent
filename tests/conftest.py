@@ -6,3 +6,5 @@ import pytest
 @pytest.fixture(autouse=True)
 def _isolated_llm_log(tmp_path, monkeypatch):
     monkeypatch.setenv("KHATA_LLM_LOG", str(tmp_path / "llm_calls.jsonl"))
+    # search without the embedding model, so tests and CI never download it
+    monkeypatch.setenv("KHATA_RETRIEVER", "bm25")

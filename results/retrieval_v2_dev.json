@@ -1,0 +1,6136 @@
+{
+  "synthetic": true,
+  "split": "dev",
+  "n_docs": 300,
+  "n_queries": 58,
+  "queries": [
+    {
+      "q": "invoice with reinforcing iron from Green Valley Farms",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "customer": "Green Valley Farms",
+      "categories": [
+        "steel"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "semantic",
+      "id": "r003"
+    },
+    {
+      "q": "invoice with cement from Lahore Tiles",
+      "relevant": [
+        102,
+        136,
+        162,
+        265,
+        289
+      ],
+      "customer": "Lahore Tiles",
+      "categories": [
+        "cement"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "lexical",
+      "id": "r006"
+    },
+    {
+      "q": "Pak Steel illumination fixtures",
+      "relevant": [
+        7,
+        30,
+        151,
+        180,
+        183,
+        199,
+        275
+      ],
+      "customer": "Pak Steel",
+      "categories": [
+        "lighting"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "semantic",
+      "id": "r008"
+    },
+    {
+      "q": "concrete binder for City Mart",
+      "relevant": [
+        39,
+        77,
+        111,
+        178,
+        239
+      ],
+      "customer": "City Mart",
+      "categories": [
+        "cement"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "semantic",
+      "id": "r010"
+    },
+    {
+      "q": "invoice with metal conductors from City Mart",
+      "relevant": [
+        191,
+        239,
+        270,
+        298
+      ],
+      "customer": "City Mart",
+      "categories": [
+        "wire"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "semantic",
+      "id": "r013"
+    },
+    {
+      "q": "Green Valley Farm rebar",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "customer": "Green Valley Farms",
+      "categories": [
+        "steel"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "partial",
+      "id": "r018"
+    },
+    {
+      "q": "Pak Steels illumination fixtures",
+      "relevant": [
+        7,
+        30,
+        151,
+        180,
+        183,
+        199,
+        275
+      ],
+      "customer": "Pak Steel",
+      "categories": [
+        "lighting"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "semantic",
+      "id": "r019"
+    },
+    {
+      "q": "Metro Electric cooking oil",
+      "relevant": [
+        258
+      ],
+      "customer": "Metro Electric",
+      "categories": [
+        "oil"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "lexical",
+      "id": "r020"
+    },
+    {
+      "q": "Green Valley Farms lamps",
+      "relevant": [
+        14,
+        67,
+        171,
+        235
+      ],
+      "customer": "Green Valley Farms",
+      "categories": [
+        "lighting"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "partial",
+      "id": "r022"
+    },
+    {
+      "q": "invoice with basmati from Noor Hardware",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "customer": "Noor Hardware",
+      "categories": [
+        "rice"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "semantic",
+      "id": "r023"
+    },
+    {
+      "q": "ali traders paint",
+      "relevant": [
+        53,
+        126,
+        128,
+        143,
+        146,
+        170
+      ],
+      "customer": "Ali Traders",
+      "categories": [
+        "paint"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "lexical",
+      "id": "r026"
+    },
+    {
+      "q": "invoice with reinforcing iron from green valley",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "customer": "Green Valley Farms",
+      "categories": [
+        "steel"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "semantic",
+      "id": "r027"
+    },
+    {
+      "q": "Ali Traders ceramic",
+      "relevant": [
+        58,
+        65,
+        70,
+        114,
+        157,
+        173,
+        211,
+        288
+      ],
+      "customer": "Ali Traders",
+      "categories": [
+        "tiles"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "partial",
+      "id": "r029"
+    },
+    {
+      "q": "decorating coating for Zeeshan Foods",
+      "relevant": [
+        21,
+        38,
+        105,
+        169,
+        194
+      ],
+      "customer": "Zeeshan Foods",
+      "categories": [
+        "paint"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "semantic",
+      "id": "r031"
+    },
+    {
+      "q": "portland bags for Bismillah Store",
+      "relevant": [
+        29,
+        72,
+        212,
+        219
+      ],
+      "customer": "Bismillah Store",
+      "categories": [
+        "cement"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "partial",
+      "id": "r033"
+    },
+    {
+      "q": "invoice with concrete binder from City Mart",
+      "relevant": [
+        39,
+        77,
+        111,
+        178,
+        239
+      ],
+      "customer": "City Mart",
+      "categories": [
+        "cement"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "semantic",
+      "id": "r037"
+    },
+    {
+      "q": "copper wire for Ali Traders",
+      "relevant": [
+        18,
+        55,
+        75,
+        154,
+        158,
+        231,
+        296
+      ],
+      "customer": "Ali Traders",
+      "categories": [
+        "wire"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "partial",
+      "id": "r039"
+    },
+    {
+      "q": "Pak Steels steel rods",
+      "relevant": [
+        40,
+        199,
+        275
+      ],
+      "customer": "Pak Steel",
+      "categories": [
+        "steel"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "partial",
+      "id": "r040"
+    },
+    {
+      "q": "ali traders bathroom surfaces",
+      "relevant": [
+        58,
+        65,
+        70,
+        114,
+        157,
+        173,
+        211,
+        288
+      ],
+      "customer": "Ali Traders",
+      "categories": [
+        "tiles"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "semantic",
+      "id": "r042"
+    },
+    {
+      "q": "Ali Traders decorating coating",
+      "relevant": [
+        53,
+        126,
+        128,
+        143,
+        146,
+        170
+      ],
+      "customer": "Ali Traders",
+      "categories": [
+        "paint"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "semantic",
+      "id": "r046"
+    },
+    {
+      "q": "Khan Enterprises rice",
+      "relevant": [
+        118,
+        206,
+        255,
+        273
+      ],
+      "customer": "Khan Enterprises",
+      "categories": [
+        "rice"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "lexical",
+      "id": "r050"
+    },
+    {
+      "q": "Noor Hardware staple cereal",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "customer": "Noor Hardware",
+      "categories": [
+        "rice"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "semantic",
+      "id": "r056"
+    },
+    {
+      "q": "invoice with light bulbs from Lahore Tile",
+      "relevant": [
+        13,
+        93,
+        149,
+        162,
+        294
+      ],
+      "customer": "Lahore Tiles",
+      "categories": [
+        "lighting"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "partial",
+      "id": "r057"
+    },
+    {
+      "q": "noor rice",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "customer": "Noor Hardware",
+      "categories": [
+        "rice"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "lexical",
+      "id": "r061"
+    },
+    {
+      "q": "invoice with paint from Ali Trader",
+      "relevant": [
+        53,
+        126,
+        128,
+        143,
+        146,
+        170
+      ],
+      "customer": "Ali Traders",
+      "categories": [
+        "paint"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "lexical",
+      "id": "r062"
+    },
+    {
+      "q": "copper wire for Zeeshan Food",
+      "relevant": [
+        90,
+        177,
+        234,
+        237
+      ],
+      "customer": "Zeeshan Foods",
+      "categories": [
+        "wire"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "partial",
+      "id": "r064"
+    },
+    {
+      "q": "pak steel light bulbs",
+      "relevant": [
+        7,
+        30,
+        151,
+        180,
+        183,
+        199,
+        275
+      ],
+      "customer": "Pak Steel",
+      "categories": [
+        "lighting"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "partial",
+      "id": "r065"
+    },
+    {
+      "q": "electrical cable for Zeeshan Foods",
+      "relevant": [
+        90,
+        177,
+        234,
+        237
+      ],
+      "customer": "Zeeshan Foods",
+      "categories": [
+        "wire"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "partial",
+      "id": "r066"
+    },
+    {
+      "q": "concrete binder for ali traders",
+      "relevant": [
+        41,
+        55,
+        101,
+        126,
+        143,
+        170
+      ],
+      "customer": "Ali Traders",
+      "categories": [
+        "cement"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "semantic",
+      "id": "r071"
+    },
+    {
+      "q": "invoice with concrete binder from Lahore Tile",
+      "relevant": [
+        102,
+        136,
+        162,
+        265,
+        289
+      ],
+      "customer": "Lahore Tiles",
+      "categories": [
+        "cement"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "semantic",
+      "id": "r073"
+    },
+    {
+      "q": "invoice with emulsion from Ali Trader",
+      "relevant": [
+        53,
+        126,
+        128,
+        143,
+        146,
+        170
+      ],
+      "customer": "Ali Traders",
+      "categories": [
+        "paint"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "partial",
+      "id": "r079"
+    },
+    {
+      "q": "invoice with emulsion from lahore",
+      "relevant": [
+        267
+      ],
+      "customer": "Lahore Tiles",
+      "categories": [
+        "paint"
+      ],
+      "split": "dev",
+      "type": "standard",
+      "subtype": "semantic",
+      "id": "r080"
+    },
+    {
+      "q": "cemet for Ali Trader",
+      "relevant": [
+        41,
+        55,
+        101,
+        126,
+        143,
+        170
+      ],
+      "customer": "Ali Traders",
+      "categories": [
+        "cement"
+      ],
+      "split": "dev",
+      "type": "typo_item",
+      "id": "r081"
+    },
+    {
+      "q": "invoice with stel rods from Pak Steels",
+      "relevant": [
+        40,
+        199,
+        275
+      ],
+      "customer": "Pak Steel",
+      "categories": [
+        "steel"
+      ],
+      "split": "dev",
+      "type": "typo_item",
+      "id": "r085"
+    },
+    {
+      "q": "invoice with copper wire from city mart",
+      "relevant": [
+        191,
+        239,
+        270,
+        298
+      ],
+      "customer": "City Mart",
+      "categories": [
+        "wire"
+      ],
+      "split": "dev",
+      "type": "typo_item",
+      "id": "r086"
+    },
+    {
+      "q": "Lahore Tiles ligt bulbs",
+      "relevant": [
+        13,
+        93,
+        149,
+        162,
+        294
+      ],
+      "customer": "Lahore Tiles",
+      "categories": [
+        "lighting"
+      ],
+      "split": "dev",
+      "type": "typo_item",
+      "id": "r087"
+    },
+    {
+      "q": "Pak Steels lamsp",
+      "relevant": [
+        7,
+        30,
+        151,
+        180,
+        183,
+        199,
+        275
+      ],
+      "customer": "Pak Steel",
+      "categories": [
+        "lighting"
+      ],
+      "split": "dev",
+      "type": "typo_item",
+      "id": "r091"
+    },
+    {
+      "q": "illuminaton fixtures for Pak Steel",
+      "relevant": [
+        7,
+        30,
+        151,
+        180,
+        183,
+        199,
+        275
+      ],
+      "customer": "Pak Steel",
+      "categories": [
+        "lighting"
+      ],
+      "split": "dev",
+      "type": "typo_item",
+      "id": "r096"
+    },
+    {
+      "q": "reabr for Green Valley Farm",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "customer": "Green Valley Farms",
+      "categories": [
+        "steel"
+      ],
+      "split": "dev",
+      "type": "typo_item",
+      "id": "r097"
+    },
+    {
+      "q": "pak steel reabr",
+      "relevant": [
+        40,
+        199,
+        275
+      ],
+      "customer": "Pak Steel",
+      "categories": [
+        "steel"
+      ],
+      "split": "dev",
+      "type": "typo_item",
+      "id": "r098"
+    },
+    {
+      "q": "invoice with decorating coating from Lahre Tiles",
+      "relevant": [
+        267
+      ],
+      "customer": "Lahore Tiles",
+      "categories": [
+        "paint"
+      ],
+      "split": "dev",
+      "type": "typo_customer",
+      "id": "r109"
+    },
+    {
+      "q": "invoice with basmati from Khan Eterprises",
+      "relevant": [
+        118,
+        206,
+        255,
+        273
+      ],
+      "customer": "Khan Enterprises",
+      "categories": [
+        "rice"
+      ],
+      "split": "dev",
+      "type": "typo_customer",
+      "id": "r110"
+    },
+    {
+      "q": "metal conductors for Ali Traers",
+      "relevant": [
+        18,
+        55,
+        75,
+        154,
+        158,
+        231,
+        296
+      ],
+      "customer": "Ali Traders",
+      "categories": [
+        "wire"
+      ],
+      "split": "dev",
+      "type": "typo_customer",
+      "id": "r119"
+    },
+    {
+      "q": "City Mart ko cement ki bori kab becha tha",
+      "relevant": [
+        39,
+        77,
+        111,
+        178,
+        239
+      ],
+      "customer": "City Mart",
+      "categories": [
+        "cement"
+      ],
+      "split": "dev",
+      "type": "roman_urdu",
+      "id": "r127"
+    },
+    {
+      "q": "City Mart ko bijli ki taar kab becha tha",
+      "relevant": [
+        191,
+        239,
+        270,
+        298
+      ],
+      "customer": "City Mart",
+      "categories": [
+        "wire"
+      ],
+      "split": "dev",
+      "type": "roman_urdu",
+      "id": "r131"
+    },
+    {
+      "q": "Zeeshan Food ko rang kab becha tha",
+      "relevant": [
+        21,
+        38,
+        105,
+        169,
+        194
+      ],
+      "customer": "Zeeshan Foods",
+      "categories": [
+        "paint"
+      ],
+      "split": "dev",
+      "type": "roman_urdu",
+      "id": "r135"
+    },
+    {
+      "q": "pak steel ko rang kab becha tha",
+      "relevant": [
+        36,
+        120,
+        131,
+        138,
+        139,
+        156,
+        185
+      ],
+      "customer": "Pak Steel",
+      "categories": [
+        "paint"
+      ],
+      "split": "dev",
+      "type": "roman_urdu",
+      "id": "r136"
+    },
+    {
+      "q": "rang ki invoice Pak Steel ki",
+      "relevant": [
+        36,
+        120,
+        131,
+        138,
+        139,
+        156,
+        185
+      ],
+      "customer": "Pak Steel",
+      "categories": [
+        "paint"
+      ],
+      "split": "dev",
+      "type": "roman_urdu",
+      "id": "r137"
+    },
+    {
+      "q": "Pak Steel ko sariya kab becha tha",
+      "relevant": [
+        40,
+        199,
+        275
+      ],
+      "customer": "Pak Steel",
+      "categories": [
+        "steel"
+      ],
+      "split": "dev",
+      "type": "roman_urdu",
+      "id": "r140"
+    },
+    {
+      "q": "Lahore Tile ka cement ki bori wala bill",
+      "relevant": [
+        102,
+        136,
+        162,
+        265,
+        289
+      ],
+      "customer": "Lahore Tiles",
+      "categories": [
+        "cement"
+      ],
+      "split": "dev",
+      "type": "roman_urdu",
+      "id": "r143"
+    },
+    {
+      "q": "Bismillah Stores ko cement ki bori kab becha tha",
+      "relevant": [
+        29,
+        72,
+        212,
+        219
+      ],
+      "customer": "Bismillah Store",
+      "categories": [
+        "cement"
+      ],
+      "split": "dev",
+      "type": "roman_urdu",
+      "id": "r144"
+    },
+    {
+      "q": "khan ko chawal kab becha tha",
+      "relevant": [
+        118,
+        206,
+        255,
+        273
+      ],
+      "customer": "Khan Enterprises",
+      "categories": [
+        "rice"
+      ],
+      "split": "dev",
+      "type": "roman_urdu",
+      "id": "r145"
+    },
+    {
+      "q": "City Mart electrical cable and cement",
+      "relevant": [
+        39,
+        77,
+        111,
+        178,
+        191,
+        239,
+        270,
+        298
+      ],
+      "customer": "City Mart",
+      "categories": [
+        "wire",
+        "cement"
+      ],
+      "split": "dev",
+      "type": "multi_item",
+      "id": "r147"
+    },
+    {
+      "q": "invoice with emulsion and copper wire from Zeeshan Foods",
+      "relevant": [
+        21,
+        38,
+        90,
+        105,
+        169,
+        177,
+        194,
+        234,
+        237
+      ],
+      "customer": "Zeeshan Foods",
+      "categories": [
+        "paint",
+        "wire"
+      ],
+      "split": "dev",
+      "type": "multi_item",
+      "id": "r152"
+    },
+    {
+      "q": "Lahore Tiles light bulbs and emulsion",
+      "relevant": [
+        13,
+        93,
+        149,
+        162,
+        267,
+        294
+      ],
+      "customer": "Lahore Tiles",
+      "categories": [
+        "lighting",
+        "paint"
+      ],
+      "split": "dev",
+      "type": "multi_item",
+      "id": "r157"
+    },
+    {
+      "q": "decorating coating and ceramic for Ali Trader",
+      "relevant": [
+        53,
+        58,
+        65,
+        70,
+        114,
+        126,
+        128,
+        143,
+        146,
+        157,
+        170,
+        173,
+        211,
+        288
+      ],
+      "customer": "Ali Traders",
+      "categories": [
+        "paint",
+        "tiles"
+      ],
+      "split": "dev",
+      "type": "multi_item",
+      "id": "r158"
+    },
+    {
+      "q": "invoice with bathroom surfaces and basmati from Khan Enterprises",
+      "relevant": [
+        50,
+        57,
+        74,
+        98,
+        118,
+        206,
+        233,
+        255,
+        263,
+        273
+      ],
+      "customer": "Khan Enterprises",
+      "categories": [
+        "tiles",
+        "rice"
+      ],
+      "split": "dev",
+      "type": "multi_item",
+      "id": "r159"
+    },
+    {
+      "q": "basmati and paint for Noor Hardwares",
+      "relevant": [
+        16,
+        37,
+        95,
+        179,
+        230,
+        242
+      ],
+      "customer": "Noor Hardware",
+      "categories": [
+        "rice",
+        "paint"
+      ],
+      "split": "dev",
+      "type": "multi_item",
+      "id": "r164"
+    }
+  ],
+  "results": {
+    "keyword (baseline)": {
+      "n": 58,
+      "MRR": 0.6044745484400657,
+      "nDCG@10": 0.43621740423135,
+      "Recall@3": 0.2423166392993979,
+      "Recall@5": 0.37190065681444995,
+      "Recall@10": 0.4500889436234264,
+      "Hit@1": 0.4827586206896552,
+      "by_type": {
+        "standard": {
+          "n": 32,
+          "MRR": 0.5825892857142857,
+          "nDCG@10": 0.4477940959233118,
+          "Recall@3": 0.2505952380952381,
+          "Recall@5": 0.38035714285714284,
+          "Recall@10": 0.4822172619047619,
+          "Hit@1": 0.46875,
+          "MRR_CI95": [
+            0.44434523809523807,
+            0.7270833333333333
+          ]
+        },
+        "typo_item": {
+          "n": 8,
+          "MRR": 0.7291666666666666,
+          "nDCG@10": 0.4500634852186052,
+          "Recall@3": 0.25788690476190473,
+          "Recall@5": 0.3840773809523809,
+          "Recall@10": 0.42991071428571426,
+          "Hit@1": 0.625,
+          "MRR_CI95": [
+            0.46875,
+            0.9166666666666666
+          ]
+        },
+        "typo_customer": {
+          "n": 3,
+          "MRR": 0.5,
+          "nDCG@10": 0.2168405118248203,
+          "Recall@3": 0.13095238095238096,
+          "Recall@5": 0.13095238095238096,
+          "Recall@10": 0.17857142857142858,
+          "Hit@1": 0.3333333333333333,
+          "MRR_CI95": [
+            0.0,
+            1.0
+          ]
+        },
+        "roman_urdu": {
+          "n": 9,
+          "MRR": 0.4722222222222222,
+          "nDCG@10": 0.4214035702104837,
+          "Recall@3": 0.2706349206349206,
+          "Recall@5": 0.44656084656084655,
+          "Recall@10": 0.44656084656084655,
+          "Hit@1": 0.3333333333333333,
+          "MRR_CI95": [
+            0.23148148148148145,
+            0.7407407407407408
+          ]
+        },
+        "multi_item": {
+          "n": 6,
+          "MRR": 0.8055555555555555,
+          "nDCG@10": 0.4879228044591115,
+          "Recall@3": 0.1906084656084656,
+          "Recall@5": 0.319047619047619,
+          "Recall@10": 0.44669312169312164,
+          "Hit@1": 0.6666666666666666,
+          "MRR_CI95": [
+            0.5555555555555556,
+            1.0
+          ]
+        }
+      },
+      "MRR_CI95": [
+        0.5103448275862069,
+        0.7106321839080461
+      ]
+    },
+    "bm25": {
+      "n": 58,
+      "MRR": 0.6547619047619048,
+      "nDCG@10": 0.4905416912031975,
+      "Recall@3": 0.29930213464696226,
+      "Recall@5": 0.3964148877941981,
+      "Recall@10": 0.4707375478927203,
+      "Hit@1": 0.5689655172413793,
+      "by_type": {
+        "standard": {
+          "n": 32,
+          "MRR": 0.690625,
+          "nDCG@10": 0.522436844129594,
+          "Recall@3": 0.3235491071428571,
+          "Recall@5": 0.42607886904761905,
+          "Recall@10": 0.5069568452380953,
+          "Hit@1": 0.59375,
+          "MRR_CI95": [
+            0.55625,
+            0.825
+          ]
+        },
+        "typo_item": {
+          "n": 8,
+          "MRR": 0.5666666666666667,
+          "nDCG@10": 0.46619779454784827,
+          "Recall@3": 0.3151785714285714,
+          "Recall@5": 0.39151785714285714,
+          "Recall@10": 0.4845238095238095,
+          "Hit@1": 0.375,
+          "MRR_CI95": [
+            0.2833333333333333,
+            0.8
+          ]
+        },
+        "typo_customer": {
+          "n": 3,
+          "MRR": 0.38095238095238093,
+          "nDCG@10": 0.1871541912432109,
+          "Recall@3": 0.08333333333333333,
+          "Recall@5": 0.08333333333333333,
+          "Recall@10": 0.17857142857142858,
+          "Hit@1": 0.3333333333333333,
+          "MRR_CI95": [
+            0.0,
+            1.0
+          ]
+        },
+        "roman_urdu": {
+          "n": 9,
+          "MRR": 0.4666666666666667,
+          "nDCG@10": 0.43313650882910637,
+          "Recall@3": 0.29074074074074074,
+          "Recall@5": 0.412962962962963,
+          "Recall@10": 0.4351851851851852,
+          "Hit@1": 0.4444444444444444,
+          "MRR_CI95": [
+            0.15555555555555556,
+            0.7777777777777778
+          ]
+        },
+        "multi_item": {
+          "n": 6,
+          "MRR": 1.0,
+          "nDCG@10": 0.5906942613440115,
+          "Recall@3": 0.26964285714285713,
+          "Recall@5": 0.37645502645502643,
+          "Recall@10": 0.4585978835978836,
+          "Hit@1": 1.0,
+          "MRR_CI95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "MRR_CI95": [
+        0.5457307060755336,
+        0.7557471264367817
+      ]
+    },
+    "tfidf_char": {
+      "n": 58,
+      "MRR": 0.6495894909688014,
+      "nDCG@10": 0.4452316556819227,
+      "Recall@3": 0.24632594417077175,
+      "Recall@5": 0.326252052545156,
+      "Recall@10": 0.4234263820470717,
+      "Hit@1": 0.603448275862069,
+      "by_type": {
+        "standard": {
+          "n": 32,
+          "MRR": 0.6318080357142857,
+          "nDCG@10": 0.4546780376271544,
+          "Recall@3": 0.25048363095238096,
+          "Recall@5": 0.33936011904761904,
+          "Recall@10": 0.4401785714285714,
+          "Hit@1": 0.59375,
+          "MRR_CI95": [
+            0.4701264880952381,
+            0.7878720238095238
+          ]
+        },
+        "typo_item": {
+          "n": 8,
+          "MRR": 0.75,
+          "nDCG@10": 0.5125680653077475,
+          "Recall@3": 0.30550595238095235,
+          "Recall@5": 0.36919642857142854,
+          "Recall@10": 0.5110119047619047,
+          "Hit@1": 0.625,
+          "MRR_CI95": [
+            0.5,
+            0.9375
+          ]
+        },
+        "typo_customer": {
+          "n": 3,
+          "MRR": 0.4444444444444444,
+          "nDCG@10": 0.3329466930585233,
+          "Recall@3": 0.21428571428571427,
+          "Recall@5": 0.30952380952380953,
+          "Recall@10": 0.30952380952380953,
+          "Hit@1": 0.3333333333333333,
+          "MRR_CI95": [
+            0.0,
+            1.0
+          ]
+        },
+        "roman_urdu": {
+          "n": 9,
+          "MRR": 0.4583333333333333,
+          "nDCG@10": 0.3642034980103112,
+          "Recall@3": 0.20925925925925926,
+          "Recall@5": 0.2981481481481481,
+          "Recall@10": 0.37592592592592594,
+          "Hit@1": 0.4444444444444444,
+          "MRR_CI95": [
+            0.125,
+            0.7777777777777778
+          ]
+        },
+        "multi_item": {
+          "n": 6,
+          "MRR": 1.0,
+          "nDCG@10": 0.4827537902920375,
+          "Recall@3": 0.21686507936507937,
+          "Recall@5": 0.2496031746031746,
+          "Recall@10": 0.3455026455026455,
+          "Hit@1": 1.0,
+          "MRR_CI95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "MRR_CI95": [
+        0.5391215106732348,
+        0.7564655172413793
+      ]
+    },
+    "dense_bge": {
+      "n": 58,
+      "MRR": 0.7808908045977011,
+      "nDCG@10": 0.6426480492010678,
+      "Recall@3": 0.37733990147783253,
+      "Recall@5": 0.5079296661193213,
+      "Recall@10": 0.6329091406677613,
+      "Hit@1": 0.7413793103448276,
+      "by_type": {
+        "standard": {
+          "n": 32,
+          "MRR": 0.87109375,
+          "nDCG@10": 0.7682457905660287,
+          "Recall@3": 0.4660714285714286,
+          "Recall@5": 0.6319568452380953,
+          "Recall@10": 0.7651041666666667,
+          "Hit@1": 0.84375,
+          "MRR_CI95": [
+            0.7734375,
+            0.96875
+          ]
+        },
+        "typo_item": {
+          "n": 8,
+          "MRR": 0.8125,
+          "nDCG@10": 0.5629417723404554,
+          "Recall@3": 0.34732142857142856,
+          "Recall@5": 0.4392857142857143,
+          "Recall@10": 0.5342261904761905,
+          "Hit@1": 0.75,
+          "MRR_CI95": [
+            0.5625,
+            1.0
+          ]
+        },
+        "typo_customer": {
+          "n": 3,
+          "MRR": 0.7222222222222222,
+          "nDCG@10": 0.5141125435733087,
+          "Recall@3": 0.2261904761904762,
+          "Recall@5": 0.2738095238095238,
+          "Recall@10": 0.6547619047619048,
+          "Hit@1": 0.6666666666666666,
+          "MRR_CI95": [
+            0.16666666666666666,
+            1.0
+          ]
+        },
+        "roman_urdu": {
+          "n": 9,
+          "MRR": 0.3611111111111111,
+          "nDCG@10": 0.2954512453548629,
+          "Recall@3": 0.19444444444444445,
+          "Recall@5": 0.24444444444444446,
+          "Recall@10": 0.29444444444444445,
+          "Hit@1": 0.3333333333333333,
+          "MRR_CI95": [
+            0.1111111111111111,
+            0.6666666666666666
+          ]
+        },
+        "multi_item": {
+          "n": 6,
+          "MRR": 0.9166666666666666,
+          "nDCG@10": 0.6641314229852796,
+          "Recall@3": 0.29404761904761906,
+          "Recall@5": 0.4502645502645503,
+          "Recall@10": 0.5562169312169313,
+          "Hit@1": 0.8333333333333334,
+          "MRR_CI95": [
+            0.75,
+            1.0
+          ]
+        }
+      },
+      "MRR_CI95": [
+        0.6810344827586207,
+        0.8721264367816093
+      ]
+    },
+    "hybrid_bge (bm25+dense)": {
+      "n": 58,
+      "MRR": 0.7494252873563219,
+      "nDCG@10": 0.5900461623247305,
+      "Recall@3": 0.3348111658456486,
+      "Recall@5": 0.4388341543513957,
+      "Recall@10": 0.5822933771209633,
+      "Hit@1": 0.6896551724137931,
+      "by_type": {
+        "standard": {
+          "n": 32,
+          "MRR": 0.7942708333333334,
+          "nDCG@10": 0.6692010153912097,
+          "Recall@3": 0.3798735119047619,
+          "Recall@5": 0.5046130952380953,
+          "Recall@10": 0.691108630952381,
+          "Hit@1": 0.71875,
+          "MRR_CI95": [
+            0.6744791666666666,
+            0.90625
+          ]
+        },
+        "typo_item": {
+          "n": 8,
+          "MRR": 0.7125,
+          "nDCG@10": 0.4609570954893702,
+          "Recall@3": 0.2962797619047619,
+          "Recall@5": 0.368452380952381,
+          "Recall@10": 0.4113095238095238,
+          "Hit@1": 0.625,
+          "MRR_CI95": [
+            0.4,
+            0.9375
+          ]
+        },
+        "typo_customer": {
+          "n": 3,
+          "MRR": 0.6666666666666666,
+          "nDCG@10": 0.39241700687082015,
+          "Recall@3": 0.2261904761904762,
+          "Recall@5": 0.2738095238095238,
+          "Recall@10": 0.32142857142857145,
+          "Hit@1": 0.6666666666666666,
+          "MRR_CI95": [
+            0.0,
+            1.0
+          ]
+        },
+        "roman_urdu": {
+          "n": 9,
+          "MRR": 0.4833333333333333,
+          "nDCG@10": 0.4256538604810431,
+          "Recall@3": 0.2537037037037037,
+          "Recall@5": 0.3537037037037037,
+          "Recall@10": 0.45370370370370366,
+          "Hit@1": 0.4444444444444444,
+          "MRR_CI95": [
+            0.17222222222222222,
+            0.7888888888888889
+          ]
+        },
+        "multi_item": {
+          "n": 6,
+          "MRR": 1.0,
+          "nDCG@10": 0.6854087322431427,
+          "Recall@3": 0.32182539682539685,
+          "Recall@5": 0.39206349206349206,
+          "Recall@10": 0.5532407407407407,
+          "Hit@1": 1.0,
+          "MRR_CI95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "MRR_CI95": [
+        0.6508620689655172,
+        0.8405172413793104
+      ]
+    },
+    "dense_bge + customer filter": {
+      "n": 58,
+      "MRR": 0.7969827586206897,
+      "nDCG@10": 0.6720627105131489,
+      "Recall@3": 0.4010467980295567,
+      "Recall@5": 0.545183360700602,
+      "Recall@10": 0.6629789272030651,
+      "Hit@1": 0.7586206896551724,
+      "by_type": {
+        "standard": {
+          "n": 32,
+          "MRR": 0.87109375,
+          "nDCG@10": 0.7781214040081049,
+          "Recall@3": 0.4660714285714286,
+          "Recall@5": 0.636421130952381,
+          "Recall@10": 0.7807291666666667,
+          "Hit@1": 0.84375,
+          "MRR_CI95": [
+            0.7734375,
+            0.96875
+          ]
+        },
+        "typo_item": {
+          "n": 8,
+          "MRR": 0.875,
+          "nDCG@10": 0.6090868164589466,
+          "Recall@3": 0.37857142857142856,
+          "Recall@5": 0.4705357142857143,
+          "Recall@10": 0.5520833333333334,
+          "Hit@1": 0.875,
+          "MRR_CI95": [
+            0.625,
+            1.0
+          ]
+        },
+        "typo_customer": {
+          "n": 3,
+          "MRR": 0.8333333333333334,
+          "nDCG@10": 0.6381724850713827,
+          "Recall@3": 0.5595238095238095,
+          "Recall@5": 0.6547619047619048,
+          "Recall@10": 0.7023809523809524,
+          "Hit@1": 0.6666666666666666,
+          "MRR_CI95": [
+            0.5,
+            1.0
+          ]
+        },
+        "roman_urdu": {
+          "n": 9,
+          "MRR": 0.37222222222222223,
+          "nDCG@10": 0.34133184544236245,
+          "Recall@3": 0.19444444444444445,
+          "Recall@5": 0.2888888888888889,
+          "Recall@10": 0.37592592592592594,
+          "Hit@1": 0.3333333333333333,
+          "MRR_CI95": [
+            0.1111111111111111,
+            0.6777777777777777
+          ]
+        },
+        "multi_item": {
+          "n": 6,
+          "MRR": 0.9166666666666666,
+          "nDCG@10": 0.7034256142727161,
+          "Recall@3": 0.3148809523809524,
+          "Recall@5": 0.48776455026455023,
+          "Recall@10": 0.5937169312169311,
+          "Hit@1": 0.8333333333333334,
+          "MRR_CI95": [
+            0.75,
+            1.0
+          ]
+        }
+      },
+      "MRR_CI95": [
+        0.7017241379310345,
+        0.8879310344827587
+      ]
+    },
+    "dense_bge per item + customer filter": {
+      "n": 58,
+      "MRR": 0.8247810618500274,
+      "nDCG@10": 0.7408791696566656,
+      "Recall@3": 0.41399835796387524,
+      "Recall@5": 0.6056171319102354,
+      "Recall@10": 0.7464696223316913,
+      "Hit@1": 0.7758620689655172,
+      "by_type": {
+        "standard": {
+          "n": 32,
+          "MRR": 0.8854166666666666,
+          "nDCG@10": 0.8332975154163076,
+          "Recall@3": 0.4777901785714286,
+          "Recall@5": 0.709858630952381,
+          "Recall@10": 0.8463541666666666,
+          "Hit@1": 0.84375,
+          "MRR_CI95": [
+            0.796875,
+            0.96875
+          ]
+        },
+        "typo_item": {
+          "n": 8,
+          "MRR": 0.90625,
+          "nDCG@10": 0.740747985240276,
+          "Recall@3": 0.4619047619047619,
+          "Recall@5": 0.6123511904761905,
+          "Recall@10": 0.7232142857142857,
+          "Hit@1": 0.875,
+          "MRR_CI95": [
+            0.71875,
+            1.0
+          ]
+        },
+        "typo_customer": {
+          "n": 3,
+          "MRR": 0.7142857142857143,
+          "nDCG@10": 0.574571127775145,
+          "Recall@3": 0.2261904761904762,
+          "Recall@5": 0.32142857142857145,
+          "Recall@10": 0.75,
+          "Hit@1": 0.6666666666666666,
+          "MRR_CI95": [
+            0.14285714285714285,
+            1.0
+          ]
+        },
+        "roman_urdu": {
+          "n": 9,
+          "MRR": 0.5123456790123456,
+          "nDCG@10": 0.4204494851064885,
+          "Recall@3": 0.25476190476190474,
+          "Recall@5": 0.37142857142857144,
+          "Recall@10": 0.42539682539682544,
+          "Hit@1": 0.4444444444444444,
+          "MRR_CI95": [
+            0.2222222222222222,
+            0.8333333333333334
+          ]
+        },
+        "multi_item": {
+          "n": 6,
+          "MRR": 0.9166666666666666,
+          "nDCG@10": 0.8119547859264534,
+          "Recall@3": 0.3426587301587301,
+          "Recall@5": 0.5340608465608466,
+          "Recall@10": 0.7246031746031746,
+          "Hit@1": 0.8333333333333334,
+          "MRR_CI95": [
+            0.75,
+            1.0
+          ]
+        }
+      },
+      "MRR_CI95": [
+        0.7381636562671046,
+        0.9051724137931034
+      ]
+    },
+    "hybrid_bge + customer filter": {
+      "n": 58,
+      "MRR": 0.7511494252873564,
+      "nDCG@10": 0.6051248072273981,
+      "Recall@3": 0.3427134646962233,
+      "Recall@5": 0.4535098522167487,
+      "Recall@10": 0.6096606458675424,
+      "Hit@1": 0.6896551724137931,
+      "by_type": {
+        "standard": {
+          "n": 32,
+          "MRR": 0.7942708333333334,
+          "nDCG@10": 0.6789134817801006,
+          "Recall@3": 0.39029017857142856,
+          "Recall@5": 0.5273065476190476,
+          "Recall@10": 0.6955729166666667,
+          "Hit@1": 0.71875,
+          "MRR_CI95": [
+            0.6744791666666666,
+            0.90625
+          ]
+        },
+        "typo_item": {
+          "n": 8,
+          "MRR": 0.7125,
+          "nDCG@10": 0.4805103757403184,
+          "Recall@3": 0.2962797619047619,
+          "Recall@5": 0.368452380952381,
+          "Recall@10": 0.4529761904761905,
+          "Hit@1": 0.625,
+          "MRR_CI95": [
+            0.4,
+            0.9375
+          ]
+        },
+        "typo_customer": {
+          "n": 3,
+          "MRR": 0.7000000000000001,
+          "nDCG@10": 0.4887719489767828,
+          "Recall@3": 0.2261904761904762,
+          "Recall@5": 0.2738095238095238,
+          "Recall@10": 0.6547619047619048,
+          "Hit@1": 0.6666666666666666,
+          "MRR_CI95": [
+            0.10000000000000002,
+            1.0
+          ]
+        },
+        "roman_urdu": {
+          "n": 9,
+          "MRR": 0.4833333333333333,
+          "nDCG@10": 0.4256538604810431,
+          "Recall@3": 0.2537037037037037,
+          "Recall@5": 0.3537037037037037,
+          "Recall@10": 0.45370370370370366,
+          "Hit@1": 0.4444444444444444,
+          "MRR_CI95": [
+            0.17222222222222222,
+            0.7888888888888889
+          ]
+        },
+        "multi_item": {
+          "n": 6,
+          "MRR": 1.0,
+          "nDCG@10": 0.705120634173932,
+          "Recall@3": 0.3426587301587301,
+          "Recall@5": 0.41289682539682543,
+          "Recall@10": 0.5717592592592592,
+          "Hit@1": 1.0,
+          "MRR_CI95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "MRR_CI95": [
+        0.6545977011494253,
+        0.8408045977011495
+      ]
+    },
+    "hybrid_bge + synonyms + customer filter": {
+      "n": 58,
+      "MRR": 0.8313218390804598,
+      "nDCG@10": 0.710878142170851,
+      "Recall@3": 0.4159688013136289,
+      "Recall@5": 0.5486863711001642,
+      "Recall@10": 0.7159824849480022,
+      "Hit@1": 0.7758620689655172,
+      "by_type": {
+        "standard": {
+          "n": 32,
+          "MRR": 0.7942708333333334,
+          "nDCG@10": 0.7084336817672363,
+          "Recall@3": 0.40982142857142856,
+          "Recall@5": 0.5546502976190476,
+          "Recall@10": 0.7307291666666667,
+          "Hit@1": 0.71875,
+          "MRR_CI95": [
+            0.6744791666666666,
+            0.90625
+          ]
+        },
+        "typo_item": {
+          "n": 8,
+          "MRR": 0.7125,
+          "nDCG@10": 0.4805103757403184,
+          "Recall@3": 0.2962797619047619,
+          "Recall@5": 0.368452380952381,
+          "Recall@10": 0.4529761904761905,
+          "Hit@1": 0.625,
+          "MRR_CI95": [
+            0.4,
+            0.9375
+          ]
+        },
+        "typo_customer": {
+          "n": 3,
+          "MRR": 0.7000000000000001,
+          "nDCG@10": 0.4887719489767828,
+          "Recall@3": 0.2261904761904762,
+          "Recall@5": 0.2738095238095238,
+          "Recall@10": 0.6547619047619048,
+          "Hit@1": 0.6666666666666666,
+          "MRR_CI95": [
+            0.10000000000000002,
+            1.0
+          ]
+        },
+        "roman_urdu": {
+          "n": 9,
+          "MRR": 1.0,
+          "nDCG@10": 0.993348581433207,
+          "Recall@3": 0.6563492063492062,
+          "Recall@5": 0.8698412698412699,
+          "Recall@10": 1.0,
+          "Hit@1": 1.0,
+          "MRR_CI95": [
+            1.0,
+            1.0
+          ]
+        },
+        "multi_item": {
+          "n": 6,
+          "MRR": 1.0,
+          "nDCG@10": 0.71841972393434,
+          "Recall@3": 0.3426587301587301,
+          "Recall@5": 0.41289682539682543,
+          "Recall@10": 0.5925925925925926,
+          "Hit@1": 1.0,
+          "MRR_CI95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "MRR_CI95": [
+        0.7471264367816093,
+        0.9094827586206896
+      ]
+    },
+    "dense_bge per item + synonyms + customer filter": {
+      "n": 58,
+      "MRR": 0.9004515599343186,
+      "nDCG@10": 0.8338784390651611,
+      "Recall@3": 0.480623973727422,
+      "Recall@5": 0.6864053092501369,
+      "Recall@10": 0.8399425287356322,
+      "Hit@1": 0.8620689655172413,
+      "by_type": {
+        "standard": {
+          "n": 32,
+          "MRR": 0.8854166666666666,
+          "nDCG@10": 0.8403369638474025,
+          "Recall@3": 0.4856026785714286,
+          "Recall@5": 0.709858630952381,
+          "Recall@10": 0.8541666666666666,
+          "Hit@1": 0.84375,
+          "MRR_CI95": [
+            0.796875,
+            0.96875
+          ]
+        },
+        "typo_item": {
+          "n": 8,
+          "MRR": 0.90625,
+          "nDCG@10": 0.740747985240276,
+          "Recall@3": 0.4619047619047619,
+          "Recall@5": 0.6123511904761905,
+          "Recall@10": 0.7232142857142857,
+          "Hit@1": 0.875,
+          "MRR_CI95": [
+            0.71875,
+            1.0
+          ]
+        },
+        "typo_customer": {
+          "n": 3,
+          "MRR": 0.7142857142857143,
+          "nDCG@10": 0.574571127775145,
+          "Recall@3": 0.2261904761904762,
+          "Recall@5": 0.32142857142857145,
+          "Recall@10": 0.75,
+          "Hit@1": 0.6666666666666666,
+          "MRR_CI95": [
+            0.14285714285714285,
+            1.0
+          ]
+        },
+        "roman_urdu": {
+          "n": 9,
+          "MRR": 1.0,
+          "nDCG@10": 0.9947489602062333,
+          "Recall@3": 0.6563492063492062,
+          "Recall@5": 0.892063492063492,
+          "Recall@10": 1.0,
+          "Hit@1": 1.0,
+          "MRR_CI95": [
+            1.0,
+            1.0
+          ]
+        },
+        "multi_item": {
+          "n": 6,
+          "MRR": 0.9166666666666666,
+          "nDCG@10": 0.8119547859264534,
+          "Recall@3": 0.3426587301587301,
+          "Recall@5": 0.5340608465608466,
+          "Recall@10": 0.7246031746031746,
+          "Hit@1": 0.8333333333333334,
+          "MRR_CI95": [
+            0.75,
+            1.0
+          ]
+        }
+      },
+      "MRR_CI95": [
+        0.8325123152709359,
+        0.9593596059113301
+      ]
+    },
+    "hybrid_bge per item + synonyms + customer filter": {
+      "n": 58,
+      "MRR": 0.8313218390804598,
+      "nDCG@10": 0.7444136818288359,
+      "Recall@3": 0.4267446633825944,
+      "Recall@5": 0.5793992884510125,
+      "Recall@10": 0.7561713191023536,
+      "Hit@1": 0.7758620689655172,
+      "by_type": {
+        "standard": {
+          "n": 32,
+          "MRR": 0.7848958333333333,
+          "nDCG@10": 0.7364114986251217,
+          "Recall@3": 0.4144717261904762,
+          "Recall@5": 0.5855654761904762,
+          "Recall@10": 0.7788318452380952,
+          "Hit@1": 0.71875,
+          "MRR_CI95": [
+            0.6614583333333334,
+            0.8984375
+          ]
+        },
+        "typo_item": {
+          "n": 8,
+          "MRR": 0.7625,
+          "nDCG@10": 0.578037117851526,
+          "Recall@3": 0.35580357142857144,
+          "Recall@5": 0.3892857142857143,
+          "Recall@10": 0.5947916666666667,
+          "Hit@1": 0.625,
+          "MRR_CI95": [
+            0.4875,
+            0.9375
+          ]
+        },
+        "typo_customer": {
+          "n": 3,
+          "MRR": 0.6666666666666666,
+          "nDCG@10": 0.4597269843787512,
+          "Recall@3": 0.2261904761904762,
+          "Recall@5": 0.32142857142857145,
+          "Recall@10": 0.4166666666666667,
+          "Hit@1": 0.6666666666666666,
+          "MRR_CI95": [
+            0.0,
+            1.0
+          ]
+        },
+        "roman_urdu": {
+          "n": 9,
+          "MRR": 1.0,
+          "nDCG@10": 0.996154920004675,
+          "Recall@3": 0.6563492063492062,
+          "Recall@5": 0.892063492063492,
+          "Recall@10": 1.0,
+          "Hit@1": 1.0,
+          "MRR_CI95": [
+            1.0,
+            1.0
+          ]
+        },
+        "multi_item": {
+          "n": 6,
+          "MRR": 1.0,
+          "nDCG@10": 0.7736589023463423,
+          "Recall@3": 0.3426587301587301,
+          "Recall@5": 0.4599867724867725,
+          "Recall@10": 0.6544973544973545,
+          "Hit@1": 1.0,
+          "MRR_CI95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "MRR_CI95": [
+        0.7459770114942529,
+        0.9112068965517242
+      ]
+    },
+    "dense_e5": {
+      "n": 58,
+      "MRR": 0.7961617405582923,
+      "nDCG@10": 0.6694934791488877,
+      "Recall@3": 0.39472495894909687,
+      "Recall@5": 0.5299124247400109,
+      "Recall@10": 0.6744321291735085,
+      "Hit@1": 0.7586206896551724,
+      "by_type": {
+        "standard": {
+          "n": 32,
+          "MRR": 0.9010416666666666,
+          "nDCG@10": 0.7719905631312632,
+          "Recall@3": 0.47023809523809523,
+          "Recall@5": 0.6343377976190476,
+          "Recall@10": 0.7677083333333333,
+          "Hit@1": 0.875,
+          "MRR_CI95": [
+            0.8020833333333334,
+            0.984375
+          ]
+        },
+        "typo_item": {
+          "n": 8,
+          "MRR": 0.6375,
+          "nDCG@10": 0.462041297689948,
+          "Recall@3": 0.29523809523809524,
+          "Recall@5": 0.3693452380952381,
+          "Recall@10": 0.43601190476190477,
+          "Hit@1": 0.625,
+          "MRR_CI95": [
+            0.2875,
+            0.8875
+          ]
+        },
+        "typo_customer": {
+          "n": 3,
+          "MRR": 0.7777777777777778,
+          "nDCG@10": 0.6144739761797825,
+          "Recall@3": 0.5595238095238095,
+          "Recall@5": 0.6071428571428571,
+          "Recall@10": 0.75,
+          "Hit@1": 0.6666666666666666,
+          "MRR_CI95": [
+            0.3333333333333333,
+            1.0
+          ]
+        },
+        "roman_urdu": {
+          "n": 9,
+          "MRR": 0.43452380952380953,
+          "nDCG@10": 0.4408892209491479,
+          "Recall@3": 0.19444444444444445,
+          "Recall@5": 0.3037037037037037,
+          "Recall@10": 0.5568783068783069,
+          "Hit@1": 0.3333333333333333,
+          "MRR_CI95": [
+            0.1984126984126984,
+            0.7103174603174603
+          ]
+        },
+        "multi_item": {
+          "n": 6,
+          "MRR": 1.0,
+          "nDCG@10": 0.7698614119722994,
+          "Recall@3": 0.3426587301587301,
+          "Recall@5": 0.48776455026455023,
+          "Recall@10": 0.6333994708994709,
+          "Hit@1": 1.0,
+          "MRR_CI95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "MRR_CI95": [
+        0.6927134646962233,
+        0.8857758620689655
+      ]
+    },
+    "hybrid_e5 (bm25+dense)": {
+      "n": 58,
+      "MRR": 0.7448754789272031,
+      "nDCG@10": 0.5653903088397082,
+      "Recall@3": 0.32526683087027913,
+      "Recall@5": 0.4155856595511768,
+      "Recall@10": 0.5531677613574165,
+      "Hit@1": 0.6896551724137931,
+      "by_type": {
+        "standard": {
+          "n": 32,
+          "MRR": 0.8057291666666667,
+          "nDCG@10": 0.6422808404743391,
+          "Recall@3": 0.3751860119047619,
+          "Recall@5": 0.4728050595238095,
+          "Recall@10": 0.642001488095238,
+          "Hit@1": 0.75,
+          "MRR_CI95": [
+            0.6817708333333333,
+            0.9166666666666666
+          ]
+        },
+        "typo_item": {
+          "n": 8,
+          "MRR": 0.6197916666666666,
+          "nDCG@10": 0.4128561455065691,
+          "Recall@3": 0.27842261904761906,
+          "Recall@5": 0.3119047619047619,
+          "Recall@10": 0.4061011904761905,
+          "Hit@1": 0.5,
+          "MRR_CI95": [
+            0.328125,
+            0.875
+          ]
+        },
+        "typo_customer": {
+          "n": 3,
+          "MRR": 0.6666666666666666,
+          "nDCG@10": 0.29385070040390776,
+          "Recall@3": 0.13095238095238096,
+          "Recall@5": 0.17857142857142858,
+          "Recall@10": 0.2261904761904762,
+          "Hit@1": 0.6666666666666666,
+          "MRR_CI95": [
+            0.0,
+            1.0
+          ]
+        },
+        "roman_urdu": {
+          "n": 9,
+          "MRR": 0.495679012345679,
+          "nDCG@10": 0.43423881892850674,
+          "Recall@3": 0.2537037037037037,
+          "Recall@5": 0.37592592592592594,
+          "Recall@10": 0.4695767195767196,
+          "Hit@1": 0.4444444444444444,
+          "MRR_CI95": [
+            0.2,
+            0.8
+          ]
+        },
+        "multi_item": {
+          "n": 6,
+          "MRR": 1.0,
+          "nDCG@10": 0.6911833969838991,
+          "Recall@3": 0.3259920634920635,
+          "Recall@5": 0.4266534391534391,
+          "Recall@10": 0.5643518518518519,
+          "Hit@1": 1.0,
+          "MRR_CI95": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "MRR_CI95": [
+        0.6423850574712644,
+        0.8381226053639848
+      ]
+    }
+  },
+  "failures": [
+    {
+      "system": "keyword (baseline)",
+      "id": "r003",
+      "query": "invoice with reinforcing iron from Green Valley Farms",
+      "type": "standard",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        11,
+        12,
+        14
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r010",
+      "query": "concrete binder for City Mart",
+      "type": "standard",
+      "relevant": [
+        39,
+        77,
+        111,
+        178,
+        239
+      ],
+      "top3": [
+        60,
+        300,
+        9
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r013",
+      "query": "invoice with metal conductors from City Mart",
+      "type": "standard",
+      "relevant": [
+        191,
+        239,
+        270,
+        298
+      ],
+      "top3": [
+        9,
+        22,
+        39
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r020",
+      "query": "Metro Electric cooking oil",
+      "type": "standard",
+      "relevant": [
+        258
+      ],
+      "top3": [
+        216,
+        258,
+        5
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r022",
+      "query": "Green Valley Farms lamps",
+      "type": "standard",
+      "relevant": [
+        14,
+        67,
+        171,
+        235
+      ],
+      "top3": [
+        11,
+        12,
+        14
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r023",
+      "query": "invoice with basmati from Noor Hardware",
+      "type": "standard",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "top3": [
+        2,
+        4,
+        8
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r027",
+      "query": "invoice with reinforcing iron from green valley",
+      "type": "standard",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        11,
+        12,
+        14
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r031",
+      "query": "decorating coating for Zeeshan Foods",
+      "type": "standard",
+      "relevant": [
+        21,
+        38,
+        105,
+        169,
+        194
+      ],
+      "top3": [
+        228,
+        1,
+        20
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r033",
+      "query": "portland bags for Bismillah Store",
+      "type": "standard",
+      "relevant": [
+        29,
+        72,
+        212,
+        219
+      ],
+      "top3": [
+        144,
+        6,
+        10
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r037",
+      "query": "invoice with concrete binder from City Mart",
+      "type": "standard",
+      "relevant": [
+        39,
+        77,
+        111,
+        178,
+        239
+      ],
+      "top3": [
+        9,
+        22,
+        39
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r040",
+      "query": "Pak Steels steel rods",
+      "type": "standard",
+      "relevant": [
+        40,
+        199,
+        275
+      ],
+      "top3": [
+        7,
+        30,
+        36
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r042",
+      "query": "ali traders bathroom surfaces",
+      "type": "standard",
+      "relevant": [
+        58,
+        65,
+        70,
+        114,
+        157,
+        173,
+        211,
+        288
+      ],
+      "top3": [
+        18,
+        32,
+        41
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r046",
+      "query": "Ali Traders decorating coating",
+      "type": "standard",
+      "relevant": [
+        53,
+        126,
+        128,
+        143,
+        146,
+        170
+      ],
+      "top3": [
+        18,
+        32,
+        41
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r056",
+      "query": "Noor Hardware staple cereal",
+      "type": "standard",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "top3": [
+        2,
+        4,
+        8
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r071",
+      "query": "concrete binder for ali traders",
+      "type": "standard",
+      "relevant": [
+        41,
+        55,
+        101,
+        126,
+        143,
+        170
+      ],
+      "top3": [
+        18,
+        32,
+        41
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r073",
+      "query": "invoice with concrete binder from Lahore Tile",
+      "type": "standard",
+      "relevant": [
+        102,
+        136,
+        162,
+        265,
+        289
+      ],
+      "top3": [
+        13,
+        35,
+        56
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r080",
+      "query": "invoice with emulsion from lahore",
+      "type": "standard",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        13,
+        31,
+        35
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r081",
+      "query": "cemet for Ali Trader",
+      "type": "typo_item",
+      "relevant": [
+        41,
+        55,
+        101,
+        126,
+        143,
+        170
+      ],
+      "top3": [
+        18,
+        32,
+        41
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r085",
+      "query": "invoice with stel rods from Pak Steels",
+      "type": "typo_item",
+      "relevant": [
+        40,
+        199,
+        275
+      ],
+      "top3": [
+        7,
+        30,
+        36
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r098",
+      "query": "pak steel reabr",
+      "type": "typo_item",
+      "relevant": [
+        40,
+        199,
+        275
+      ],
+      "top3": [
+        7,
+        30,
+        36
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r109",
+      "query": "invoice with decorating coating from Lahre Tiles",
+      "type": "typo_customer",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        13,
+        25,
+        35
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r119",
+      "query": "metal conductors for Ali Traers",
+      "type": "typo_customer",
+      "relevant": [
+        18,
+        55,
+        75,
+        154,
+        158,
+        231,
+        296
+      ],
+      "top3": [
+        3,
+        18,
+        31
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r131",
+      "query": "City Mart ko bijli ki taar kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        191,
+        239,
+        270,
+        298
+      ],
+      "top3": [
+        9,
+        22,
+        39
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r135",
+      "query": "Zeeshan Food ko rang kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        21,
+        38,
+        105,
+        169,
+        194
+      ],
+      "top3": [
+        1,
+        20,
+        21
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r136",
+      "query": "pak steel ko rang kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        36,
+        120,
+        131,
+        138,
+        139,
+        156,
+        185
+      ],
+      "top3": [
+        7,
+        30,
+        36
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r137",
+      "query": "rang ki invoice Pak Steel ki",
+      "type": "roman_urdu",
+      "relevant": [
+        36,
+        120,
+        131,
+        138,
+        139,
+        156,
+        185
+      ],
+      "top3": [
+        7,
+        30,
+        36
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r140",
+      "query": "Pak Steel ko sariya kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        40,
+        199,
+        275
+      ],
+      "top3": [
+        7,
+        30,
+        36
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r145",
+      "query": "khan ko chawal kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        118,
+        206,
+        255,
+        273
+      ],
+      "top3": [
+        3,
+        15,
+        19
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r158",
+      "query": "decorating coating and ceramic for Ali Trader",
+      "type": "multi_item",
+      "relevant": [
+        53,
+        58,
+        65,
+        70,
+        114,
+        126,
+        128,
+        143,
+        146,
+        157,
+        170,
+        173,
+        211,
+        288
+      ],
+      "top3": [
+        55,
+        101,
+        114
+      ]
+    },
+    {
+      "system": "keyword (baseline)",
+      "id": "r164",
+      "query": "basmati and paint for Noor Hardwares",
+      "type": "multi_item",
+      "relevant": [
+        16,
+        37,
+        95,
+        179,
+        230,
+        242
+      ],
+      "top3": [
+        31,
+        37,
+        78
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r003",
+      "query": "invoice with reinforcing iron from Green Valley Farms",
+      "type": "standard",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        14,
+        48,
+        54
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r008",
+      "query": "Pak Steel illumination fixtures",
+      "type": "standard",
+      "relevant": [
+        7,
+        30,
+        151,
+        180,
+        183,
+        199,
+        275
+      ],
+      "top3": [
+        40,
+        199,
+        7
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r013",
+      "query": "invoice with metal conductors from City Mart",
+      "type": "standard",
+      "relevant": [
+        191,
+        239,
+        270,
+        298
+      ],
+      "top3": [
+        39,
+        47,
+        178
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r019",
+      "query": "Pak Steels illumination fixtures",
+      "type": "standard",
+      "relevant": [
+        7,
+        30,
+        151,
+        180,
+        183,
+        199,
+        275
+      ],
+      "top3": [
+        40,
+        199,
+        7
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r023",
+      "query": "invoice with basmati from Noor Hardware",
+      "type": "standard",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "top3": [
+        8,
+        16,
+        26
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r027",
+      "query": "invoice with reinforcing iron from green valley",
+      "type": "standard",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        14,
+        48,
+        54
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r031",
+      "query": "decorating coating for Zeeshan Foods",
+      "type": "standard",
+      "relevant": [
+        21,
+        38,
+        105,
+        169,
+        194
+      ],
+      "top3": [
+        1,
+        20,
+        61
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r042",
+      "query": "ali traders bathroom surfaces",
+      "type": "standard",
+      "relevant": [
+        58,
+        65,
+        70,
+        114,
+        157,
+        173,
+        211,
+        288
+      ],
+      "top3": [
+        43,
+        58,
+        59
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r046",
+      "query": "Ali Traders decorating coating",
+      "type": "standard",
+      "relevant": [
+        53,
+        126,
+        128,
+        143,
+        146,
+        170
+      ],
+      "top3": [
+        43,
+        58,
+        59
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r056",
+      "query": "Noor Hardware staple cereal",
+      "type": "standard",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "top3": [
+        8,
+        16,
+        26
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r071",
+      "query": "concrete binder for ali traders",
+      "type": "standard",
+      "relevant": [
+        41,
+        55,
+        101,
+        126,
+        143,
+        170
+      ],
+      "top3": [
+        43,
+        58,
+        59
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r073",
+      "query": "invoice with concrete binder from Lahore Tile",
+      "type": "standard",
+      "relevant": [
+        102,
+        136,
+        162,
+        265,
+        289
+      ],
+      "top3": [
+        251,
+        253,
+        13
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r080",
+      "query": "invoice with emulsion from lahore",
+      "type": "standard",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        139,
+        156,
+        169
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r081",
+      "query": "cemet for Ali Trader",
+      "type": "typo_item",
+      "relevant": [
+        41,
+        55,
+        101,
+        126,
+        143,
+        170
+      ],
+      "top3": [
+        43,
+        58,
+        59
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r087",
+      "query": "Lahore Tiles ligt bulbs",
+      "type": "typo_item",
+      "relevant": [
+        13,
+        93,
+        149,
+        162,
+        294
+      ],
+      "top3": [
+        251,
+        253,
+        13
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r091",
+      "query": "Pak Steels lamsp",
+      "type": "typo_item",
+      "relevant": [
+        7,
+        30,
+        151,
+        180,
+        183,
+        199,
+        275
+      ],
+      "top3": [
+        40,
+        199,
+        7
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r096",
+      "query": "illuminaton fixtures for Pak Steel",
+      "type": "typo_item",
+      "relevant": [
+        7,
+        30,
+        151,
+        180,
+        183,
+        199,
+        275
+      ],
+      "top3": [
+        40,
+        199,
+        7
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r097",
+      "query": "reabr for Green Valley Farm",
+      "type": "typo_item",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        14,
+        48,
+        54
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r109",
+      "query": "invoice with decorating coating from Lahre Tiles",
+      "type": "typo_customer",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        251,
+        253,
+        102
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r119",
+      "query": "metal conductors for Ali Traers",
+      "type": "typo_customer",
+      "relevant": [
+        18,
+        55,
+        75,
+        154,
+        158,
+        231,
+        296
+      ],
+      "top3": [
+        43,
+        58,
+        59
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r131",
+      "query": "City Mart ko bijli ki taar kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        191,
+        239,
+        270,
+        298
+      ],
+      "top3": [
+        39,
+        47,
+        178
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r135",
+      "query": "Zeeshan Food ko rang kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        21,
+        38,
+        105,
+        169,
+        194
+      ],
+      "top3": [
+        1,
+        20,
+        61
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r136",
+      "query": "pak steel ko rang kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        36,
+        120,
+        131,
+        138,
+        139,
+        156,
+        185
+      ],
+      "top3": [
+        40,
+        199,
+        7
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r137",
+      "query": "rang ki invoice Pak Steel ki",
+      "type": "roman_urdu",
+      "relevant": [
+        36,
+        120,
+        131,
+        138,
+        139,
+        156,
+        185
+      ],
+      "top3": [
+        40,
+        199,
+        7
+      ]
+    },
+    {
+      "system": "bm25",
+      "id": "r145",
+      "query": "khan ko chawal kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        118,
+        206,
+        255,
+        273
+      ],
+      "top3": [
+        3,
+        19,
+        27
+      ]
+    },
+    {
+      "system": "tfidf_char",
+      "id": "r003",
+      "query": "invoice with reinforcing iron from Green Valley Farms",
+      "type": "standard",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        203,
+        48,
+        113
+      ]
+    },
+    {
+      "system": "tfidf_char",
+      "id": "r008",
+      "query": "Pak Steel illumination fixtures",
+      "type": "standard",
+      "relevant": [
+        7,
+        30,
+        151,
+        180,
+        183,
+        199,
+        275
+      ],
+      "top3": [
+        40,
+        139,
+        156
+      ]
+    },
+    {
+      "system": "tfidf_char",
+      "id": "r019",
+      "query": "Pak Steels illumination fixtures",
+      "type": "standard",
+      "relevant": [
+        7,
+        30,
+        151,
+        180,
+        183,
+        199,
+        275
+      ],
+      "top3": [
+        40,
+        139,
+        156
+      ]
+    },
+    {
+      "system": "tfidf_char",
+      "id": "r020",
+      "query": "Metro Electric cooking oil",
+      "type": "standard",
+      "relevant": [
+        258
+      ],
+      "top3": [
+        89,
+        166,
+        161
+      ]
+    },
+    {
+      "system": "tfidf_char",
+      "id": "r027",
+      "query": "invoice with reinforcing iron from green valley",
+      "type": "standard",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        203,
+        48,
+        113
+      ]
+    },
+    {
+      "system": "tfidf_char",
+      "id": "r031",
+      "query": "decorating coating for Zeeshan Foods",
+      "type": "standard",
+      "relevant": [
+        21,
+        38,
+        105,
+        169,
+        194
+      ],
+      "top3": [
+        228,
+        272,
+        61
+      ]
+    },
+    {
+      "system": "tfidf_char",
+      "id": "r037",
+      "query": "invoice with concrete binder from City Mart",
+      "type": "standard",
+      "relevant": [
+        39,
+        77,
+        111,
+        178,
+        239
+      ],
+      "top3": [
+        191,
+        9,
+        116
+      ]
+    },
+    {
+      "system": "tfidf_char",
+      "id": "r042",
+      "query": "ali traders bathroom surfaces",
+      "type": "standard",
+      "relevant": [
+        58,
+        65,
+        70,
+        114,
+        157,
+        173,
+        211,
+        288
+      ],
+      "top3": [
+        287,
+        32,
+        70
+      ]
+    },
+    {
+      "system": "tfidf_char",
+      "id": "r046",
+      "query": "Ali Traders decorating coating",
+      "type": "standard",
+      "relevant": [
+        53,
+        126,
+        128,
+        143,
+        146,
+        170
+      ],
+      "top3": [
+        43,
+        32,
+        58
+      ]
+    },
+    {
+      "system": "tfidf_char",
+      "id": "r056",
+      "query": "Noor Hardware staple cereal",
+      "type": "standard",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "top3": [
+        97,
+        26,
+        34
+      ]
+    },
+    {
+      "system": "tfidf_char",
+      "id": "r071",
+      "query": "concrete binder for ali traders",
+      "type": "standard",
+      "relevant": [
+        41,
+        55,
+        101,
+        126,
+        143,
+        170
+      ],
+      "top3": [
+        70,
+        211,
+        158
+      ]
+    },
+    {
+      "system": "tfidf_char",
+      "id": "r073",
+      "query": "invoice with concrete binder from Lahore Tile",
+      "type": "standard",
+      "relevant": [
+        102,
+        136,
+        162,
+        265,
+        289
+      ],
+      "top3": [
+        134,
+        251,
+        280
+      ]
+    },
+    {
+      "system": "tfidf_char",
+      "id": "r080",
+      "query": "invoice with emulsion from lahore",
+      "type": "standard",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        139,
+        156,
+        185
+      ]
+    },
+    {
+      "system": "tfidf_char",
+      "id": "r081",
+      "query": "cemet for Ali Trader",
+      "type": "typo_item",
+      "relevant": [
+        41,
+        55,
+        101,
+        126,
+        143,
+        170
+      ],
+      "top3": [
+        70,
+        211,
+        101
+      ]
+    },
+    {
+      "system": "tfidf_char",
+      "id": "r091",
+      "query": "Pak Steels lamsp",
+      "type": "typo_item",
+      "relevant": [
+        7,
+        30,
+        151,
+        180,
+        183,
+        199,
+        275
+      ],
+      "top3": [
+        40,
+        7,
+        151
+      ]
+    },
+    {
+      "system": "tfidf_char",
+      "id": "r096",
+      "query": "illuminaton fixtures for Pak Steel",
+      "type": "typo_item",
+      "relevant": [
+        7,
+        30,
+        151,
+        180,
+        183,
+        199,
+        275
+      ],
+      "top3": [
+        40,
+        192,
+        210
+      ]
+    },
+    {
+      "system": "tfidf_char",
+      "id": "r109",
+      "query": "invoice with decorating coating from Lahre Tiles",
+      "type": "typo_customer",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        280,
+        35,
+        256
+      ]
+    },
+    {
+      "system": "tfidf_char",
+      "id": "r119",
+      "query": "metal conductors for Ali Traers",
+      "type": "typo_customer",
+      "relevant": [
+        18,
+        55,
+        75,
+        154,
+        158,
+        231,
+        296
+      ],
+      "top3": [
+        70,
+        211,
+        158
+      ]
+    },
+    {
+      "system": "tfidf_char",
+      "id": "r131",
+      "query": "City Mart ko bijli ki taar kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        191,
+        239,
+        270,
+        298
+      ],
+      "top3": [
+        39,
+        178,
+        47
+      ]
+    },
+    {
+      "system": "tfidf_char",
+      "id": "r135",
+      "query": "Zeeshan Food ko rang kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        21,
+        38,
+        105,
+        169,
+        194
+      ],
+      "top3": [
+        61,
+        245,
+        92
+      ]
+    },
+    {
+      "system": "tfidf_char",
+      "id": "r136",
+      "query": "pak steel ko rang kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        36,
+        120,
+        131,
+        138,
+        139,
+        156,
+        185
+      ],
+      "top3": [
+        40,
+        63,
+        213
+      ]
+    },
+    {
+      "system": "tfidf_char",
+      "id": "r137",
+      "query": "rang ki invoice Pak Steel ki",
+      "type": "roman_urdu",
+      "relevant": [
+        36,
+        120,
+        131,
+        138,
+        139,
+        156,
+        185
+      ],
+      "top3": [
+        40,
+        175,
+        63
+      ]
+    },
+    {
+      "system": "tfidf_char",
+      "id": "r145",
+      "query": "khan ko chawal kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        118,
+        206,
+        255,
+        273
+      ],
+      "top3": [
+        198,
+        271,
+        51
+      ]
+    },
+    {
+      "system": "dense_bge",
+      "id": "r003",
+      "query": "invoice with reinforcing iron from Green Valley Farms",
+      "type": "standard",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        110,
+        278,
+        48
+      ]
+    },
+    {
+      "system": "dense_bge",
+      "id": "r023",
+      "query": "invoice with basmati from Noor Hardware",
+      "type": "standard",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "top3": [
+        273,
+        196,
+        32
+      ]
+    },
+    {
+      "system": "dense_bge",
+      "id": "r027",
+      "query": "invoice with reinforcing iron from green valley",
+      "type": "standard",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        110,
+        278,
+        135
+      ]
+    },
+    {
+      "system": "dense_bge",
+      "id": "r073",
+      "query": "invoice with concrete binder from Lahore Tile",
+      "type": "standard",
+      "relevant": [
+        102,
+        136,
+        162,
+        265,
+        289
+      ],
+      "top3": [
+        251,
+        289,
+        102
+      ]
+    },
+    {
+      "system": "dense_bge",
+      "id": "r080",
+      "query": "invoice with emulsion from lahore",
+      "type": "standard",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        293,
+        56,
+        251
+      ]
+    },
+    {
+      "system": "dense_bge",
+      "id": "r086",
+      "query": "invoice with copper wire from city mart",
+      "type": "typo_item",
+      "relevant": [
+        191,
+        239,
+        270,
+        298
+      ],
+      "top3": [
+        33,
+        270,
+        191
+      ]
+    },
+    {
+      "system": "dense_bge",
+      "id": "r091",
+      "query": "Pak Steels lamsp",
+      "type": "typo_item",
+      "relevant": [
+        7,
+        30,
+        151,
+        180,
+        183,
+        199,
+        275
+      ],
+      "top3": [
+        215,
+        279,
+        167
+      ]
+    },
+    {
+      "system": "dense_bge",
+      "id": "r109",
+      "query": "invoice with decorating coating from Lahre Tiles",
+      "type": "typo_customer",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        36,
+        58,
+        70
+      ]
+    },
+    {
+      "system": "dense_bge",
+      "id": "r131",
+      "query": "City Mart ko bijli ki taar kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        191,
+        239,
+        270,
+        298
+      ],
+      "top3": [
+        111,
+        205,
+        178
+      ]
+    },
+    {
+      "system": "dense_bge",
+      "id": "r135",
+      "query": "Zeeshan Food ko rang kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        21,
+        38,
+        105,
+        169,
+        194
+      ],
+      "top3": [
+        20,
+        87,
+        225
+      ]
+    },
+    {
+      "system": "dense_bge",
+      "id": "r136",
+      "query": "pak steel ko rang kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        36,
+        120,
+        131,
+        138,
+        139,
+        156,
+        185
+      ],
+      "top3": [
+        73,
+        197,
+        83
+      ]
+    },
+    {
+      "system": "dense_bge",
+      "id": "r137",
+      "query": "rang ki invoice Pak Steel ki",
+      "type": "roman_urdu",
+      "relevant": [
+        36,
+        120,
+        131,
+        138,
+        139,
+        156,
+        185
+      ],
+      "top3": [
+        73,
+        197,
+        192
+      ]
+    },
+    {
+      "system": "dense_bge",
+      "id": "r140",
+      "query": "Pak Steel ko sariya kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        40,
+        199,
+        275
+      ],
+      "top3": [
+        197,
+        99,
+        73
+      ]
+    },
+    {
+      "system": "dense_bge",
+      "id": "r145",
+      "query": "khan ko chawal kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        118,
+        206,
+        255,
+        273
+      ],
+      "top3": [
+        223,
+        259,
+        261
+      ]
+    },
+    {
+      "system": "dense_bge",
+      "id": "r157",
+      "query": "Lahore Tiles light bulbs and emulsion",
+      "type": "multi_item",
+      "relevant": [
+        13,
+        93,
+        149,
+        162,
+        267,
+        294
+      ],
+      "top3": [
+        56,
+        13,
+        294
+      ]
+    },
+    {
+      "system": "hybrid_bge (bm25+dense)",
+      "id": "r003",
+      "query": "invoice with reinforcing iron from Green Valley Farms",
+      "type": "standard",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        48,
+        14,
+        113
+      ]
+    },
+    {
+      "system": "hybrid_bge (bm25+dense)",
+      "id": "r023",
+      "query": "invoice with basmati from Noor Hardware",
+      "type": "standard",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "top3": [
+        97,
+        66,
+        117
+      ]
+    },
+    {
+      "system": "hybrid_bge (bm25+dense)",
+      "id": "r027",
+      "query": "invoice with reinforcing iron from green valley",
+      "type": "standard",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        14,
+        112,
+        135
+      ]
+    },
+    {
+      "system": "hybrid_bge (bm25+dense)",
+      "id": "r031",
+      "query": "decorating coating for Zeeshan Foods",
+      "type": "standard",
+      "relevant": [
+        21,
+        38,
+        105,
+        169,
+        194
+      ],
+      "top3": [
+        1,
+        20,
+        87
+      ]
+    },
+    {
+      "system": "hybrid_bge (bm25+dense)",
+      "id": "r046",
+      "query": "Ali Traders decorating coating",
+      "type": "standard",
+      "relevant": [
+        53,
+        126,
+        128,
+        143,
+        146,
+        170
+      ],
+      "top3": [
+        58,
+        70,
+        43
+      ]
+    },
+    {
+      "system": "hybrid_bge (bm25+dense)",
+      "id": "r056",
+      "query": "Noor Hardware staple cereal",
+      "type": "standard",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "top3": [
+        8,
+        16,
+        66
+      ]
+    },
+    {
+      "system": "hybrid_bge (bm25+dense)",
+      "id": "r071",
+      "query": "concrete binder for ali traders",
+      "type": "standard",
+      "relevant": [
+        41,
+        55,
+        101,
+        126,
+        143,
+        170
+      ],
+      "top3": [
+        43,
+        70,
+        101
+      ]
+    },
+    {
+      "system": "hybrid_bge (bm25+dense)",
+      "id": "r073",
+      "query": "invoice with concrete binder from Lahore Tile",
+      "type": "standard",
+      "relevant": [
+        102,
+        136,
+        162,
+        265,
+        289
+      ],
+      "top3": [
+        251,
+        253,
+        102
+      ]
+    },
+    {
+      "system": "hybrid_bge (bm25+dense)",
+      "id": "r080",
+      "query": "invoice with emulsion from lahore",
+      "type": "standard",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        139,
+        156,
+        185
+      ]
+    },
+    {
+      "system": "hybrid_bge (bm25+dense)",
+      "id": "r081",
+      "query": "cemet for Ali Trader",
+      "type": "typo_item",
+      "relevant": [
+        41,
+        55,
+        101,
+        126,
+        143,
+        170
+      ],
+      "top3": [
+        43,
+        158,
+        32
+      ]
+    },
+    {
+      "system": "hybrid_bge (bm25+dense)",
+      "id": "r091",
+      "query": "Pak Steels lamsp",
+      "type": "typo_item",
+      "relevant": [
+        7,
+        30,
+        151,
+        180,
+        183,
+        199,
+        275
+      ],
+      "top3": [
+        40,
+        167,
+        192
+      ]
+    },
+    {
+      "system": "hybrid_bge (bm25+dense)",
+      "id": "r097",
+      "query": "reabr for Green Valley Farm",
+      "type": "typo_item",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        14,
+        112,
+        48
+      ]
+    },
+    {
+      "system": "hybrid_bge (bm25+dense)",
+      "id": "r109",
+      "query": "invoice with decorating coating from Lahre Tiles",
+      "type": "typo_customer",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        251,
+        253,
+        58
+      ]
+    },
+    {
+      "system": "hybrid_bge (bm25+dense)",
+      "id": "r131",
+      "query": "City Mart ko bijli ki taar kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        191,
+        239,
+        270,
+        298
+      ],
+      "top3": [
+        39,
+        178,
+        111
+      ]
+    },
+    {
+      "system": "hybrid_bge (bm25+dense)",
+      "id": "r135",
+      "query": "Zeeshan Food ko rang kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        21,
+        38,
+        105,
+        169,
+        194
+      ],
+      "top3": [
+        20,
+        87,
+        1
+      ]
+    },
+    {
+      "system": "hybrid_bge (bm25+dense)",
+      "id": "r136",
+      "query": "pak steel ko rang kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        36,
+        120,
+        131,
+        138,
+        139,
+        156,
+        185
+      ],
+      "top3": [
+        40,
+        115,
+        91
+      ]
+    },
+    {
+      "system": "hybrid_bge (bm25+dense)",
+      "id": "r137",
+      "query": "rang ki invoice Pak Steel ki",
+      "type": "roman_urdu",
+      "relevant": [
+        36,
+        120,
+        131,
+        138,
+        139,
+        156,
+        185
+      ],
+      "top3": [
+        40,
+        63,
+        192
+      ]
+    },
+    {
+      "system": "hybrid_bge (bm25+dense)",
+      "id": "r145",
+      "query": "khan ko chawal kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        118,
+        206,
+        255,
+        273
+      ],
+      "top3": [
+        223,
+        259,
+        261
+      ]
+    },
+    {
+      "system": "dense_bge + customer filter",
+      "id": "r003",
+      "query": "invoice with reinforcing iron from Green Valley Farms",
+      "type": "standard",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        110,
+        278,
+        48
+      ]
+    },
+    {
+      "system": "dense_bge + customer filter",
+      "id": "r023",
+      "query": "invoice with basmati from Noor Hardware",
+      "type": "standard",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "top3": [
+        97,
+        117,
+        182
+      ]
+    },
+    {
+      "system": "dense_bge + customer filter",
+      "id": "r027",
+      "query": "invoice with reinforcing iron from green valley",
+      "type": "standard",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        110,
+        278,
+        135
+      ]
+    },
+    {
+      "system": "dense_bge + customer filter",
+      "id": "r073",
+      "query": "invoice with concrete binder from Lahore Tile",
+      "type": "standard",
+      "relevant": [
+        102,
+        136,
+        162,
+        265,
+        289
+      ],
+      "top3": [
+        251,
+        289,
+        102
+      ]
+    },
+    {
+      "system": "dense_bge + customer filter",
+      "id": "r080",
+      "query": "invoice with emulsion from lahore",
+      "type": "standard",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        293,
+        56,
+        251
+      ]
+    },
+    {
+      "system": "dense_bge + customer filter",
+      "id": "r091",
+      "query": "Pak Steels lamsp",
+      "type": "typo_item",
+      "relevant": [
+        7,
+        30,
+        151,
+        180,
+        183,
+        199,
+        275
+      ],
+      "top3": [
+        167,
+        40,
+        73
+      ]
+    },
+    {
+      "system": "dense_bge + customer filter",
+      "id": "r109",
+      "query": "invoice with decorating coating from Lahre Tiles",
+      "type": "typo_customer",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        251,
+        267,
+        253
+      ]
+    },
+    {
+      "system": "dense_bge + customer filter",
+      "id": "r131",
+      "query": "City Mart ko bijli ki taar kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        191,
+        239,
+        270,
+        298
+      ],
+      "top3": [
+        111,
+        205,
+        178
+      ]
+    },
+    {
+      "system": "dense_bge + customer filter",
+      "id": "r135",
+      "query": "Zeeshan Food ko rang kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        21,
+        38,
+        105,
+        169,
+        194
+      ],
+      "top3": [
+        20,
+        87,
+        225
+      ]
+    },
+    {
+      "system": "dense_bge + customer filter",
+      "id": "r136",
+      "query": "pak steel ko rang kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        36,
+        120,
+        131,
+        138,
+        139,
+        156,
+        185
+      ],
+      "top3": [
+        73,
+        197,
+        115
+      ]
+    },
+    {
+      "system": "dense_bge + customer filter",
+      "id": "r137",
+      "query": "rang ki invoice Pak Steel ki",
+      "type": "roman_urdu",
+      "relevant": [
+        36,
+        120,
+        131,
+        138,
+        139,
+        156,
+        185
+      ],
+      "top3": [
+        73,
+        197,
+        192
+      ]
+    },
+    {
+      "system": "dense_bge + customer filter",
+      "id": "r140",
+      "query": "Pak Steel ko sariya kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        40,
+        199,
+        275
+      ],
+      "top3": [
+        197,
+        99,
+        73
+      ]
+    },
+    {
+      "system": "dense_bge + customer filter",
+      "id": "r145",
+      "query": "khan ko chawal kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        118,
+        206,
+        255,
+        273
+      ],
+      "top3": [
+        223,
+        259,
+        261
+      ]
+    },
+    {
+      "system": "dense_bge + customer filter",
+      "id": "r157",
+      "query": "Lahore Tiles light bulbs and emulsion",
+      "type": "multi_item",
+      "relevant": [
+        13,
+        93,
+        149,
+        162,
+        267,
+        294
+      ],
+      "top3": [
+        56,
+        13,
+        294
+      ]
+    },
+    {
+      "system": "dense_bge per item + customer filter",
+      "id": "r003",
+      "query": "invoice with reinforcing iron from Green Valley Farms",
+      "type": "standard",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        266,
+        68,
+        110
+      ]
+    },
+    {
+      "system": "dense_bge per item + customer filter",
+      "id": "r023",
+      "query": "invoice with basmati from Noor Hardware",
+      "type": "standard",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "top3": [
+        182,
+        2,
+        97
+      ]
+    },
+    {
+      "system": "dense_bge per item + customer filter",
+      "id": "r027",
+      "query": "invoice with reinforcing iron from green valley",
+      "type": "standard",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        266,
+        68,
+        110
+      ]
+    },
+    {
+      "system": "dense_bge per item + customer filter",
+      "id": "r073",
+      "query": "invoice with concrete binder from Lahore Tile",
+      "type": "standard",
+      "relevant": [
+        102,
+        136,
+        162,
+        265,
+        289
+      ],
+      "top3": [
+        35,
+        251,
+        289
+      ]
+    },
+    {
+      "system": "dense_bge per item + customer filter",
+      "id": "r080",
+      "query": "invoice with emulsion from lahore",
+      "type": "standard",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        143,
+        36,
+        138
+      ]
+    },
+    {
+      "system": "dense_bge per item + customer filter",
+      "id": "r091",
+      "query": "Pak Steels lamsp",
+      "type": "typo_item",
+      "relevant": [
+        7,
+        30,
+        151,
+        180,
+        183,
+        199,
+        275
+      ],
+      "top3": [
+        138,
+        167,
+        40
+      ]
+    },
+    {
+      "system": "dense_bge per item + customer filter",
+      "id": "r109",
+      "query": "invoice with decorating coating from Lahre Tiles",
+      "type": "typo_customer",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        102,
+        253,
+        256
+      ]
+    },
+    {
+      "system": "dense_bge per item + customer filter",
+      "id": "r131",
+      "query": "City Mart ko bijli ki taar kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        191,
+        239,
+        270,
+        298
+      ],
+      "top3": [
+        178,
+        22,
+        205
+      ]
+    },
+    {
+      "system": "dense_bge per item + customer filter",
+      "id": "r135",
+      "query": "Zeeshan Food ko rang kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        21,
+        38,
+        105,
+        169,
+        194
+      ],
+      "top3": [
+        92,
+        105,
+        174
+      ]
+    },
+    {
+      "system": "dense_bge per item + customer filter",
+      "id": "r136",
+      "query": "pak steel ko rang kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        36,
+        120,
+        131,
+        138,
+        139,
+        156,
+        185
+      ],
+      "top3": [
+        91,
+        243,
+        73
+      ]
+    },
+    {
+      "system": "dense_bge per item + customer filter",
+      "id": "r140",
+      "query": "Pak Steel ko sariya kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        40,
+        199,
+        275
+      ],
+      "top3": [
+        99,
+        197,
+        222
+      ]
+    },
+    {
+      "system": "dense_bge per item + customer filter",
+      "id": "r145",
+      "query": "khan ko chawal kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        118,
+        206,
+        255,
+        273
+      ],
+      "top3": [
+        98,
+        223,
+        259
+      ]
+    },
+    {
+      "system": "dense_bge per item + customer filter",
+      "id": "r164",
+      "query": "basmati and paint for Noor Hardwares",
+      "type": "multi_item",
+      "relevant": [
+        16,
+        37,
+        95,
+        179,
+        230,
+        242
+      ],
+      "top3": [
+        117,
+        37,
+        230
+      ]
+    },
+    {
+      "system": "hybrid_bge + customer filter",
+      "id": "r003",
+      "query": "invoice with reinforcing iron from Green Valley Farms",
+      "type": "standard",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        48,
+        14,
+        113
+      ]
+    },
+    {
+      "system": "hybrid_bge + customer filter",
+      "id": "r023",
+      "query": "invoice with basmati from Noor Hardware",
+      "type": "standard",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "top3": [
+        97,
+        66,
+        117
+      ]
+    },
+    {
+      "system": "hybrid_bge + customer filter",
+      "id": "r027",
+      "query": "invoice with reinforcing iron from green valley",
+      "type": "standard",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        14,
+        112,
+        135
+      ]
+    },
+    {
+      "system": "hybrid_bge + customer filter",
+      "id": "r031",
+      "query": "decorating coating for Zeeshan Foods",
+      "type": "standard",
+      "relevant": [
+        21,
+        38,
+        105,
+        169,
+        194
+      ],
+      "top3": [
+        1,
+        20,
+        87
+      ]
+    },
+    {
+      "system": "hybrid_bge + customer filter",
+      "id": "r046",
+      "query": "Ali Traders decorating coating",
+      "type": "standard",
+      "relevant": [
+        53,
+        126,
+        128,
+        143,
+        146,
+        170
+      ],
+      "top3": [
+        58,
+        70,
+        43
+      ]
+    },
+    {
+      "system": "hybrid_bge + customer filter",
+      "id": "r056",
+      "query": "Noor Hardware staple cereal",
+      "type": "standard",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "top3": [
+        8,
+        16,
+        66
+      ]
+    },
+    {
+      "system": "hybrid_bge + customer filter",
+      "id": "r071",
+      "query": "concrete binder for ali traders",
+      "type": "standard",
+      "relevant": [
+        41,
+        55,
+        101,
+        126,
+        143,
+        170
+      ],
+      "top3": [
+        43,
+        70,
+        101
+      ]
+    },
+    {
+      "system": "hybrid_bge + customer filter",
+      "id": "r073",
+      "query": "invoice with concrete binder from Lahore Tile",
+      "type": "standard",
+      "relevant": [
+        102,
+        136,
+        162,
+        265,
+        289
+      ],
+      "top3": [
+        251,
+        253,
+        102
+      ]
+    },
+    {
+      "system": "hybrid_bge + customer filter",
+      "id": "r080",
+      "query": "invoice with emulsion from lahore",
+      "type": "standard",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        139,
+        156,
+        185
+      ]
+    },
+    {
+      "system": "hybrid_bge + customer filter",
+      "id": "r081",
+      "query": "cemet for Ali Trader",
+      "type": "typo_item",
+      "relevant": [
+        41,
+        55,
+        101,
+        126,
+        143,
+        170
+      ],
+      "top3": [
+        43,
+        158,
+        32
+      ]
+    },
+    {
+      "system": "hybrid_bge + customer filter",
+      "id": "r091",
+      "query": "Pak Steels lamsp",
+      "type": "typo_item",
+      "relevant": [
+        7,
+        30,
+        151,
+        180,
+        183,
+        199,
+        275
+      ],
+      "top3": [
+        40,
+        167,
+        192
+      ]
+    },
+    {
+      "system": "hybrid_bge + customer filter",
+      "id": "r097",
+      "query": "reabr for Green Valley Farm",
+      "type": "typo_item",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        14,
+        112,
+        48
+      ]
+    },
+    {
+      "system": "hybrid_bge + customer filter",
+      "id": "r109",
+      "query": "invoice with decorating coating from Lahre Tiles",
+      "type": "typo_customer",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        251,
+        253,
+        102
+      ]
+    },
+    {
+      "system": "hybrid_bge + customer filter",
+      "id": "r131",
+      "query": "City Mart ko bijli ki taar kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        191,
+        239,
+        270,
+        298
+      ],
+      "top3": [
+        39,
+        178,
+        111
+      ]
+    },
+    {
+      "system": "hybrid_bge + customer filter",
+      "id": "r135",
+      "query": "Zeeshan Food ko rang kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        21,
+        38,
+        105,
+        169,
+        194
+      ],
+      "top3": [
+        20,
+        87,
+        1
+      ]
+    },
+    {
+      "system": "hybrid_bge + customer filter",
+      "id": "r136",
+      "query": "pak steel ko rang kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        36,
+        120,
+        131,
+        138,
+        139,
+        156,
+        185
+      ],
+      "top3": [
+        40,
+        115,
+        91
+      ]
+    },
+    {
+      "system": "hybrid_bge + customer filter",
+      "id": "r137",
+      "query": "rang ki invoice Pak Steel ki",
+      "type": "roman_urdu",
+      "relevant": [
+        36,
+        120,
+        131,
+        138,
+        139,
+        156,
+        185
+      ],
+      "top3": [
+        40,
+        63,
+        192
+      ]
+    },
+    {
+      "system": "hybrid_bge + customer filter",
+      "id": "r145",
+      "query": "khan ko chawal kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        118,
+        206,
+        255,
+        273
+      ],
+      "top3": [
+        223,
+        259,
+        261
+      ]
+    },
+    {
+      "system": "hybrid_bge + synonyms + customer filter",
+      "id": "r003",
+      "query": "invoice with reinforcing iron from Green Valley Farms",
+      "type": "standard",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        48,
+        14,
+        113
+      ]
+    },
+    {
+      "system": "hybrid_bge + synonyms + customer filter",
+      "id": "r023",
+      "query": "invoice with basmati from Noor Hardware",
+      "type": "standard",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "top3": [
+        97,
+        66,
+        117
+      ]
+    },
+    {
+      "system": "hybrid_bge + synonyms + customer filter",
+      "id": "r027",
+      "query": "invoice with reinforcing iron from green valley",
+      "type": "standard",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        14,
+        112,
+        135
+      ]
+    },
+    {
+      "system": "hybrid_bge + synonyms + customer filter",
+      "id": "r031",
+      "query": "decorating coating for Zeeshan Foods",
+      "type": "standard",
+      "relevant": [
+        21,
+        38,
+        105,
+        169,
+        194
+      ],
+      "top3": [
+        1,
+        20,
+        87
+      ]
+    },
+    {
+      "system": "hybrid_bge + synonyms + customer filter",
+      "id": "r046",
+      "query": "Ali Traders decorating coating",
+      "type": "standard",
+      "relevant": [
+        53,
+        126,
+        128,
+        143,
+        146,
+        170
+      ],
+      "top3": [
+        58,
+        70,
+        43
+      ]
+    },
+    {
+      "system": "hybrid_bge + synonyms + customer filter",
+      "id": "r056",
+      "query": "Noor Hardware staple cereal",
+      "type": "standard",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "top3": [
+        8,
+        16,
+        66
+      ]
+    },
+    {
+      "system": "hybrid_bge + synonyms + customer filter",
+      "id": "r071",
+      "query": "concrete binder for ali traders",
+      "type": "standard",
+      "relevant": [
+        41,
+        55,
+        101,
+        126,
+        143,
+        170
+      ],
+      "top3": [
+        43,
+        70,
+        101
+      ]
+    },
+    {
+      "system": "hybrid_bge + synonyms + customer filter",
+      "id": "r073",
+      "query": "invoice with concrete binder from Lahore Tile",
+      "type": "standard",
+      "relevant": [
+        102,
+        136,
+        162,
+        265,
+        289
+      ],
+      "top3": [
+        251,
+        253,
+        102
+      ]
+    },
+    {
+      "system": "hybrid_bge + synonyms + customer filter",
+      "id": "r080",
+      "query": "invoice with emulsion from lahore",
+      "type": "standard",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        139,
+        156,
+        185
+      ]
+    },
+    {
+      "system": "hybrid_bge + synonyms + customer filter",
+      "id": "r081",
+      "query": "cemet for Ali Trader",
+      "type": "typo_item",
+      "relevant": [
+        41,
+        55,
+        101,
+        126,
+        143,
+        170
+      ],
+      "top3": [
+        43,
+        158,
+        32
+      ]
+    },
+    {
+      "system": "hybrid_bge + synonyms + customer filter",
+      "id": "r091",
+      "query": "Pak Steels lamsp",
+      "type": "typo_item",
+      "relevant": [
+        7,
+        30,
+        151,
+        180,
+        183,
+        199,
+        275
+      ],
+      "top3": [
+        40,
+        167,
+        192
+      ]
+    },
+    {
+      "system": "hybrid_bge + synonyms + customer filter",
+      "id": "r097",
+      "query": "reabr for Green Valley Farm",
+      "type": "typo_item",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        14,
+        112,
+        48
+      ]
+    },
+    {
+      "system": "hybrid_bge + synonyms + customer filter",
+      "id": "r109",
+      "query": "invoice with decorating coating from Lahre Tiles",
+      "type": "typo_customer",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        251,
+        253,
+        102
+      ]
+    },
+    {
+      "system": "dense_bge per item + synonyms + customer filter",
+      "id": "r003",
+      "query": "invoice with reinforcing iron from Green Valley Farms",
+      "type": "standard",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        266,
+        68,
+        110
+      ]
+    },
+    {
+      "system": "dense_bge per item + synonyms + customer filter",
+      "id": "r023",
+      "query": "invoice with basmati from Noor Hardware",
+      "type": "standard",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "top3": [
+        182,
+        2,
+        97
+      ]
+    },
+    {
+      "system": "dense_bge per item + synonyms + customer filter",
+      "id": "r027",
+      "query": "invoice with reinforcing iron from green valley",
+      "type": "standard",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        266,
+        68,
+        110
+      ]
+    },
+    {
+      "system": "dense_bge per item + synonyms + customer filter",
+      "id": "r073",
+      "query": "invoice with concrete binder from Lahore Tile",
+      "type": "standard",
+      "relevant": [
+        102,
+        136,
+        162,
+        265,
+        289
+      ],
+      "top3": [
+        35,
+        251,
+        289
+      ]
+    },
+    {
+      "system": "dense_bge per item + synonyms + customer filter",
+      "id": "r080",
+      "query": "invoice with emulsion from lahore",
+      "type": "standard",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        143,
+        36,
+        138
+      ]
+    },
+    {
+      "system": "dense_bge per item + synonyms + customer filter",
+      "id": "r091",
+      "query": "Pak Steels lamsp",
+      "type": "typo_item",
+      "relevant": [
+        7,
+        30,
+        151,
+        180,
+        183,
+        199,
+        275
+      ],
+      "top3": [
+        138,
+        167,
+        40
+      ]
+    },
+    {
+      "system": "dense_bge per item + synonyms + customer filter",
+      "id": "r109",
+      "query": "invoice with decorating coating from Lahre Tiles",
+      "type": "typo_customer",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        102,
+        253,
+        256
+      ]
+    },
+    {
+      "system": "dense_bge per item + synonyms + customer filter",
+      "id": "r164",
+      "query": "basmati and paint for Noor Hardwares",
+      "type": "multi_item",
+      "relevant": [
+        16,
+        37,
+        95,
+        179,
+        230,
+        242
+      ],
+      "top3": [
+        117,
+        37,
+        230
+      ]
+    },
+    {
+      "system": "hybrid_bge per item + synonyms + customer filter",
+      "id": "r003",
+      "query": "invoice with reinforcing iron from Green Valley Farms",
+      "type": "standard",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        14,
+        48,
+        113
+      ]
+    },
+    {
+      "system": "hybrid_bge per item + synonyms + customer filter",
+      "id": "r023",
+      "query": "invoice with basmati from Noor Hardware",
+      "type": "standard",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "top3": [
+        97,
+        182,
+        117
+      ]
+    },
+    {
+      "system": "hybrid_bge per item + synonyms + customer filter",
+      "id": "r027",
+      "query": "invoice with reinforcing iron from green valley",
+      "type": "standard",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        14,
+        48,
+        135
+      ]
+    },
+    {
+      "system": "hybrid_bge per item + synonyms + customer filter",
+      "id": "r031",
+      "query": "decorating coating for Zeeshan Foods",
+      "type": "standard",
+      "relevant": [
+        21,
+        38,
+        105,
+        169,
+        194
+      ],
+      "top3": [
+        1,
+        20,
+        87
+      ]
+    },
+    {
+      "system": "hybrid_bge per item + synonyms + customer filter",
+      "id": "r046",
+      "query": "Ali Traders decorating coating",
+      "type": "standard",
+      "relevant": [
+        53,
+        126,
+        128,
+        143,
+        146,
+        170
+      ],
+      "top3": [
+        58,
+        70,
+        128
+      ]
+    },
+    {
+      "system": "hybrid_bge per item + synonyms + customer filter",
+      "id": "r056",
+      "query": "Noor Hardware staple cereal",
+      "type": "standard",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "top3": [
+        8,
+        16,
+        66
+      ]
+    },
+    {
+      "system": "hybrid_bge per item + synonyms + customer filter",
+      "id": "r071",
+      "query": "concrete binder for ali traders",
+      "type": "standard",
+      "relevant": [
+        41,
+        55,
+        101,
+        126,
+        143,
+        170
+      ],
+      "top3": [
+        70,
+        43,
+        101
+      ]
+    },
+    {
+      "system": "hybrid_bge per item + synonyms + customer filter",
+      "id": "r073",
+      "query": "invoice with concrete binder from Lahore Tile",
+      "type": "standard",
+      "relevant": [
+        102,
+        136,
+        162,
+        265,
+        289
+      ],
+      "top3": [
+        251,
+        253,
+        35
+      ]
+    },
+    {
+      "system": "hybrid_bge per item + synonyms + customer filter",
+      "id": "r080",
+      "query": "invoice with emulsion from lahore",
+      "type": "standard",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        139,
+        156,
+        36
+      ]
+    },
+    {
+      "system": "hybrid_bge per item + synonyms + customer filter",
+      "id": "r081",
+      "query": "cemet for Ali Trader",
+      "type": "typo_item",
+      "relevant": [
+        41,
+        55,
+        101,
+        126,
+        143,
+        170
+      ],
+      "top3": [
+        158,
+        70,
+        296
+      ]
+    },
+    {
+      "system": "hybrid_bge per item + synonyms + customer filter",
+      "id": "r091",
+      "query": "Pak Steels lamsp",
+      "type": "typo_item",
+      "relevant": [
+        7,
+        30,
+        151,
+        180,
+        183,
+        199,
+        275
+      ],
+      "top3": [
+        40,
+        199,
+        167
+      ]
+    },
+    {
+      "system": "hybrid_bge per item + synonyms + customer filter",
+      "id": "r097",
+      "query": "reabr for Green Valley Farm",
+      "type": "typo_item",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        14,
+        112,
+        48
+      ]
+    },
+    {
+      "system": "hybrid_bge per item + synonyms + customer filter",
+      "id": "r109",
+      "query": "invoice with decorating coating from Lahre Tiles",
+      "type": "typo_customer",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        253,
+        102,
+        256
+      ]
+    },
+    {
+      "system": "dense_e5",
+      "id": "r020",
+      "query": "Metro Electric cooking oil",
+      "type": "standard",
+      "relevant": [
+        258
+      ],
+      "top3": [
+        260,
+        258,
+        31
+      ]
+    },
+    {
+      "system": "dense_e5",
+      "id": "r023",
+      "query": "invoice with basmati from Noor Hardware",
+      "type": "standard",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "top3": [
+        97,
+        66,
+        130
+      ]
+    },
+    {
+      "system": "dense_e5",
+      "id": "r056",
+      "query": "Noor Hardware staple cereal",
+      "type": "standard",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "top3": [
+        66,
+        130,
+        179
+      ]
+    },
+    {
+      "system": "dense_e5",
+      "id": "r080",
+      "query": "invoice with emulsion from lahore",
+      "type": "standard",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        139,
+        156,
+        185
+      ]
+    },
+    {
+      "system": "dense_e5",
+      "id": "r081",
+      "query": "cemet for Ali Trader",
+      "type": "typo_item",
+      "relevant": [
+        41,
+        55,
+        101,
+        126,
+        143,
+        170
+      ],
+      "top3": [
+        32,
+        70,
+        211
+      ]
+    },
+    {
+      "system": "dense_e5",
+      "id": "r091",
+      "query": "Pak Steels lamsp",
+      "type": "typo_item",
+      "relevant": [
+        7,
+        30,
+        151,
+        180,
+        183,
+        199,
+        275
+      ],
+      "top3": [
+        167,
+        115,
+        229
+      ]
+    },
+    {
+      "system": "dense_e5",
+      "id": "r098",
+      "query": "pak steel reabr",
+      "type": "typo_item",
+      "relevant": [
+        40,
+        199,
+        275
+      ],
+      "top3": [
+        115,
+        229,
+        7
+      ]
+    },
+    {
+      "system": "dense_e5",
+      "id": "r109",
+      "query": "invoice with decorating coating from Lahre Tiles",
+      "type": "typo_customer",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        36,
+        71,
+        267
+      ]
+    },
+    {
+      "system": "dense_e5",
+      "id": "r131",
+      "query": "City Mart ko bijli ki taar kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        191,
+        239,
+        270,
+        298
+      ],
+      "top3": [
+        178,
+        39,
+        60
+      ]
+    },
+    {
+      "system": "dense_e5",
+      "id": "r135",
+      "query": "Zeeshan Food ko rang kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        21,
+        38,
+        105,
+        169,
+        194
+      ],
+      "top3": [
+        20,
+        87,
+        225
+      ]
+    },
+    {
+      "system": "dense_e5",
+      "id": "r136",
+      "query": "pak steel ko rang kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        36,
+        120,
+        131,
+        138,
+        139,
+        156,
+        185
+      ],
+      "top3": [
+        197,
+        115,
+        229
+      ]
+    },
+    {
+      "system": "dense_e5",
+      "id": "r137",
+      "query": "rang ki invoice Pak Steel ki",
+      "type": "roman_urdu",
+      "relevant": [
+        36,
+        120,
+        131,
+        138,
+        139,
+        156,
+        185
+      ],
+      "top3": [
+        167,
+        197,
+        40
+      ]
+    },
+    {
+      "system": "dense_e5",
+      "id": "r140",
+      "query": "Pak Steel ko sariya kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        40,
+        199,
+        275
+      ],
+      "top3": [
+        197,
+        215,
+        279
+      ]
+    },
+    {
+      "system": "dense_e5",
+      "id": "r145",
+      "query": "khan ko chawal kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        118,
+        206,
+        255,
+        273
+      ],
+      "top3": [
+        223,
+        259,
+        261
+      ]
+    },
+    {
+      "system": "hybrid_e5 (bm25+dense)",
+      "id": "r003",
+      "query": "invoice with reinforcing iron from Green Valley Farms",
+      "type": "standard",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        48,
+        112,
+        14
+      ]
+    },
+    {
+      "system": "hybrid_e5 (bm25+dense)",
+      "id": "r023",
+      "query": "invoice with basmati from Noor Hardware",
+      "type": "standard",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "top3": [
+        66,
+        97,
+        34
+      ]
+    },
+    {
+      "system": "hybrid_e5 (bm25+dense)",
+      "id": "r031",
+      "query": "decorating coating for Zeeshan Foods",
+      "type": "standard",
+      "relevant": [
+        21,
+        38,
+        105,
+        169,
+        194
+      ],
+      "top3": [
+        1,
+        20,
+        87
+      ]
+    },
+    {
+      "system": "hybrid_e5 (bm25+dense)",
+      "id": "r046",
+      "query": "Ali Traders decorating coating",
+      "type": "standard",
+      "relevant": [
+        53,
+        126,
+        128,
+        143,
+        146,
+        170
+      ],
+      "top3": [
+        58,
+        43,
+        70
+      ]
+    },
+    {
+      "system": "hybrid_e5 (bm25+dense)",
+      "id": "r056",
+      "query": "Noor Hardware staple cereal",
+      "type": "standard",
+      "relevant": [
+        16,
+        95,
+        179,
+        242
+      ],
+      "top3": [
+        8,
+        66,
+        16
+      ]
+    },
+    {
+      "system": "hybrid_e5 (bm25+dense)",
+      "id": "r071",
+      "query": "concrete binder for ali traders",
+      "type": "standard",
+      "relevant": [
+        41,
+        55,
+        101,
+        126,
+        143,
+        170
+      ],
+      "top3": [
+        43,
+        141,
+        101
+      ]
+    },
+    {
+      "system": "hybrid_e5 (bm25+dense)",
+      "id": "r073",
+      "query": "invoice with concrete binder from Lahore Tile",
+      "type": "standard",
+      "relevant": [
+        102,
+        136,
+        162,
+        265,
+        289
+      ],
+      "top3": [
+        251,
+        195,
+        134
+      ]
+    },
+    {
+      "system": "hybrid_e5 (bm25+dense)",
+      "id": "r080",
+      "query": "invoice with emulsion from lahore",
+      "type": "standard",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        139,
+        156,
+        185
+      ]
+    },
+    {
+      "system": "hybrid_e5 (bm25+dense)",
+      "id": "r081",
+      "query": "cemet for Ali Trader",
+      "type": "typo_item",
+      "relevant": [
+        41,
+        55,
+        101,
+        126,
+        143,
+        170
+      ],
+      "top3": [
+        43,
+        70,
+        58
+      ]
+    },
+    {
+      "system": "hybrid_e5 (bm25+dense)",
+      "id": "r091",
+      "query": "Pak Steels lamsp",
+      "type": "typo_item",
+      "relevant": [
+        7,
+        30,
+        151,
+        180,
+        183,
+        199,
+        275
+      ],
+      "top3": [
+        40,
+        115,
+        63
+      ]
+    },
+    {
+      "system": "hybrid_e5 (bm25+dense)",
+      "id": "r097",
+      "query": "reabr for Green Valley Farm",
+      "type": "typo_item",
+      "relevant": [
+        68,
+        76,
+        112,
+        140,
+        147,
+        152,
+        171,
+        286
+      ],
+      "top3": [
+        14,
+        112,
+        54
+      ]
+    },
+    {
+      "system": "hybrid_e5 (bm25+dense)",
+      "id": "r098",
+      "query": "pak steel reabr",
+      "type": "typo_item",
+      "relevant": [
+        40,
+        199,
+        275
+      ],
+      "top3": [
+        7,
+        115,
+        40
+      ]
+    },
+    {
+      "system": "hybrid_e5 (bm25+dense)",
+      "id": "r109",
+      "query": "invoice with decorating coating from Lahre Tiles",
+      "type": "typo_customer",
+      "relevant": [
+        267
+      ],
+      "top3": [
+        71,
+        251,
+        58
+      ]
+    },
+    {
+      "system": "hybrid_e5 (bm25+dense)",
+      "id": "r131",
+      "query": "City Mart ko bijli ki taar kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        191,
+        239,
+        270,
+        298
+      ],
+      "top3": [
+        39,
+        178,
+        9
+      ]
+    },
+    {
+      "system": "hybrid_e5 (bm25+dense)",
+      "id": "r135",
+      "query": "Zeeshan Food ko rang kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        21,
+        38,
+        105,
+        169,
+        194
+      ],
+      "top3": [
+        20,
+        87,
+        1
+      ]
+    },
+    {
+      "system": "hybrid_e5 (bm25+dense)",
+      "id": "r136",
+      "query": "pak steel ko rang kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        36,
+        120,
+        131,
+        138,
+        139,
+        156,
+        185
+      ],
+      "top3": [
+        40,
+        115,
+        91
+      ]
+    },
+    {
+      "system": "hybrid_e5 (bm25+dense)",
+      "id": "r137",
+      "query": "rang ki invoice Pak Steel ki",
+      "type": "roman_urdu",
+      "relevant": [
+        36,
+        120,
+        131,
+        138,
+        139,
+        156,
+        185
+      ],
+      "top3": [
+        40,
+        63,
+        167
+      ]
+    },
+    {
+      "system": "hybrid_e5 (bm25+dense)",
+      "id": "r145",
+      "query": "khan ko chawal kab becha tha",
+      "type": "roman_urdu",
+      "relevant": [
+        118,
+        206,
+        255,
+        273
+      ],
+      "top3": [
+        27,
+        33,
+        3
+      ]
+    }
+  ]
+}
