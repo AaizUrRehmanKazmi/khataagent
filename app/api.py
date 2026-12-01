@@ -57,6 +57,9 @@ def create_app(db_path: str | None = None, upload_dir: str | None = None,
     uploads = Path(upload_dir or os.getenv("KHATA_UPLOADS", "uploads"))
     uploads.mkdir(parents=True, exist_ok=True)
     chat = chat_fn or tools.chat_turn
+    # injected test agents may not accept a trace; the real agent does
+    import inspect
+    chat_takes_trace = "trace" in inspect.signature(chat).parameters
 
     @app.get("/health")
     def health():
@@ -198,10 +201,16 @@ def create_app(db_path: str | None = None, upload_dir: str | None = None,
         question = body.question.strip()
         if not question:
             raise HTTPException(422, "Please type a question.")
+        trace: list = []
         try:
-            return {"answer": chat(con, question)}
+            answer = chat(con, question, trace=trace) if chat_takes_trace else chat(con, question)
         except tools.ChatUnavailable as e:
             raise HTTPException(503, str(e))
+        # payment proposals from the agent; the dashboard shows a Confirm button for each,
+        # which calls POST /payments, so only the owner can write a payment
+        proposals = [c["result"] for c in trace if c["name"] == "record_payment"
+                     and c["result"].get("status") == "awaiting_owner_confirmation"]
+        return {"answer": answer, "pending_payments": proposals}
 
     return app
 

@@ -197,13 +197,23 @@ async function remindersView() {
 const chatHistory = [];
 async function chat() {
   const log = h("div", { class: "chat-log" });
-  const draw = () => log.replaceChildren(...chatHistory.map((m) => h("div", { class: "msg " + m.role }, m.text)));
+  const confirmBtn = (m) => h("button", { class: "btn", style: "margin-left:8px", onclick: guard(async () => {
+    const r = await post("/payments", { invoice_id: m.pending.invoice_id, amount: m.pending.amount });
+    m.text = `Recorded ${money(m.pending.amount)} on invoice ${m.pending.invoice_no}. Outstanding now ${money(r.outstanding)}.`;
+    m.pending = null; draw();
+  }) }, "Confirm");
+  const draw = () => log.replaceChildren(...chatHistory.map((m) => h("div", { class: "msg " + m.role }, m.text, m.pending ? confirmBtn(m) : null)));
   draw();
   const input = h("input", { type: "text", maxlength: "1000", style: "flex:1;min-width:220px", placeholder: "How much does Ali Traders owe me?" });
   const send = guard(async () => {
     const q = input.value.trim(); if (!q) return;
     chatHistory.push({ role: "user", text: q }); input.value = ""; draw();
-    try { const r = await post("/chat", { question: q }); chatHistory.push({ role: "bot", text: r.answer }); }
+    try {
+      const r = await post("/chat", { question: q });
+      chatHistory.push({ role: "bot", text: r.answer });
+      // the agent can only propose a payment; it is written when the owner presses Confirm
+      for (const p of r.pending_payments || []) chatHistory.push({ role: "bot", pending: p, text: `Payment of ${money(p.amount)} on invoice ${p.invoice_no} is waiting for your confirmation.` });
+    }
     catch (e) { chatHistory.push({ role: "bot", text: "Sorry, the assistant is unavailable: " + e.message }); }
     draw(); log.scrollTop = log.scrollHeight;
   });
