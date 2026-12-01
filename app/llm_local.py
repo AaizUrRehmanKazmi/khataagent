@@ -34,12 +34,17 @@ def provider() -> str:
     return os.getenv("KHATA_LLM_PROVIDER", "anthropic").lower()
 
 
-# The client the rest of the app should use, picked by KHATA_LLM_PROVIDER.
-def get_client():
+# The client the rest of the app should use, picked by KHATA_LLM_PROVIDER. It is
+# wrapped so every call is logged (app/observability.py) with the calling component
+# and its prompt version.
+def get_client(component: str = "unknown", prompt_version: str = "v1"):
+    from .observability import LoggedClient
     if provider() == "ollama":
-        return OllamaClient()
-    import anthropic
-    return anthropic.Anthropic()
+        inner = OllamaClient()
+    else:
+        import anthropic
+        inner = anthropic.Anthropic()
+    return LoggedClient(inner, provider(), component, prompt_version)
 
 
 # The model name to pass for the chosen provider; a Claude model id is meaningless
@@ -125,7 +130,10 @@ def from_ollama_response(data: dict) -> SimpleNamespace:
         content.append(SimpleNamespace(type="tool_use", id=f"call_{i}", name=fn.get("name", ""), input=args))
     usage = SimpleNamespace(input_tokens=data.get("prompt_eval_count", 0) or 0,
                             output_tokens=data.get("eval_count", 0) or 0)
-    return SimpleNamespace(stop_reason="tool_use" if calls else "end_turn", content=content, usage=usage)
+    # model is the one Ollama actually ran, which differs from the requested one when an
+    # image routed the call to the vision model
+    return SimpleNamespace(stop_reason="tool_use" if calls else "end_turn", content=content, usage=usage,
+                           model=data.get("model"))
 
 
 class OllamaClient:

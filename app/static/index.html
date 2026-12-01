@@ -219,7 +219,24 @@ async function stats() {
   return h("div", {}, h("h2", {}, "Pipeline statistics"),
     h("div", { class: "grid4" }, stat("Extraction runs", s.runs), stat("Auto-accept rate", (s.auto_accept_rate * 100).toFixed(1) + "%"), stat("Median latency", s.latency_p50_s.toFixed(2) + " s")),
     h("table", {}, h("tr", {}, h("th", {}, "Outcome"), h("th", { class: "num" }, "Count")),
-      Object.entries(s.outcomes).map(([k, v]) => h("tr", {}, h("td", {}, k), h("td", { class: "num" }, v)))));
+      Object.entries(s.outcomes).map(([k, v]) => h("tr", {}, h("td", {}, k), h("td", { class: "num" }, v)))),
+    await llmStats());
+}
+
+// Model and tool call log (rubric C6): one row per component and model or tool.
+async function llmStats() {
+  const s = await api("/llm-stats?recent=0");
+  const sec = (x) => Number(x).toFixed(2) + " s";
+  const head = ["Kind", "Component", "Model / tool", "Calls", "Errors", "p50", "p95", "Tokens in/out", "Cost (USD)", "Prompt"];
+  return h("div", {}, h("h2", {}, "Model and tool calls"),
+    s.groups.length === 0 ? h("p", { class: "muted" }, "No calls logged yet. Ask a question in Chat or upload an invoice.") :
+    h("table", {}, h("tr", {}, head.map((t, i) => h("th", { class: i >= 3 && i <= 8 ? "num" : "" }, t))),
+      s.groups.map((g) => h("tr", {}, h("td", {}, g.kind), h("td", {}, g.component), h("td", {}, g.name),
+        h("td", { class: "num" }, g.calls), h("td", { class: "num" }, g.errors + " (" + (g.error_rate * 100).toFixed(0) + "%)"),
+        h("td", { class: "num" }, sec(g.latency_p50_s)), h("td", { class: "num" }, sec(g.latency_p95_s)),
+        h("td", { class: "num" }, g.input_tokens + " / " + g.output_tokens), h("td", { class: "num" }, g.cost_usd.toFixed(4)),
+        h("td", {}, g.prompt_versions.join(", "))))),
+    h("p", { class: "muted" }, "Logged to logs/llm_calls.jsonl with model, prompt version and hash, latency, tokens, cost and errors."));
 }
 
 renderNav(); show();

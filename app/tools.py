@@ -77,6 +77,14 @@ def dispatch(con: sqlite3.Connection, name: str, args: dict, today: date | None 
     return {"error": f"unknown_tool:{name}"}
 
 
+# Bump CHAT_PROMPT_VERSION whenever CHAT_SYSTEM or the tool descriptions change, so
+# logged calls and benchmark results can be tied to the prompt that produced them.
+CHAT_PROMPT_VERSION = "chat-v1"
+CHAT_SYSTEM = ("You are KhataAgent. Never compute or estimate money yourself; always call a tool "
+               "and quote its numbers exactly, with the currency the tool returns. "
+               "Ask for confirmation before recording payments.")
+
+
 def chat_turn(con: sqlite3.Connection, question: str, today: date | None = None,
               model: str | None = None, client=None, trace: list | None = None) -> str:
     """One agent loop. LLM picks tools; code executes; LLM phrases the exact result."""
@@ -84,16 +92,17 @@ def chat_turn(con: sqlite3.Connection, question: str, today: date | None = None,
     # trace, when given, collects every tool call as {"name", "args", "result"} so the
     # benchmark can score tool selection separately from the final answer.
     import json
+    import time
+    from . import observability
+    observability.new_trace()
     if client is None:
         # Anthropic by default; KHATA_LLM_PROVIDER=ollama uses the local open-source model
         from .llm_local import get_client, resolve_model
-        client = get_client()
+        client = get_client(component="chat", prompt_version=CHAT_PROMPT_VERSION)
         model = resolve_model(model, "claude-sonnet-5-5")
     model = model or "claude-sonnet-5-5"
     msgs = [{"role": "user", "content": question}]
-    system = ("You are KhataAgent. Never compute or estimate money yourself; always call a tool "
-              "and quote its numbers exactly, with the currency the tool returns. "
-              "Ask for confirmation before recording payments.")
+    system = CHAT_SYSTEM
     for _ in range(5):
         r = client.messages.create(model=model, max_tokens=800, system=system,
                                    tools=TOOL_SPECS, messages=msgs)
@@ -103,7 +112,13 @@ def chat_turn(con: sqlite3.Connection, question: str, today: date | None = None,
         results = []
         for b in r.content:
             if b.type == "tool_use":
-                out = dispatch(con, b.name, b.input, today)
+                t0 = time.perf_counter()
+                try:
+                    out = dispatch(con, b.name, b.input, today)
+                except Exception as e:
+                    observability.log_tool_call(b.name, dict(b.input), time.perf_counter() - t0, f"{type(e).__name__}: {e}")
+                    raise
+                observability.log_tool_call(b.name, dict(b.input), time.perf_counter() - t0)
                 if trace is not None:
                     trace.append({"name": b.name, "args": dict(b.input), "result": out})
                 results.append({"type": "tool_result", "tool_use_id": b.id,

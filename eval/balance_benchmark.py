@@ -114,7 +114,7 @@ def answer_llm_only(con, q, client=None, model: str = "claude-haiku-4-5-20251001
     if client is None:
         # Anthropic by default; KHATA_LLM_PROVIDER=ollama uses the local open-source model
         from app.llm_local import get_client, resolve_model
-        client = get_client()
+        client = get_client(component="benchmark_llm_only", prompt_version="llm-only-v1")
         model = resolve_model(model, model)
     context = _ledger_context(con)
     prompt = (

@@ -46,7 +46,7 @@ def test_string_arguments_are_parsed_and_text_reply_ends_turn():
 def test_provider_switch(monkeypatch):
     monkeypatch.setenv("KHATA_LLM_PROVIDER", "ollama")
     monkeypatch.setenv("KHATA_LOCAL_MODEL", "qwen2.5:3b")
-    assert isinstance(llm_local.get_client(), llm_local.OllamaClient)
+    assert isinstance(llm_local.get_client()._inner, llm_local.OllamaClient)
     assert llm_local.resolve_model("claude-sonnet-5-5", "claude-sonnet-5-5") == "qwen2.5:3b"
     monkeypatch.setenv("KHATA_LLM_PROVIDER", "anthropic")
     assert llm_local.resolve_model(None, "claude-sonnet-5-5") == "claude-sonnet-5-5"
