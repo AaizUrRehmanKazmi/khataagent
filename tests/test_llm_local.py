@@ -50,3 +50,58 @@ def test_provider_switch(monkeypatch):
     assert llm_local.resolve_model("claude-sonnet-5-5", "claude-sonnet-5-5") == "qwen2.5:3b"
     monkeypatch.setenv("KHATA_LLM_PROVIDER", "anthropic")
     assert llm_local.resolve_model(None, "claude-sonnet-5-5") == "claude-sonnet-5-5"
+
+
+# The extractor sends Anthropic image blocks; Ollama wants the base64 string in "images".
+def test_image_block_becomes_ollama_images():
+    msgs = [{"role": "user", "content": [
+        {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": "aGVsbG8="}},
+        {"type": "text", "text": "Extract the invoice."}]}]
+    out = llm_local.to_ollama_messages("schema", msgs)
+    assert out[1] == {"role": "user", "content": "Extract the invoice.", "images": ["aGVsbG8="]}
+
+
+class _FakeResponse:
+    def __init__(self, status_code=200, data=None, text=""):
+        self.status_code, self._data, self.text = status_code, data or {}, text
+
+    def json(self):
+        return self._data
+
+
+def test_request_with_image_goes_to_vision_model(monkeypatch):
+    sent = {}
+
+    def fake_post(url, json, timeout):
+        sent.update(json)
+        return _FakeResponse(data={"message": {"content": "{}"}})
+
+    monkeypatch.setattr(llm_local.httpx, "post", fake_post)
+    monkeypatch.setenv("KHATA_VISION_MODEL", "qwen2.5vl:3b")
+    client = llm_local.OllamaClient()
+    client.create(model="qwen2.5:3b", messages=[{"role": "user", "content": [
+        {"type": "image", "source": {"type": "base64", "data": "aGVsbG8="}}]}])
+    assert sent["model"] == "qwen2.5vl:3b"
+    client.create(model="qwen2.5:3b", messages=[{"role": "user", "content": "hi"}])
+    assert sent["model"] == "qwen2.5:3b"
+
+
+def test_ollama_failures_raise_actionable_errors(monkeypatch):
+    import httpx
+    import pytest
+
+    def down(url, json, timeout):
+        raise httpx.ConnectError("refused")
+
+    monkeypatch.setattr(llm_local.httpx, "post", down)
+    with pytest.raises(llm_local.OllamaError, match="ollama serve"):
+        llm_local.OllamaClient().create(model="qwen2.5:3b", messages=[{"role": "user", "content": "hi"}])
+
+    monkeypatch.setattr(llm_local.httpx, "post", lambda url, json, timeout: _FakeResponse(404))
+    with pytest.raises(llm_local.OllamaError, match="ollama pull qwen2.5:3b"):
+        llm_local.OllamaClient().create(model="qwen2.5:3b", messages=[{"role": "user", "content": "hi"}])
+
+
+def test_timeout_comes_from_environment(monkeypatch):
+    monkeypatch.setenv("KHATA_OLLAMA_TIMEOUT", "42")
+    assert llm_local.OllamaClient().timeout == 42.0
