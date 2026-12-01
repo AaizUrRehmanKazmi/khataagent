@@ -157,6 +157,94 @@ def corpus_from_ledger(con) -> list[Doc]:
     return [(r["id"], r["search_text"]) for r in con.execute("SELECT id, search_text FROM invoices ORDER BY id")]
 
 
+# One document per line item ("Ali Traders: Steel rod 12mm"), so an invoice with several
+# items is not diluted into one averaged vector (cause C in the A3 retrieval analysis).
+def item_corpus_from_ledger(con) -> list[Doc]:
+    return [(r[0], f"{r[1]}: {r[2]}") for r in con.execute(
+        "SELECT i.id, c.canonical_name, l.description FROM line_items l JOIN invoices i ON i.id = l.invoice_id "
+        "JOIN customers c ON c.id = i.customer_id ORDER BY i.id, l.rowid")]
+
+
+def customer_names(con) -> dict[int, list[str]]:
+    out = {}
+    for r in con.execute("SELECT id, canonical_name, aliases FROM customers"):
+        out[r[0]] = [r[1]] + [a for a in (r[2] or "").split("|") if a]
+    return out
+
+
+def invoice_customers(con) -> dict[int, int]:
+    return {r[0]: r[1] for r in con.execute("SELECT id, customer_id FROM invoices")}
+
+
+# Ranks an item-level retriever's hits back to invoices, keeping each invoice's best rank.
+class MaxPoolRetriever:
+    def __init__(self, item_retriever, pool: int = 60):
+        self.inner, self.pool = item_retriever, pool
+
+    def rank(self, query: str, k: int = 10) -> list[int]:
+        out: list[int] = []
+        for iid in self.inner.rank(query, self.pool):
+            if iid not in out:
+                out.append(iid)
+        return out[:k]
+
+
+# Finds which customer a query names, tolerating plurals and typos: each customer name is
+# compared with every same-length window of query words. Returns None when no name is close.
+def detect_customer(query: str, names: dict[int, list[str]], threshold: float = 0.8) -> int | None:
+    import difflib
+    words = query.lower().split()
+    best, best_id = 0.0, None
+    for cid, forms in names.items():
+        for form in forms:
+            n = len(form.split())
+            for i in range(max(1, len(words) - n + 1)):
+                score = difflib.SequenceMatcher(None, " ".join(words[i:i + n]), form.lower()).ratio()
+                if score > best:
+                    best, best_id = score, cid
+    return best_id if best >= threshold else None
+
+
+# Cause A in the A3 retrieval analysis was the right item for the wrong customer. When a
+# query names a customer, that customer's invoices are ranked first, in the base order.
+class CustomerFilter:
+    def __init__(self, base, names: dict[int, list[str]], doc_customer: dict[int, int], pool: int = 100):
+        self.base, self.names, self.doc_customer, self.pool = base, names, doc_customer, pool
+
+    def rank(self, query: str, k: int = 10) -> list[int]:
+        ranked = self.base.rank(query, self.pool)
+        cid = detect_customer(query, self.names)
+        if cid is None:
+            return ranked[:k]
+        mine = [d for d in ranked if self.doc_customer.get(d) == cid]
+        return (mine + [d for d in ranked if self.doc_customer.get(d) != cid])[:k]
+
+
+# Cause B was a query word too far from any invoice wording. A small lexicon of the
+# Roman Urdu and trade words an owner uses for the shop's item catalogue is appended to
+# the query before ranking. It deliberately leaves out the English paraphrases used as
+# "semantic" benchmark queries (binder, cereal, conductors, ...), which only meaning can
+# match. The Roman Urdu words are the common names for these items and are also the ones
+# the benchmark's Roman Urdu queries use, so gains on those queries are optimistic.
+SYNONYMS = {
+    "sariya": "steel rod rebar", "chawal": "rice", "rang": "paint", "tel": "oil", "taar": "wire cable",
+    "bijli": "electrical", "bori": "bag sack", "dabba": "box",
+    "rebar": "steel rod", "ghee": "oil", "bulb": "led lamp", "cable": "wire",
+}
+
+
+class SynonymExpander:
+    def __init__(self, base, synonyms: dict[str, str] | None = None):
+        self.base, self.synonyms = base, synonyms or SYNONYMS
+
+    def expand(self, query: str) -> str:
+        extra = [self.synonyms[w] for w in re.findall(r"[a-z]+", query.lower()) if w in self.synonyms]
+        return " ".join([query] + extra)
+
+    def rank(self, query: str, k: int = 10) -> list[int]:
+        return self.base.rank(self.expand(query), k)
+
+
 _EMBEDDERS: dict = {}
 
 
@@ -171,11 +259,35 @@ def dense_factory(docs: Sequence[Doc]) -> DenseRetriever:
     return DenseRetriever(docs, embed, prefix)
 
 
-def _default_factory():
-    # KHATA_RETRIEVER=dense switches the chat tool to embeddings (best on our benchmark);
-    # BM25 stays the default so the app runs without downloading a model.
+_DENSE_CACHE: dict = {}
+
+
+# The system chosen on the A4 retrieval benchmark (eval/retrieval_benchmark_v2.py, dev
+# MRR 0.900, held-out test MRR 0.930 against 0.666 for BM25): dense BGE over line items,
+# a Roman Urdu and trade-word lexicon, and a customer filter. KHATA_RETRIEVER=bm25 keeps
+# the lexicon and filter but skips the embedding model (tests and CI use this), and the
+# same fallback is used if the model cannot be loaded.
+def product_retriever(con):
     import os
-    return dense_factory if os.getenv("KHATA_RETRIEVER", "bm25").lower() == "dense" else BM25Retriever
+    base = None
+    if os.getenv("KHATA_RETRIEVER", "dense").lower() == "dense":
+        try:
+            item_docs = item_corpus_from_ledger(con)
+            name = os.getenv("KHATA_EMBED_MODEL", "BAAI/bge-small-en-v1.5")
+            key = (name, tuple(item_docs))
+            if key not in _DENSE_CACHE:
+                if name not in _EMBEDDERS:
+                    _EMBEDDERS[name] = sentence_transformers_embedder(name)
+                embed, prefix = _EMBEDDERS[name]
+                # one ledger is cached at a time; it is re-embedded when invoices change
+                _DENSE_CACHE.clear()
+                _DENSE_CACHE[key] = MaxPoolRetriever(DenseRetriever(item_docs, embed, prefix))
+            base = _DENSE_CACHE[key]
+        except Exception:
+            base = None
+    if base is None:
+        base = BM25Retriever(corpus_from_ledger(con))
+    return CustomerFilter(SynonymExpander(base), customer_names(con), invoice_customers(con))
 
 
 def search(con, query: str, limit: int = 5, retriever_factory=None) -> list[dict]:
@@ -183,8 +295,10 @@ def search(con, query: str, limit: int = 5, retriever_factory=None) -> list[dict
     docs = corpus_from_ledger(con)
     if not docs:
         return []
-    ids = (retriever_factory or _default_factory())(docs).rank(query, limit)
+    retriever = retriever_factory(docs) if retriever_factory else product_retriever(con)
+    ids = retriever.rank(query, limit)
     rows = {r["id"]: r for r in con.execute(
-        "SELECT id, invoice_no, issue_date FROM invoices WHERE id IN (%s)" % ",".join("?" * len(ids)), ids)} if ids else {}
-    return [{"invoice_id": i, "invoice_no": rows[i]["invoice_no"], "issue_date": rows[i]["issue_date"]}
-            for i in ids if i in rows]
+        "SELECT i.id, i.invoice_no, i.issue_date, c.canonical_name FROM invoices i JOIN customers c "
+        "ON c.id = i.customer_id WHERE i.id IN (%s)" % ",".join("?" * len(ids)), ids)} if ids else {}
+    return [{"invoice_id": i, "invoice_no": rows[i]["invoice_no"], "issue_date": rows[i]["issue_date"],
+             "customer": rows[i]["canonical_name"]} for i in ids if i in rows]
