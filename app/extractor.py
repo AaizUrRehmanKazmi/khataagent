@@ -59,7 +59,7 @@ def _to_invoice(text: str) -> ExtractedInvoice:
 
 
 def _client():
-    return llm_local.get_client()
+    return llm_local.get_client(component="extraction", prompt_version=PROMPT_VERSION)
 
 
 def _media_type(path: Path) -> str:

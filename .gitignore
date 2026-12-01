@@ -13,3 +13,6 @@ uploads/
 .env.*
 
 results/extraction.json
+
+# model and tool call logs (app/observability.py)
+logs/

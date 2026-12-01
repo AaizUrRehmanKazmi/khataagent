@@ -182,6 +182,15 @@ def create_app(db_path: str | None = None, upload_dir: str | None = None,
     def stats():
         return service.pipeline_stats(con)
 
+    # rubric C6/D7: per component and model call counts, error rate, p50/p95 latency,
+    # tokens and cost, plus the most recent calls
+    @app.get("/llm-stats")
+    def llm_stats(recent: int = 20):
+        from . import observability
+        out = observability.summary()
+        out["recent"] = observability.read_records(limit=max(0, min(recent, 200))) if recent > 0 else []
+        return out
+
     @app.post("/chat")
     def chat_endpoint(body: ChatIn):
         return {"answer": chat(con, body.question)}

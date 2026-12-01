@@ -34,12 +34,17 @@ def provider() -> str:
     return os.getenv("KHATA_LLM_PROVIDER", "anthropic").lower()
 
 
-# The client the rest of the app should use, picked by KHATA_LLM_PROVIDER.
-def get_client():
+# The client the rest of the app should use, picked by KHATA_LLM_PROVIDER. It is
+# wrapped so every call is logged (app/observability.py) with the calling component
+# and its prompt version.
+def get_client(component: str = "unknown", prompt_version: str = "v1"):
+    from .observability import LoggedClient
     if provider() == "ollama":
-        return OllamaClient()
-    import anthropic
-    return anthropic.Anthropic()
+        inner = OllamaClient()
+    else:
+        import anthropic
+        inner = anthropic.Anthropic()
+    return LoggedClient(inner, provider(), component, prompt_version)
 
 
 # The model name to pass for the chosen provider; a Claude model id is meaningless
