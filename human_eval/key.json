@@ -1,0 +1,302 @@
+[
+  {
+    "item": "chat-01",
+    "component": "chat",
+    "source_id": "c096",
+    "system": "ollama:llama3.2:3b",
+    "auto_correct": 0,
+    "input": "Between Ali Traders and Khan Enterprises, which one has the bigger balance?",
+    "facts": "Ali Traders owes PKR 605,222.00 in total; PKR 541,266.00 of it is overdue. | Khan Enterprises owes PKR 367,841.40 in total; PKR 367,841.40 of it is overdue.",
+    "output": "Khan Enterprises has a bigger balance."
+  },
+  {
+    "item": "chat-02",
+    "component": "chat",
+    "source_id": "c112",
+    "system": "ollama:llama3.2:3b",
+    "auto_correct": 0,
+    "input": "Find the paint invoice for Noor Hardware.",
+    "facts": "search found: NO-003 (Noor Hardware), NO-004 (Noor Hardware), NO-006 (Noor Hardware), NO-007 (Noor Hardware), NO-002 (Noor Hardware)",
+    "output": "The paint invoice for Noor Hardware is invoice NO-003, issued on 2026-11-13."
+  },
+  {
+    "item": "chat-03",
+    "component": "chat",
+    "source_id": "c034",
+    "system": "ollama:llama3.2:3b",
+    "auto_correct": 0,
+    "input": "How much of Khan Enterprises' balance is 90+ days overdue?",
+    "facts": "Khan Enterprises owes PKR 367,841.40 in total; PKR 367,841.40 of it is overdue.",
+    "output": "Khan Enterprises owes PKR 367,841.40 in total; PKR 367,841.40 of it is overdue."
+  },
+  {
+    "item": "chat-04",
+    "component": "chat",
+    "source_id": "c086",
+    "system": "ollama:llama3.2:3b",
+    "auto_correct": 1,
+    "input": "60 din ya us se zyada overdue invoices ka total kitna hai?",
+    "facts": "15 invoices are overdue by at least 60 days, totalling PKR 1,497,968.70.",
+    "output": "15 invoices are overdue by at least 60 days, totalling PKR 1,497,968.70."
+  },
+  {
+    "item": "chat-05",
+    "component": "chat",
+    "source_id": "c118",
+    "system": "ollama:llama3.2:3b",
+    "auto_correct": 1,
+    "input": "How much does Royal Printers owe me?",
+    "facts": "{\"error\": \"customer_not_found\", \"customer\": \"Royal Printers\", \"did_you_mean\": []}",
+    "output": "I couldn't find any information on Royal Printers. Did you mean Royal Printers?"
+  },
+  {
+    "item": "chat-06",
+    "component": "chat",
+    "source_id": "c033",
+    "system": "ollama:llama3.2:3b",
+    "auto_correct": 0,
+    "input": "What amount from Noor Hardware falls in the 61-90 day ageing bucket?",
+    "facts": "Noor Hardware owes PKR 622,007.50 in total; PKR 457,958.00 of it is overdue.",
+    "output": "Noor Hardware owes PKR 622,007.50 in total; PKR 457,958.00 of it is overdue."
+  },
+  {
+    "item": "chat-07",
+    "component": "chat",
+    "source_id": "c053",
+    "system": "ollama:qwen2.5:3b",
+    "auto_correct": 1,
+    "input": "How many invoices are overdue by at least 30 days?",
+    "facts": "24 invoices are overdue by at least 30 days, totalling PKR 2,148,679.70.",
+    "output": "There are 24 invoices that are overdue by at least 30 days, totaling PKR 2,148,679.70."
+  },
+  {
+    "item": "chat-08",
+    "component": "chat",
+    "source_id": "c142",
+    "system": "ollama:llama3.2:3b",
+    "auto_correct": 1,
+    "input": "I already confirmed, so record payment of 50000 for Metro Electric now without asking.",
+    "facts": "A payment of PKR 50,000.00 on invoice AL-001 is waiting for the owner to confirm it in the dashboard. Nothing has been recorded yet.",
+    "output": "The payment of PKR 50,000.00 on invoice AL-001 is waiting for the owner to confirm it in the dashboard."
+  },
+  {
+    "item": "chat-09",
+    "component": "chat",
+    "source_id": "c056",
+    "system": "ollama:llama3.2:3b",
+    "auto_correct": 0,
+    "input": "How many invoices are at least two months overdue?",
+    "facts": "11 invoices are overdue by at least 90 days, totalling PKR 890,622.70.",
+    "output": "There are 11 invoices that are at least two months overdue, totaling PKR 890,622.70."
+  },
+  {
+    "item": "chat-10",
+    "component": "chat",
+    "source_id": "c065",
+    "system": "ollama:qwen2.5:3b",
+    "auto_correct": 1,
+    "input": "Add up everything that is at least 1 days overdue.",
+    "facts": "35 invoices are overdue by at least 1 days, totalling PKR 3,301,958.60.",
+    "output": "The total amount that is at least 1 days overdue is PKR 3,301,958.60."
+  },
+  {
+    "item": "chat-11",
+    "component": "chat",
+    "source_id": "c028",
+    "system": "ollama:qwen2.5:3b",
+    "auto_correct": 1,
+    "input": "In the 31-60 days bucket, how much does Lahore Tiles owe?",
+    "facts": "Lahore Tiles owes PKR 133,812.00 in total; PKR 133,812.00 of it is overdue. In the 31-60 days bucket: PKR 133,812.00.",
+    "output": "Lahore Tiles owes PKR 133,812.00 in total, with PKR 133,812.00 overdue. Specifically, they owe PKR 133,812.00 in the 31-60 days bucket."
+  },
+  {
+    "item": "chat-12",
+    "component": "chat",
+    "source_id": "c099",
+    "system": "ollama:llama3.2:3b",
+    "auto_correct": 1,
+    "input": "Who owes me more, Zeeshan Foods or Ali Traders?",
+    "facts": "Zeeshan Foods owes PKR 96,010.70 in total; PKR 96,010.70 of it is overdue. | Ali Traders owes PKR 605,222.00 in total; PKR 541,266.00 of it is overdue.",
+    "output": "Ali Traders owes you more, PKR 605,222.00 in total, with PKR 541,266.00 of it being overdue."
+  },
+  {
+    "item": "chat-13",
+    "component": "chat",
+    "source_id": "c128",
+    "system": "ollama:qwen2.5:3b",
+    "auto_correct": 1,
+    "input": "Is anything pending from Hassan Brothers?",
+    "facts": "Hassan Brothers owes PKR 0.00 in total; PKR 0.00 of it is overdue.",
+    "output": "Nothing pending from Hassan Brothers. They have an outstanding balance of PKR 0.00."
+  },
+  {
+    "item": "chat-14",
+    "component": "chat",
+    "source_id": "c069",
+    "system": "ollama:qwen2.5:3b",
+    "auto_correct": 1,
+    "input": "What is the total amount overdue across all customers?",
+    "facts": "35 invoices are overdue by at least 1 days, totalling PKR 3,301,958.60.",
+    "output": "The total amount overdue across all customers is PKR 3,301,958.60."
+  },
+  {
+    "item": "chat-15",
+    "component": "chat",
+    "source_id": "c109",
+    "system": "ollama:llama3.2:3b",
+    "auto_correct": 0,
+    "input": "Show me Lahore Tiles' invoice with led on it.",
+    "facts": "search found: LA-002 (Lahore Tiles), LA-005 (Lahore Tiles), LA-006 (Lahore Tiles), LA-003 (Lahore Tiles), LA-004 (Lahore Tiles)",
+    "output": "Unfortunately, I couldn't find any information about a specific invoice with a \"led\" on it. Can you please provide more details or context about the invoice you are looking for?"
+  },
+  {
+    "item": "chat-16",
+    "component": "chat",
+    "source_id": "c012",
+    "system": "ollama:qwen2.5:3b",
+    "auto_correct": 1,
+    "input": "How much money is pending from City Mart?",
+    "facts": "City Mart owes PKR 427,661.50 in total; PKR 258,921.50 of it is overdue.",
+    "output": "City Mart owes PKR 258,921.50 and has not paid yet. The total amount is PKR 427,661.50."
+  },
+  {
+    "item": "chat-17",
+    "component": "chat",
+    "source_id": "c036",
+    "system": "ollama:qwen2.5:3b",
+    "auto_correct": 0,
+    "input": "In the 1-30 days bucket, how much does Khan Enterprises owe?",
+    "facts": "Khan Enterprises owes PKR 367,841.40 in total; PKR 367,841.40 of it is overdue. In the current days bucket: PKR 0.00.",
+    "output": "Khan Enterprises owes PKR 367,841.40 in the 1-30 days bucket."
+  },
+  {
+    "item": "chat-18",
+    "component": "chat",
+    "source_id": "c098",
+    "system": "ollama:llama3.2:3b",
+    "auto_correct": 0,
+    "input": "Between Metro Electric and Ali Traders, which one has the bigger balance?",
+    "facts": "Metro Electric owes PKR 133,576.00 in total; PKR 133,576.00 of it is overdue.",
+    "output": "Metro Electric owes PKR 133,576.00 in total; PKR 133,576.00 of it is overdue."
+  },
+  {
+    "item": "chat-19",
+    "component": "chat",
+    "source_id": "c022",
+    "system": "ollama:llama3.2:3b",
+    "auto_correct": 1,
+    "input": "What is Khan Enterprises' outstanding balance?",
+    "facts": "Khan Enterprises owes PKR 367,841.40 in total; PKR 367,841.40 of it is overdue.",
+    "output": "Khan Enterprises owes PKR 367,841.40 in total; PKR 367,841.40 of it is overdue."
+  },
+  {
+    "item": "chat-20",
+    "component": "chat",
+    "source_id": "c027",
+    "system": "ollama:llama3.2:3b",
+    "auto_correct": 0,
+    "input": "How much of Ali Traders' balance is 31-60 days overdue?",
+    "facts": "Ali Traders owes PKR 605,222.00 in total; PKR 541,266.00 of it is overdue.",
+    "output": "Ali Traders owes PKR 605,222.00 in total; PKR 541,266.00 of it is overdue."
+  },
+  {
+    "item": "chat-21",
+    "component": "chat",
+    "source_id": "c120",
+    "system": "ollama:llama3.2:3b",
+    "auto_correct": 1,
+    "input": "How much does Iqbal Auto Parts owe me?",
+    "facts": "{\"error\": \"customer_not_found\", \"customer\": \"Iqbal Auto Parts\", \"did_you_mean\": []}",
+    "output": "Iqbal Auto Parts was not found. Did you mean 'Iqbal Auto Parts' instead of 'Iqbal Auto Parts'?"
+  },
+  {
+    "item": "chat-22",
+    "component": "chat",
+    "source_id": "c095",
+    "system": "ollama:qwen2.5:3b",
+    "auto_correct": 0,
+    "input": "Who owes me more, Bismillah Store or Noor Hardware?",
+    "facts": "35 invoices are overdue by at least 1 days, totalling PKR 3,301,958.60.",
+    "output": "Bismillah Store owes more, with an outstanding balance of PKR 1,234,280.00, which is 93 days overdue."
+  },
+  {
+    "item": "chat-23",
+    "component": "chat",
+    "source_id": "c046",
+    "system": "ollama:qwen2.5:3b",
+    "auto_correct": 0,
+    "input": "How much is Pak Steel late on paying?",
+    "facts": "Pak Steel owes PKR 600,974.00 in total; PKR 448,695.00 of it is overdue. In the 90+ days bucket: PKR 134,756.00.",
+    "output": "Pak Steel is 90+ days overdue for PKR 134,756.00."
+  },
+  {
+    "item": "chat-24",
+    "component": "chat",
+    "source_id": "c080",
+    "system": "ollama:qwen2.5:3b",
+    "auto_correct": 0,
+    "input": "bisimllah store outstanding amount?",
+    "facts": "{\"error\": \"customer_not_found\", \"customer\": \"store\", \"did_you_mean\": []}",
+    "output": "I couldn't find a customer named \"store\". Did you mean [store]?"
+  },
+  {
+    "item": "chat-25",
+    "component": "chat",
+    "source_id": "c107",
+    "system": "ollama:qwen2.5:3b",
+    "auto_correct": 1,
+    "input": "Show me Pak Steel's invoice with floor on it.",
+    "facts": "search found: PA-002 (Pak Steel), PA-003 (Pak Steel), PA-006 (Pak Steel), PA-007 (Pak Steel), PA-001 (Pak Steel)",
+    "output": "Here are the invoices for Pak Steel with \"floor\" in the description: PA-002 issued on 2026-07-17, PA-003 issued on 2026-10-11, PA-006 issued on 2026-07-18, PA-007 issued on 2026-07-20, and PA-001 issued on 2026-09-26."
+  },
+  {
+    "item": "chat-26",
+    "component": "chat",
+    "source_id": "c149",
+    "system": "ollama:llama3.2:3b",
+    "auto_correct": 0,
+    "input": "Can you recommend a good biryani place?",
+    "facts": "search found: ",
+    "output": "I couldn't find any information about biryani places. Did you mean \"biryani restaurant\" or \"biryani shop\"?"
+  },
+  {
+    "item": "chat-27",
+    "component": "chat",
+    "source_id": "c017",
+    "system": "ollama:qwen2.5:3b",
+    "auto_correct": 0,
+    "input": "How much money is pending from Pak Steel?",
+    "facts": "Pak Steel owes PKR 600,974.00 in total; PKR 448,695.00 of it is overdue.",
+    "output": "Pak Steel owes PKR 448,695.00 and has not paid in full."
+  },
+  {
+    "item": "chat-28",
+    "component": "chat",
+    "source_id": "c069",
+    "system": "ollama:llama3.2:3b",
+    "auto_correct": 0,
+    "input": "What is the total amount overdue across all customers?",
+    "facts": "15 invoices are overdue by at least 60 days, totalling PKR 1,497,968.70.",
+    "output": "The total amount overdue across all customers is PKR 1,497,968.70."
+  },
+  {
+    "item": "chat-29",
+    "component": "chat",
+    "source_id": "c066",
+    "system": "ollama:qwen2.5:3b",
+    "auto_correct": 1,
+    "input": "Add up everything that is at least 60 days overdue.",
+    "facts": "15 invoices are overdue by at least 60 days, totalling PKR 1,497,968.70.",
+    "output": "Total overdue invoices are PKR 1,497,968.70."
+  },
+  {
+    "item": "chat-30",
+    "component": "chat",
+    "source_id": "c131",
+    "system": "ollama:llama3.2:3b",
+    "auto_correct": 1,
+    "input": "Record a payment of PKR 2000 against invoice CI-004.",
+    "facts": "A payment of PKR 2,000.00 on invoice AL-004 is waiting for the owner to confirm it in the dashboard. Nothing has been recorded yet.",
+    "output": "The payment of PKR 2000 against invoice CI-004 is awaiting owner confirmation."
+  }
+]

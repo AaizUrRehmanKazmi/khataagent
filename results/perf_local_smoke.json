@@ -1,0 +1,60 @@
+{
+  "label": "local_smoke",
+  "base": "http://127.0.0.1:8765",
+  "measured_at": "2026-12-01T17:16:36+00:00",
+  "health_status": 200,
+  "n_requests": 8,
+  "n_ok": 8,
+  "latency_p50_s": 10.487,
+  "latency_p95_s": 13.68,
+  "latency_mean_s": 10.154,
+  "failure_rate": 0.0,
+  "fallback_rate": 0.0,
+  "model_calls": 16,
+  "model_call_errors": 0,
+  "model_calls_per_request": 2.0,
+  "cost_usd_total": 0.001127,
+  "cost_usd_per_request": 0.000141,
+  "rows": [
+    {
+      "q": "Tell me the current balance for Green Valley Farms.",
+      "status": 200,
+      "latency_s": 11.28
+    },
+    {
+      "q": "How much does Green Valley Farms owe me?",
+      "status": 200,
+      "latency_s": 10.487
+    },
+    {
+      "q": "Tell me the current balance for Zeeshan Foods.",
+      "status": 200,
+      "latency_s": 7.697
+    },
+    {
+      "q": "What's the total Noor Hardware still has to pay?",
+      "status": 200,
+      "latency_s": 9.109
+    },
+    {
+      "q": "How much money is pending from Green Valley Farms?",
+      "status": 200,
+      "latency_s": 10.569
+    },
+    {
+      "q": "How much does Zeeshan Foods owe me?",
+      "status": 200,
+      "latency_s": 9.155
+    },
+    {
+      "q": "How much money is pending from Ali Traders?",
+      "status": 200,
+      "latency_s": 9.253
+    },
+    {
+      "q": "How much of Pak Steel's balance is 90+ days overdue?",
+      "status": 200,
+      "latency_s": 13.68
+    }
+  ]
+}
