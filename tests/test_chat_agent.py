@@ -121,7 +121,7 @@ def test_unknown_customer_gets_suggestions_not_an_amount():
     con, today = _ledger_with("Ali Traders")
     out = tools.dispatch(con, "get_balance", {"customer": "Faisal Motors"}, today)
     assert out["error"] == "customer_not_found" and "outstanding" not in out
-    assert tools.dispatch(con, "get_balance", {"customer": "Ali Tr"}, today)["did_you_mean"] == ["Ali Traders"]
+    assert tools.dispatch(con, "get_balance", {"customer": "Ali Brothers"}, today)["did_you_mean"] == ["Ali Traders"]
 
 
 def test_balance_includes_code_computed_overdue_total():
@@ -173,3 +173,17 @@ def test_chat_endpoint_returns_payment_proposal_and_owner_confirms(tmp_path):
     assert body["pending_payments"][0]["invoice_no"] == "A-1"
     assert c.get("/customers").status_code == 200
     assert c.post("/payments", json={"invoice_id": 1, "amount": "500"}).json()["outstanding"] in ("680", "680.00")
+
+
+def test_tools_return_formatted_summary_and_requested_bucket():
+    con, today = _ledger_with("Ali Traders")
+    out = tools.dispatch(con, "get_balance", {"customer": "Ali Traders", "bucket": "61-90"}, today)
+    assert out["summary"].startswith("Ali Traders owes PKR 1,180.00 in total")
+    assert out["bucket_amount"] == "1180.00" and "61-90 days bucket: PKR 1,180.00" in out["summary"]
+    assert tools.dispatch(con, "list_overdue", {"min_days": 30}, today)["summary"] == \
+        "1 invoices are overdue by at least 30 days, totalling PKR 1,180.00."
+
+
+def test_shortened_customer_name_matches_a_unique_prefix():
+    con, today = _ledger_with("Bismillah Store")
+    assert tools.dispatch(con, "get_balance", {"customer": "bsmillah"}, today)["customer"] == "Bismillah Store"
