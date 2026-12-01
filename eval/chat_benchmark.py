@@ -236,6 +236,8 @@ _ALLOWED_SMALL = {Decimal(x) for x in (0, 1, 30, 31, 60, 61, 90)}
 
 
 def hallucinated_numbers(reply: str, question: str, tool_results: list) -> list[str]:
+    # list numbering ("1. ", "2) ") is formatting, not a claimed figure
+    reply = re.sub(r"(?m)^[\s*>-]*\d{1,2}[.)]\s", " ", reply or "")
     allowed = set(bb.numbers_in(question)) | _ALLOWED_SMALL
     for r in tool_results:
         allowed |= set(bb.numbers_in(json.dumps(r)))

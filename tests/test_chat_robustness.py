@@ -111,4 +111,4 @@ def test_api_rejects_empty_and_oversized_questions(tmp_path):
     assert c.post("/chat", json={"question": "   "}).status_code == 422
     assert c.post("/chat", json={"question": ""}).status_code == 422
     assert c.post("/chat", json={"question": "a" * 1001}).status_code == 422
-    assert c.post("/chat", json={"question": " hi "}).json() == {"answer": "x"}
+    assert c.post("/chat", json={"question": " hi "}).json() == {"answer": "x", "pending_payments": []}
