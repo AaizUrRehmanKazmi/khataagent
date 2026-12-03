@@ -6,3 +6,5 @@ __pycache__/
 khata.db
 uploads/
 .env
+.env.*
+gmail-reminder-smoke-*.sqlite3

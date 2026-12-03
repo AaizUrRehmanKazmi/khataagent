@@ -13,7 +13,7 @@ services:
       - GMAIL_APP_PASSWORD=${GMAIL_APP_PASSWORD:-}
       - KHATA_DEMO_MODE=${KHATA_DEMO_MODE:-0}
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/api/stats"]
+      test: ["CMD", "curl", "-f", "http://127.0.0.1:8000/stats"]
       interval: 30s
       timeout: 5s
       retries: 3

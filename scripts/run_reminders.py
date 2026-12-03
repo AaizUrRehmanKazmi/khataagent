@@ -2,7 +2,7 @@
 
   python scripts/run_reminders.py --mode dry_run     # preview, sends nothing
   python scripts/run_reminders.py --mode approval    # queue drafts for a human
-  python scripts/run_reminders.py --mode send        # needs GMAIL_USER / GMAIL_APP_PASSWORD
+  python scripts/run_reminders.py --mode send        # uses the configured Gmail transport
 
 Cron example (09:00 daily):  0 9 * * *  cd /app && python scripts/run_reminders.py --mode approval
 """
@@ -25,10 +25,9 @@ def main():
     a = ap.parse_args()
     con = ledger.connect(a.db)
     try:
-        sender = reminders.SMTPSender() if a.mode == "send" else None
-    except KeyError as e:
-        sys.exit(f"send mode needs the {e.args[0]} environment variable "
-                 "(Gmail address and an app password; see README)")
+        sender = reminders.configured_sender() if a.mode == "send" else None
+    except ValueError as exc:
+        sys.exit(str(exc))
     out = reminders.run_reminders(con, date.today(), sender,
                                   reminders.llm_drafter if a.llm else None, a.mode)
     print(json.dumps(out, indent=2))

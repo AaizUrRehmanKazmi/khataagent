@@ -118,11 +118,22 @@ uvicorn app.api:app --reload
 # dashboard: http://127.0.0.1:8000/     API docs: http://127.0.0.1:8000/docs
 ```
 
-Or with Docker:
+### Local Docker deployment
 
-```bash
-docker compose up --build
+From a fresh demo checkout, start Docker Desktop in Linux container mode. Run the following in PowerShell from the repository root. Compose mounts `khata.db` as a file, so create it before starting the container. The demo commands use `NUL` as the Compose environment file. Run them in a shell without Gmail or Anthropic credentials set.
+
+```powershell
+if (-not (Test-Path -LiteralPath khata.db)) { New-Item -ItemType File -Path khata.db | Out-Null }
+docker compose --env-file NUL up --build -d --wait --wait-timeout 180
+docker compose --env-file NUL ps
+curl.exe -fsS http://127.0.0.1:8000/stats
 ```
+
+Open the [dashboard](http://127.0.0.1:8000/). The Compose status should show `healthy`, and `/stats` should return JSON. The SQLite ledger starts empty. If an earlier attempt left a directory named `khata.db`, use a fresh checkout to run these steps.
+
+To stop the demo, run `docker compose --env-file NUL down`.
+
+Verified locally with Docker Compose on 28 November 2026. The image built successfully, Compose reported the container as `healthy`, and `/stats` returned JSON with zero extraction runs on the fresh ledger. The dashboard loaded at `http://127.0.0.1:8000/` and its Stats tab displayed the pipeline metrics. Render required sign-in, so there is no public demo URL.
 
 Preview reminders without sending anything:
 
