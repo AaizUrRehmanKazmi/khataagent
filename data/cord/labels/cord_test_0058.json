@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0058",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "PHO BO TAI",
+      "qty": "1",
+      "unit_price": "55000.00",
+      "amount": "55000"
+    }
+  ],
+  "subtotal": "55000",
+  "tax": "5500",
+  "total": "60500",
+  "currency": "IDR"
+}

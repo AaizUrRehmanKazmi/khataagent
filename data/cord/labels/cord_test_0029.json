@@ -1,0 +1,55 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0029",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "COLD OCHA",
+      "qty": "1",
+      "unit_price": "10909.00",
+      "amount": "10909"
+    },
+    {
+      "description": "BCA PROMO",
+      "qty": "1",
+      "unit_price": "54455.00",
+      "amount": "54455"
+    },
+    {
+      "description": "SKEWERED SHUMAI",
+      "qty": "1",
+      "unit_price": "12727.00",
+      "amount": "12727"
+    },
+    {
+      "description": "SKEWERED TOFU ROLL",
+      "qty": "1",
+      "unit_price": "12727.00",
+      "amount": "12727"
+    },
+    {
+      "description": "EBI TEMPURA",
+      "qty": "1",
+      "unit_price": "13636.00",
+      "amount": "13636"
+    },
+    {
+      "description": "KITSUNE UDON (KIDS)",
+      "qty": "1",
+      "unit_price": "28182.00",
+      "amount": "28182"
+    }
+  ],
+  "subtotal": "132636",
+  "tax": "13264",
+  "total": "145900",
+  "currency": "IDR"
+}

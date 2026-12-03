@@ -1,0 +1,37 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0053",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "Pecel Komplit + Nasi",
+      "qty": "1",
+      "unit_price": "42.00",
+      "amount": "42.000"
+    },
+    {
+      "description": "SOTO KUDUS",
+      "qty": "1",
+      "unit_price": "47.00",
+      "amount": "47.000"
+    },
+    {
+      "description": "Mineral Water",
+      "qty": "2",
+      "unit_price": "9.00",
+      "amount": "18.000"
+    }
+  ],
+  "subtotal": "107.000",
+  "tax": "11.235",
+  "total": "123.585",
+  "currency": "IDR"
+}

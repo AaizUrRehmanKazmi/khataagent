@@ -1,0 +1,2633 @@
+{
+  "ocr_rules": {
+    "n": 60,
+    "schema_valid_rate": 1.0,
+    "field_accuracy": {
+      "supplier": 0.0,
+      "customer": 0.0,
+      "invoice_no": 0.0,
+      "issue_date": 0.0,
+      "due_date": 0.0,
+      "subtotal": 0.1,
+      "tax": 0.6,
+      "total": 0.05
+    },
+    "macro_field_accuracy": 0.09375,
+    "line_item_f1": 0.0,
+    "latency_p50_s": 0.3082306385040283,
+    "latency_p95_s": 1.257990837097168,
+    "cost_per_invoice_usd": 0.0,
+    "failures": [
+      {
+        "file": "cord_test_0000",
+        "cause": "wrong_supplier",
+        "pred": "901016 -ticket cp",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0000",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0000",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0000"
+      },
+      {
+        "file": "cord_test_0000",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0000",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0000",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "60.00"
+      },
+      {
+        "file": "cord_test_0000",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "60.00"
+      },
+      {
+        "file": "cord_test_0001",
+        "cause": "wrong_supplier",
+        "pred": "",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0001",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0001",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0001"
+      },
+      {
+        "file": "cord_test_0001",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0001",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0001",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "91000.00"
+      },
+      {
+        "file": "cord_test_0001",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "91000.00"
+      },
+      {
+        "file": "cord_test_0002",
+        "cause": "wrong_supplier",
+        "pred": "cash",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0002",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0002",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0002"
+      },
+      {
+        "file": "cord_test_0002",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0002",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0002",
+        "cause": "wrong_subtotal",
+        "pred": "26.00",
+        "gold": "28000.00"
+      },
+      {
+        "file": "cord_test_0002",
+        "cause": "wrong_total",
+        "pred": "26.00",
+        "gold": "28000.00"
+      },
+      {
+        "file": "cord_test_0003",
+        "cause": "wrong_supplier",
+        "pred": "vee",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0003",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0003",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0003"
+      },
+      {
+        "file": "cord_test_0003",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0003",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0003",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "11000.00"
+      },
+      {
+        "file": "cord_test_0003",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "11000.00"
+      },
+      {
+        "file": "cord_test_0004",
+        "cause": "wrong_supplier",
+        "pred": "",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0004",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0004",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0004"
+      },
+      {
+        "file": "cord_test_0004",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0004",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0004",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "194000.00"
+      },
+      {
+        "file": "cord_test_0004",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "174600.00"
+      },
+      {
+        "file": "cord_test_0005",
+        "cause": "wrong_supplier",
+        "pred": "trad ky toast carte",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0005",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0005",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0005"
+      },
+      {
+        "file": "cord_test_0005",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0005",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0005",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "2.82"
+      },
+      {
+        "file": "cord_test_0005",
+        "cause": "wrong_total",
+        "pred": "28.18",
+        "gold": "31.00"
+      },
+      {
+        "file": "cord_test_0006",
+        "cause": "wrong_supplier",
+        "pred": "1 2gg tart 13,090",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0006",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0006",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0006"
+      },
+      {
+        "file": "cord_test_0006",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0006",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0006",
+        "cause": "wrong_subtotal",
+        "pred": "46.00",
+        "gold": "46000.00"
+      },
+      {
+        "file": "cord_test_0006",
+        "cause": "wrong_total",
+        "pred": "46.00",
+        "gold": "46000.00"
+      },
+      {
+        "file": "cord_test_0007",
+        "cause": "wrong_supplier",
+        "pred": "",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0007",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0007",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0007"
+      },
+      {
+        "file": "cord_test_0007",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0007",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0007",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "100909.00"
+      },
+      {
+        "file": "cord_test_0007",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "10091.00"
+      },
+      {
+        "file": "cord_test_0007",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "111000.00"
+      },
+      {
+        "file": "cord_test_0008",
+        "cause": "wrong_supplier",
+        "pred": "",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0008",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0008",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0008"
+      },
+      {
+        "file": "cord_test_0008",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0008",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0008",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "45455.00"
+      },
+      {
+        "file": "cord_test_0008",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "4545.00"
+      },
+      {
+        "file": "cord_test_0008",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "50000.00"
+      },
+      {
+        "file": "cord_test_0009",
+        "cause": "wrong_supplier",
+        "pred": "bumbu kaldu ayam 1",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0009",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0009",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0009"
+      },
+      {
+        "file": "cord_test_0009",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0009",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0009",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "36000.00"
+      },
+      {
+        "file": "cord_test_0009",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "36000.00"
+      },
+      {
+        "file": "cord_test_0010",
+        "cause": "wrong_supplier",
+        "pred": "cinnamon sugar",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0010",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0010",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0010"
+      },
+      {
+        "file": "cord_test_0010",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0010",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0011",
+        "cause": "wrong_supplier",
+        "pred": "",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0011",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0011",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0011"
+      },
+      {
+        "file": "cord_test_0011",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0011",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0011",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "230000.00"
+      },
+      {
+        "file": "cord_test_0011",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "230000.00"
+      },
+      {
+        "file": "cord_test_0012",
+        "cause": "wrong_supplier",
+        "pred": "71-1854 rlus",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0012",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0012",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0012"
+      },
+      {
+        "file": "cord_test_0012",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0012",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0012",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "120000.00"
+      },
+      {
+        "file": "cord_test_0013",
+        "cause": "wrong_supplier",
+        "pred": "|",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0013",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0013",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0013"
+      },
+      {
+        "file": "cord_test_0013",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0013",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0013",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "3043.64"
+      },
+      {
+        "file": "cord_test_0013",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "4.66"
+      },
+      {
+        "file": "cord_test_0013",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "51.30"
+      },
+      {
+        "file": "cord_test_0014",
+        "cause": "wrong_supplier",
+        "pred": "i chamomile",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0014",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0014",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0014"
+      },
+      {
+        "file": "cord_test_0014",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0014",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0014",
+        "cause": "wrong_subtotal",
+        "pred": "1.00",
+        "gold": "238000.00"
+      },
+      {
+        "file": "cord_test_0014",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "25585.00"
+      },
+      {
+        "file": "cord_test_0014",
+        "cause": "wrong_total",
+        "pred": "1.00",
+        "gold": "281435.00"
+      },
+      {
+        "file": "cord_test_0015",
+        "cause": "wrong_supplier",
+        "pred": "",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0015",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0015",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0015"
+      },
+      {
+        "file": "cord_test_0015",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0015",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0015",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "63.00"
+      },
+      {
+        "file": "cord_test_0015",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "63.00"
+      },
+      {
+        "file": "cord_test_0016",
+        "cause": "wrong_supplier",
+        "pred": "1 [lg] black sakura",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0016",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0016",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0016"
+      },
+      {
+        "file": "cord_test_0016",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0016",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0016",
+        "cause": "wrong_subtotal",
+        "pred": "1.00",
+        "gold": "63636.00"
+      },
+      {
+        "file": "cord_test_0016",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "6364.00"
+      },
+      {
+        "file": "cord_test_0016",
+        "cause": "wrong_total",
+        "pred": "1.00",
+        "gold": "70000.00"
+      },
+      {
+        "file": "cord_test_0017",
+        "cause": "wrong_supplier",
+        "pred": "gobiin's mace",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0017",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0017",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0017"
+      },
+      {
+        "file": "cord_test_0017",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0017",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0017",
+        "cause": "wrong_subtotal",
+        "pred": "25000.00",
+        "gold": "91000.00"
+      },
+      {
+        "file": "cord_test_0017",
+        "cause": "wrong_total",
+        "pred": "25000.00",
+        "gold": "0.91"
+      },
+      {
+        "file": "cord_test_0018",
+        "cause": "wrong_supplier",
+        "pred": "tunai",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0018",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0018",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0018"
+      },
+      {
+        "file": "cord_test_0018",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0018",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0018",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "156000.00"
+      },
+      {
+        "file": "cord_test_0018",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "156000.00"
+      },
+      {
+        "file": "cord_test_0019",
+        "cause": "wrong_supplier",
+        "pred": "2",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0019",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0019",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0019"
+      },
+      {
+        "file": "cord_test_0019",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0019",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0019",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "160000.00"
+      },
+      {
+        "file": "cord_test_0019",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "16000.00"
+      },
+      {
+        "file": "cord_test_0019",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "176000.00"
+      },
+      {
+        "file": "cord_test_0020",
+        "cause": "wrong_supplier",
+        "pred": "",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0020",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0020",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0020"
+      },
+      {
+        "file": "cord_test_0020",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0020",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0020",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "325600.00"
+      },
+      {
+        "file": "cord_test_0020",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "34351.00"
+      },
+      {
+        "file": "cord_test_0020",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "377859.00"
+      },
+      {
+        "file": "cord_test_0021",
+        "cause": "wrong_supplier",
+        "pred": "1) 35.000 rp35. 000",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0021",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0021",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0021"
+      },
+      {
+        "file": "cord_test_0021",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0021",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0021",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "38.00"
+      },
+      {
+        "file": "cord_test_0021",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "38.00"
+      },
+      {
+        "file": "cord_test_0022",
+        "cause": "wrong_supplier",
+        "pred": "meget",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0022",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0022",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0022"
+      },
+      {
+        "file": "cord_test_0022",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0022",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0022",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "40000.00"
+      },
+      {
+        "file": "cord_test_0022",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "40000.00"
+      },
+      {
+        "file": "cord_test_0023",
+        "cause": "wrong_supplier",
+        "pred": "6 twist dont =",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0023",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0023",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0023"
+      },
+      {
+        "file": "cord_test_0023",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0023",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0023",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "63000.00"
+      },
+      {
+        "file": "cord_test_0023",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "63000.00"
+      },
+      {
+        "file": "cord_test_0024",
+        "cause": "wrong_supplier",
+        "pred": "total. rp.118.000",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0024",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0024",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0024"
+      },
+      {
+        "file": "cord_test_0024",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0024",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0024",
+        "cause": "wrong_subtotal",
+        "pred": "118.00",
+        "gold": "0.00"
+      },
+      {
+        "file": "cord_test_0024",
+        "cause": "wrong_total",
+        "pred": "118.00",
+        "gold": "0.00"
+      },
+      {
+        "file": "cord_test_0025",
+        "cause": "wrong_supplier",
+        "pred": "\u201cately ia jes",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0025",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0025",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0025"
+      },
+      {
+        "file": "cord_test_0025",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0025",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0025",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "43000.00"
+      },
+      {
+        "file": "cord_test_0025",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "43000.00"
+      },
+      {
+        "file": "cord_test_0026",
+        "cause": "wrong_supplier",
+        "pred": "as",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0026",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0026",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0026"
+      },
+      {
+        "file": "cord_test_0026",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0026",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0026",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "138.00"
+      },
+      {
+        "file": "cord_test_0026",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "138.00"
+      },
+      {
+        "file": "cord_test_0027",
+        "cause": "wrong_supplier",
+        "pred": "33,000",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0027",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0027",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0027"
+      },
+      {
+        "file": "cord_test_0027",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0027",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0027",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "56000.00"
+      },
+      {
+        "file": "cord_test_0027",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "5600.00"
+      },
+      {
+        "file": "cord_test_0027",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "61600.00"
+      },
+      {
+        "file": "cord_test_0028",
+        "cause": "wrong_supplier",
+        "pred": "samgyopsal 2 194,000",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0028",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0028",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0028"
+      },
+      {
+        "file": "cord_test_0028",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0028",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0028",
+        "cause": "wrong_subtotal",
+        "pred": "-38745.00",
+        "gold": "369000.00"
+      },
+      {
+        "file": "cord_test_0028",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "426195.00"
+      },
+      {
+        "file": "cord_test_0029",
+        "cause": "wrong_supplier",
+        "pred": "o",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0029",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0029",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0029"
+      },
+      {
+        "file": "cord_test_0029",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0029",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0029",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "132636.00"
+      },
+      {
+        "file": "cord_test_0029",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "13264.00"
+      },
+      {
+        "file": "cord_test_0029",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "145900.00"
+      },
+      {
+        "file": "cord_test_0030",
+        "cause": "wrong_supplier",
+        "pred": "p 50,000",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0030",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0030",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0030"
+      },
+      {
+        "file": "cord_test_0030",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0030",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0030",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "28636.00"
+      },
+      {
+        "file": "cord_test_0030",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "2864.00"
+      },
+      {
+        "file": "cord_test_0030",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "31500.00"
+      },
+      {
+        "file": "cord_test_0031",
+        "cause": "wrong_supplier",
+        "pred": "salmon pesto",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0031",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0031",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0031"
+      },
+      {
+        "file": "cord_test_0031",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0031",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0031",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "85500.00"
+      },
+      {
+        "file": "cord_test_0031",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "18126.00"
+      },
+      {
+        "file": "cord_test_0031",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "113886.00"
+      },
+      {
+        "file": "cord_test_0032",
+        "cause": "wrong_supplier",
+        "pred": "90.000",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0032",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0032",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0032"
+      },
+      {
+        "file": "cord_test_0032",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0032",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0032",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "24.00"
+      },
+      {
+        "file": "cord_test_0032",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "24.00"
+      },
+      {
+        "file": "cord_test_0033",
+        "cause": "wrong_supplier",
+        "pred": "grilled baby potato (r 50,500",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0033",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0033",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0033"
+      },
+      {
+        "file": "cord_test_0033",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0033",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0033",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "117500.00"
+      },
+      {
+        "file": "cord_test_0033",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "19557.00"
+      },
+      {
+        "file": "cord_test_0033",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "148127.00"
+      },
+      {
+        "file": "cord_test_0034",
+        "cause": "wrong_supplier",
+        "pred": "",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0034",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0034",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0034"
+      },
+      {
+        "file": "cord_test_0034",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0034",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0034",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "85.00"
+      },
+      {
+        "file": "cord_test_0034",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "8.50"
+      },
+      {
+        "file": "cord_test_0034",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "93.50"
+      },
+      {
+        "file": "cord_test_0035",
+        "cause": "wrong_supplier",
+        "pred": "2 twist donut",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0035",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0035",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0035"
+      },
+      {
+        "file": "cord_test_0035",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0035",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0035",
+        "cause": "wrong_subtotal",
+        "pred": "5.00",
+        "gold": "54000.00"
+      },
+      {
+        "file": "cord_test_0035",
+        "cause": "wrong_total",
+        "pred": "5.00",
+        "gold": "54000.00"
+      },
+      {
+        "file": "cord_test_0036",
+        "cause": "wrong_supplier",
+        "pred": "| xxl crispy chicken 40 006",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0036",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0036",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0036"
+      },
+      {
+        "file": "cord_test_0036",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0036",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0036",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "40000.00"
+      },
+      {
+        "file": "cord_test_0036",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "40000.00"
+      },
+      {
+        "file": "cord_test_0037",
+        "cause": "wrong_supplier",
+        "pred": "20,000",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0037",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0037",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0037"
+      },
+      {
+        "file": "cord_test_0037",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0037",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0037",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "20.00"
+      },
+      {
+        "file": "cord_test_0037",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "20.00"
+      },
+      {
+        "file": "cord_test_0038",
+        "cause": "wrong_supplier",
+        "pred": "&,",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0038",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0038",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0038"
+      },
+      {
+        "file": "cord_test_0038",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0038",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0038",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "561800.00"
+      },
+      {
+        "file": "cord_test_0038",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "60394.00"
+      },
+      {
+        "file": "cord_test_0038",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "664329.00"
+      },
+      {
+        "file": "cord_test_0039",
+        "cause": "wrong_supplier",
+        "pred": "",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0039",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0039",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0039"
+      },
+      {
+        "file": "cord_test_0039",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0039",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0039",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "3891000.00"
+      },
+      {
+        "file": "cord_test_0039",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "3891000.00"
+      },
+      {
+        "file": "cord_test_0040",
+        "cause": "wrong_supplier",
+        "pred": "54,068",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0040",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0040",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0040"
+      },
+      {
+        "file": "cord_test_0040",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0040",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0040",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "68000.00"
+      },
+      {
+        "file": "cord_test_0040",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "68000.00"
+      },
+      {
+        "file": "cord_test_0041",
+        "cause": "wrong_supplier",
+        "pred": "chicken maryland",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0041",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0041",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0041"
+      },
+      {
+        "file": "cord_test_0041",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0041",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0041",
+        "cause": "wrong_subtotal",
+        "pred": "5.00",
+        "gold": "316017.00"
+      },
+      {
+        "file": "cord_test_0041",
+        "cause": "wrong_total",
+        "pred": "5.00",
+        "gold": "365000.00"
+      },
+      {
+        "file": "cord_test_0042",
+        "cause": "wrong_supplier",
+        "pred": "",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0042",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0042",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0042"
+      },
+      {
+        "file": "cord_test_0042",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0042",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0042",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "15000.00"
+      },
+      {
+        "file": "cord_test_0042",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "1500.00"
+      },
+      {
+        "file": "cord_test_0042",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "16500.00"
+      },
+      {
+        "file": "cord_test_0043",
+        "cause": "wrong_supplier",
+        "pred": "",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0043",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0043",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0043"
+      },
+      {
+        "file": "cord_test_0043",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0043",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0043",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "165000.00"
+      },
+      {
+        "file": "cord_test_0043",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "15000.00"
+      },
+      {
+        "file": "cord_test_0043",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "165000.00"
+      },
+      {
+        "file": "cord_test_0044",
+        "cause": "wrong_supplier",
+        "pred": "",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0044",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0044",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0044"
+      },
+      {
+        "file": "cord_test_0044",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0044",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0044",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "30.00"
+      },
+      {
+        "file": "cord_test_0044",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "30.00"
+      },
+      {
+        "file": "cord_test_0045",
+        "cause": "wrong_supplier",
+        "pred": "lemon tea (l)",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0045",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0045",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0045"
+      },
+      {
+        "file": "cord_test_0045",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0045",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0045",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "88.00"
+      },
+      {
+        "file": "cord_test_0045",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "88000.00"
+      },
+      {
+        "file": "cord_test_0046",
+        "cause": "wrong_supplier",
+        "pred": ": a milk tea 620,000 20,000",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0046",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0046",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0046"
+      },
+      {
+        "file": "cord_test_0046",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0046",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0047",
+        "cause": "wrong_supplier",
+        "pred": "ae",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0047",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0047",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0047"
+      },
+      {
+        "file": "cord_test_0047",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0047",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0048",
+        "cause": "wrong_supplier",
+        "pred": "1x s-hazelnut koi cafe @25,000 25,000",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0048",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0048",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0048"
+      },
+      {
+        "file": "cord_test_0048",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0048",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0048",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "2272.00"
+      },
+      {
+        "file": "cord_test_0048",
+        "cause": "wrong_total",
+        "pred": "22728.00",
+        "gold": "25000.00"
+      },
+      {
+        "file": "cord_test_0049",
+        "cause": "wrong_supplier",
+        "pred": "ptgs f",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0049",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0049",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0049"
+      },
+      {
+        "file": "cord_test_0049",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0049",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0049",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "23000.00"
+      },
+      {
+        "file": "cord_test_0049",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "23000.00"
+      },
+      {
+        "file": "cord_test_0050",
+        "cause": "wrong_supplier",
+        "pred": "==.",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0050",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0050",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0050"
+      },
+      {
+        "file": "cord_test_0050",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0050",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0050",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "17727.00"
+      },
+      {
+        "file": "cord_test_0050",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "1773.00"
+      },
+      {
+        "file": "cord_test_0050",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "19500.00"
+      },
+      {
+        "file": "cord_test_0051",
+        "cause": "wrong_supplier",
+        "pred": "trai",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0051",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0051",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0051"
+      },
+      {
+        "file": "cord_test_0051",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0051",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0051",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "303646.00"
+      },
+      {
+        "file": "cord_test_0051",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "30365.00"
+      },
+      {
+        "file": "cord_test_0051",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "334000.00"
+      },
+      {
+        "file": "cord_test_0052",
+        "cause": "wrong_supplier",
+        "pred": "that iced tea",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0052",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0052",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0052"
+      },
+      {
+        "file": "cord_test_0052",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0052",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0052",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "40.00"
+      },
+      {
+        "file": "cord_test_0052",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "40.00"
+      },
+      {
+        "file": "cord_test_0053",
+        "cause": "wrong_supplier",
+        "pred": "ficc ogio iie",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0053",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0053",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0053"
+      },
+      {
+        "file": "cord_test_0053",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0053",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0053",
+        "cause": "wrong_subtotal",
+        "pred": "10.00",
+        "gold": "107.00"
+      },
+      {
+        "file": "cord_test_0053",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "11.24"
+      },
+      {
+        "file": "cord_test_0053",
+        "cause": "wrong_total",
+        "pred": "10.00",
+        "gold": "123.58"
+      },
+      {
+        "file": "cord_test_0054",
+        "cause": "wrong_supplier",
+        "pred": "ie @",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0054",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0054",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0054"
+      },
+      {
+        "file": "cord_test_0054",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0054",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0054",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "10000.00"
+      },
+      {
+        "file": "cord_test_0054",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "10000.00"
+      },
+      {
+        "file": "cord_test_0055",
+        "cause": "wrong_supplier",
+        "pred": "aig -m ie\u2019",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0055",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0055",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0055"
+      },
+      {
+        "file": "cord_test_0055",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0055",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0055",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "54000.00"
+      },
+      {
+        "file": "cord_test_0055",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "54000.00"
+      },
+      {
+        "file": "cord_test_0056",
+        "cause": "wrong_supplier",
+        "pred": "hehe heer",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0056",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0056",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0056"
+      },
+      {
+        "file": "cord_test_0056",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0056",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0056",
+        "cause": "wrong_subtotal",
+        "pred": "8.00",
+        "gold": "8181.00"
+      },
+      {
+        "file": "cord_test_0056",
+        "cause": "wrong_tax",
+        "pred": "73.18",
+        "gold": "818.00"
+      },
+      {
+        "file": "cord_test_0056",
+        "cause": "wrong_total",
+        "pred": "8.00",
+        "gold": "8999.00"
+      },
+      {
+        "file": "cord_test_0057",
+        "cause": "wrong_supplier",
+        "pred": "|",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0057",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0057",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0057"
+      },
+      {
+        "file": "cord_test_0057",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0057",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0057",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "42000.00"
+      },
+      {
+        "file": "cord_test_0057",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "42000.00"
+      },
+      {
+        "file": "cord_test_0058",
+        "cause": "wrong_supplier",
+        "pred": "al panei \"",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0058",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0058",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0058"
+      },
+      {
+        "file": "cord_test_0058",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0058",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0058",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "55000.00"
+      },
+      {
+        "file": "cord_test_0058",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "5500.00"
+      },
+      {
+        "file": "cord_test_0058",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "60500.00"
+      },
+      {
+        "file": "cord_test_0059",
+        "cause": "wrong_supplier",
+        "pred": "et lon",
+        "gold": "cord merchant"
+      },
+      {
+        "file": "cord_test_0059",
+        "cause": "wrong_customer",
+        "pred": "",
+        "gold": "walk-in customer"
+      },
+      {
+        "file": "cord_test_0059",
+        "cause": "wrong_invoice_no",
+        "pred": "",
+        "gold": "cord_test_0059"
+      },
+      {
+        "file": "cord_test_0059",
+        "cause": "wrong_issue_date",
+        "pred": "1970-01-01",
+        "gold": "2026-01-01"
+      },
+      {
+        "file": "cord_test_0059",
+        "cause": "wrong_due_date",
+        "pred": "None",
+        "gold": "2026-01-31"
+      },
+      {
+        "file": "cord_test_0059",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "618490.00"
+      },
+      {
+        "file": "cord_test_0059",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "61849.00"
+      },
+      {
+        "file": "cord_test_0059",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "680500.00"
+      }
+    ]
+  }
+}

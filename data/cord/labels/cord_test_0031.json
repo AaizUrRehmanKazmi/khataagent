@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0031",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "SALMON PESTO",
+      "qty": "1",
+      "unit_price": "85500.00",
+      "amount": "85500"
+    },
+    {
+      "description": "SALMON PESTO",
+      "qty": "1",
+      "unit_price": "85500.00",
+      "amount": "85500"
+    }
+  ],
+  "subtotal": "85500",
+  "tax": "18126",
+  "total": "113886",
+  "currency": "IDR"
+}

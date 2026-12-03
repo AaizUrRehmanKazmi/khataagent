@@ -1,0 +1,43 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0035",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "TWIST DONUT",
+      "qty": "2",
+      "unit_price": "9000.00",
+      "amount": "18000"
+    },
+    {
+      "description": "BANANA DONUT",
+      "qty": "1",
+      "unit_price": "11000.00",
+      "amount": "11000"
+    },
+    {
+      "description": "CREAMCHEESE BREAD",
+      "qty": "1",
+      "unit_price": "13000.00",
+      "amount": "13000"
+    },
+    {
+      "description": "FRANKFRUT SAUSAGE ROLL",
+      "qty": "1",
+      "unit_price": "12000.00",
+      "amount": "12000"
+    }
+  ],
+  "subtotal": "54000",
+  "tax": "0",
+  "total": "54000",
+  "currency": "IDR"
+}

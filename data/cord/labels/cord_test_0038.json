@@ -1,0 +1,73 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0038",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "XLB Org Pork 10x",
+      "qty": "1",
+      "unit_price": "78000.00",
+      "amount": "78000"
+    },
+    {
+      "description": "Sicito Babi",
+      "qty": "1",
+      "unit_price": "65000.00",
+      "amount": "65000"
+    },
+    {
+      "description": "Hotplate Tahu",
+      "qty": "1",
+      "unit_price": "58000.00",
+      "amount": "58000"
+    },
+    {
+      "description": "DF Fish Fillet Garlc",
+      "qty": "1",
+      "unit_price": "108000.00",
+      "amount": "108000"
+    },
+    {
+      "description": "LM Pork Belly",
+      "qty": "1",
+      "unit_price": "88000.00",
+      "amount": "88000"
+    },
+    {
+      "description": "Siew Mai",
+      "qty": "1",
+      "unit_price": "38800.00",
+      "amount": "38800"
+    },
+    {
+      "description": "Kwan Yin Cup",
+      "qty": "5",
+      "unit_price": "10000.00",
+      "amount": "50000"
+    },
+    {
+      "description": "Herbal Jelly",
+      "qty": "1",
+      "unit_price": "38000.00",
+      "amount": "38000"
+    },
+    {
+      "description": "Onde-Onde",
+      "qty": "1",
+      "unit_price": "38000.00",
+      "amount": "38000"
+    }
+  ],
+  "subtotal": "561800",
+  "tax": "60394",
+  "total": "664329",
+  "currency": "IDR"
+}

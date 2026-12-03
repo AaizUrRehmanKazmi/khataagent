@@ -118,3 +118,49 @@ def test_search_tool_uses_retrieval_and_returns_invoice_numbers():
     r = tools.dispatch(con, "search_invoices", {"query": "steel rod"})["results"]
     assert r and r[0]["invoice_no"] == "B-1"
     assert tools.dispatch(ledger.connect(), "search_invoices", {"query": "anything"})["results"] == []
+
+# A4 retrieval fixes: customer filter, Roman Urdu lexicon and per-item ranking.
+def _shop():
+    from datetime import date
+    from decimal import Decimal
+    from app import ledger
+    from app.schemas import ExtractedInvoice, LineItem, Party
+    con = ledger.connect(":memory:")
+    for no, cust, items in [("A-1", "Ali Traders", ["Steel rod 12mm"]), ("N-1", "Noor Hardware", ["Steel rod 12mm"]),
+                            ("N-2", "Noor Hardware", ["Rice sack 25kg", "Paint bucket 20L"])]:
+        lines = [LineItem(description=d, qty=Decimal(1), unit_price=Decimal(10), amount=Decimal(10)) for d in items]
+        ledger.add_invoice(con, ExtractedInvoice(supplier=Party(name="Me"), customer=Party(name=cust), invoice_no=no,
+                                                 issue_date=date(2026, 9, 1), line_items=lines,
+                                                 subtotal=Decimal(10 * len(lines)), tax=Decimal(0),
+                                                 total=Decimal(10 * len(lines))))
+    return con
+
+
+def test_customer_named_in_query_is_ranked_first():
+    from app import retrieval
+    con = _shop()
+    assert retrieval.search(con, "steel rod for Noor Hardwares")[0]["invoice_no"] == "N-1"
+    assert retrieval.search(con, "steel rod for ali trader")[0]["invoice_no"] == "A-1"
+
+
+def test_roman_urdu_item_words_are_expanded():
+    from app import retrieval
+    con = _shop()
+    assert retrieval.search(con, "Noor Hardware ka chawal wala bill")[0]["invoice_no"] == "N-2"
+    assert "rice" in retrieval.SynonymExpander(None).expand("chawal")
+
+
+def test_detect_customer_tolerates_typos_and_returns_none_for_strangers():
+    from app import retrieval
+    names = {1: ["Ali Traders"], 2: ["Noor Hardware"]}
+    assert retrieval.detect_customer("rebar from Noor Hardwre", names) == 2
+    assert retrieval.detect_customer("cement for Faisal Motors", names) is None
+
+
+def test_max_pool_keeps_each_invoice_once():
+    from app import retrieval
+
+    class Items:
+        def rank(self, q, k):
+            return [5, 5, 3, 5, 7]
+    assert retrieval.MaxPoolRetriever(Items()).rank("x", 10) == [5, 3, 7]

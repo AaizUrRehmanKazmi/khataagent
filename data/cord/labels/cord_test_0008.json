@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0008",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "[REG] BLACK SAKURA",
+      "qty": "1",
+      "unit_price": "45455.00",
+      "amount": "45455"
+    }
+  ],
+  "subtotal": "45455",
+  "tax": "4545",
+  "total": "50000",
+  "currency": "IDR"
+}
