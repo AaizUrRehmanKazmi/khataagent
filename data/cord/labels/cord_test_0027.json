@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0027",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "PKT AYAM",
+      "qty": "1",
+      "unit_price": "33000.00",
+      "amount": "33000"
+    },
+    {
+      "description": "GULAI OTAK",
+      "qty": "1",
+      "unit_price": "23000.00",
+      "amount": "23000"
+    }
+  ],
+  "subtotal": "56000",
+  "tax": "5600",
+  "total": "61600",
+  "currency": "IDR"
+}

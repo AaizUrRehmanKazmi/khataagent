@@ -22,6 +22,7 @@ from typing import Optional
 
 from pydantic import ValidationError
 
+from . import llm_local
 from .schemas import ExtractedInvoice, Party, LineItem
 
 PROMPT_VERSION = "v1"
@@ -58,8 +59,7 @@ def _to_invoice(text: str) -> ExtractedInvoice:
 
 
 def _client():
-    import anthropic  # imported lazily so tests run offline
-    return anthropic.Anthropic()
+    return llm_local.get_client(component="extraction", prompt_version=PROMPT_VERSION)
 
 
 def _media_type(path: Path) -> str:
@@ -72,7 +72,7 @@ def _call_llm(content: list, error_hint: str | None = None) -> tuple[str, int, i
     if error_hint:
         msgs[0]["content"] = content + [{"type": "text", "text":
             f"Your previous output failed validation: {error_hint}. Return corrected JSON only."}]
-    r = _client().messages.create(model=MODEL, max_tokens=2000, system=SYSTEM + "\nSchema: "
+    r = _client().messages.create(model=llm_local.resolve_model(None, MODEL), max_tokens=2000, system=SYSTEM + "\nSchema: "
                                   + json.dumps(ExtractedInvoice.model_json_schema()),
                                   messages=msgs)
     return r.content[0].text, r.usage.input_tokens, r.usage.output_tokens

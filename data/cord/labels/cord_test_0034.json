@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0034",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "Ash Chick Sambal Matah",
+      "qty": "5",
+      "unit_price": "15.00",
+      "amount": "75.000"
+    },
+    {
+      "description": "Jamur Goreng",
+      "qty": "2",
+      "unit_price": "5.00",
+      "amount": "10.000"
+    }
+  ],
+  "subtotal": "85.000",
+  "tax": "8.500",
+  "total": "93.500",
+  "currency": "IDR"
+}

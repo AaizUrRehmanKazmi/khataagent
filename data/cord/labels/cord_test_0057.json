@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0057",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "ICED TT",
+      "qty": "1",
+      "unit_price": "20000.00",
+      "amount": "20000"
+    },
+    {
+      "description": "ICED GT",
+      "qty": "1",
+      "unit_price": "22000.00",
+      "amount": "22000"
+    }
+  ],
+  "subtotal": "42000",
+  "tax": "0",
+  "total": "42000",
+  "currency": "IDR"
+}

@@ -120,7 +120,7 @@ def test_overdue_and_missing_customer(make_client):
 
 def test_chat_endpoint_uses_injected_agent(make_client):
     c = make_client([], chat_fn=lambda con, q: f"echo:{q}")
-    assert c.post("/chat", json={"question": "hi"}).json() == {"answer": "echo:hi"}
+    assert c.post("/chat", json={"question": "hi"}).json() == {"answer": "echo:hi", "pending_payments": []}
 
 
 def test_dashboard_is_served_and_never_uses_innerhtml(make_client):

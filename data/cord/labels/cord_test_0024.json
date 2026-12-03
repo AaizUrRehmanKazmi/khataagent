@@ -1,0 +1,37 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0024",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "5001-Corn Flakes Cookies",
+      "qty": "1",
+      "unit_price": "0.00",
+      "amount": "0"
+    },
+    {
+      "description": "5003-Chokoreto Cookies",
+      "qty": "1",
+      "unit_price": "0.00",
+      "amount": "0"
+    },
+    {
+      "description": "6002-Plastic Bag Medium",
+      "qty": "1",
+      "unit_price": "0.00",
+      "amount": "0.0"
+    }
+  ],
+  "subtotal": "0.0",
+  "tax": "0",
+  "total": "0.0",
+  "currency": "IDR"
+}

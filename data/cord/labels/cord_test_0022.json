@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0022",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "[MD] SOFT STEAMED CHEESEC",
+      "qty": "2",
+      "unit_price": "10000.00",
+      "amount": "20000"
+    },
+    {
+      "description": "[MD] SOFT STEAMED CHOCOCA",
+      "qty": "2",
+      "unit_price": "10000.00",
+      "amount": "20000"
+    }
+  ],
+  "subtotal": "40000",
+  "tax": "0",
+  "total": "40000",
+  "currency": "IDR"
+}
