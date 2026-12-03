@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import Callable, Optional, Protocol
 
 from . import ledger
+from .llm_local import get_client, resolve_model
 
 MIN_GAP_DAYS = 7
 MODES = ("dry_run", "approval", "send")
@@ -81,14 +82,14 @@ Drafter = Callable[[dict], str]
 
 def llm_drafter(f: dict) -> str:
     """Optional: ask an LLM for the wording. Facts only; it must not do arithmetic."""
-    import anthropic
     tone = {1: "friendly", 2: "firm but polite", 3: "firm final notice, still professional"}[f["level"]]
     prompt = (f"Write a short, {tone} payment reminder email body (no subject line, no links). "
               f"Include exactly these facts verbatim: customer '{f['customer']}', invoice number "
               f"'{f['invoice_no']}', outstanding amount '{fmt_amount(f['currency'], f['outstanding'])}', "
               f"due date {f['due_date']}, {f['days_overdue']} days overdue. Do not invent any other figures.")
-    r = anthropic.Anthropic().messages.create(
-        model=os.getenv("KHATA_MODEL", "claude-sonnet-5-5"), max_tokens=400,
+    client = get_client(component="reminder", prompt_version="reminder-v1")
+    r = client.messages.create(
+        model=resolve_model(os.getenv("KHATA_MODEL"), "claude-sonnet-5-5"), max_tokens=400,
         messages=[{"role": "user", "content": prompt}])
     return r.content[0].text
 
