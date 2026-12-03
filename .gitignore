@@ -16,3 +16,9 @@ results/extraction.json
 
 # model and tool call logs (app/observability.py)
 logs/
+
+# LaTeX build output and editor swap files
+*.aux
+*.log
+*.out
+*.swp
