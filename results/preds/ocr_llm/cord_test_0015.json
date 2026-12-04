@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "NR",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "EN",
+    "tax_id": null
+  },
+  "invoice_no": "2",
+  "issue_date": "2023-09-15",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "a",
+      "qty": "1",
+      "unit_price": "60000",
+      "amount": "60000"
+    },
+    {
+      "description": "a",
+      "qty": "1",
+      "unit_price": "60000",
+      "amount": "60000"
+    }
+  ],
+  "subtotal": "120000",
+  "tax": "0",
+  "total": "120000",
+  "currency": "IDR"
+}

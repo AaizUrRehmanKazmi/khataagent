@@ -1,0 +1,37 @@
+{
+  "supplier": {
+    "name": "e aie 4 t ws",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "JONUT ©",
+    "tax_id": null
+  },
+  "invoice_no": "10,000",
+  "issue_date": "2023-04-17",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "17,000",
+      "qty": "1",
+      "unit_price": "17000",
+      "amount": "17000"
+    },
+    {
+      "description": "16,000",
+      "qty": "1",
+      "unit_price": "16000",
+      "amount": "16000"
+    },
+    {
+      "description": "0,000",
+      "qty": "1",
+      "unit_price": "0",
+      "amount": "0"
+    }
+  ],
+  "subtotal": "33000",
+  "tax": "0",
+  "total": "33000",
+  "currency": "IDR"
+}

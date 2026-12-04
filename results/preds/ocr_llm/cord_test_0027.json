@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "eS",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "=>============----—-",
+    "tax_id": null
+  },
+  "invoice_no": "33,000",
+  "issue_date": "2023-08-15",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "56,000",
+      "qty": "5600",
+      "unit_price": "61600",
+      "amount": "61600"
+    }
+  ],
+  "subtotal": "123000",
+  "tax": "0",
+  "total": "123000",
+  "currency": "PKR"
+}

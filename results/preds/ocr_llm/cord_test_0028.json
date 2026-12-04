@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "SUL LUNG TANG",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "MAKOLI",
+    "tax_id": null
+  },
+  "invoice_no": "1",
+  "issue_date": "2023-03-15",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "Service 18,450",
+      "qty": "1",
+      "unit_price": "18450",
+      "amount": "18450"
+    }
+  ],
+  "subtotal": "369000",
+  "tax": "38745",
+  "total": "426195",
+  "currency": "IDR"
+}

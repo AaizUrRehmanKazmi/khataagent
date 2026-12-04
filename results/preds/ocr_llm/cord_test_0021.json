@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "NAST GOR SFD TLR",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "1",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "3.000 Rr3. 000",
+      "qty": "1",
+      "unit_price": "3000",
+      "amount": "3000"
+    }
+  ],
+  "subtotal": "3000",
+  "tax": "0",
+  "total": "5000",
+  "currency": "PKR"
+}

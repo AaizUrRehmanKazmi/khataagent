@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "HerOmer Wilalnss",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "Nee) W549) i 4 j Cte ifs 7 f WY, FFG A DS tt, F597 . i¢ y) ; CLT ss : Ogts ; / (igh! phat ¢ é",
+  "issue_date": "2023-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "Mees ths Mila}",
+      "qty": "1",
+      "unit_price": "60000",
+      "amount": "60000"
+    }
+  ],
+  "subtotal": "60000",
+  "tax": "0",
+  "total": "60000",
+  "currency": "IDR"
+}

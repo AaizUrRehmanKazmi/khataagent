@@ -1,0 +1,79 @@
+{
+  "supplier": {
+    "name": "C& Sey",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Patty ate tyo",
+    "tax_id": null
+  },
+  "invoice_no": "1",
+  "issue_date": "2023-03-15",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "Re m",
+      "qty": "1",
+      "unit_price": "5",
+      "amount": "5"
+    },
+    {
+      "description": "Fare tecu sath ie ib eatie* sto)",
+      "qty": "1",
+      "unit_price": "70",
+      "amount": "70"
+    },
+    {
+      "description": "Bots alt",
+      "qty": "1",
+      "unit_price": "5",
+      "amount": "5"
+    },
+    {
+      "description": "P Nicaea eon tice Mae eine oes",
+      "qty": "1",
+      "unit_price": "5",
+      "amount": "5"
+    },
+    {
+      "description": "Be uve eo cee aap ets oes",
+      "qty": "1",
+      "unit_price": "5",
+      "amount": "5"
+    },
+    {
+      "description": "MCpAe ewer i ciee ap at haa to wk",
+      "qty": "1",
+      "unit_price": "5",
+      "amount": "5"
+    },
+    {
+      "description": "RACY Cote d Break ge rn aes &&",
+      "qty": "1",
+      "unit_price": "5",
+      "amount": "5"
+    },
+    {
+      "description": "Pert ah tia Steere Santor yan clus nar 3",
+      "qty": "1",
+      "unit_price": "5",
+      "amount": "5"
+    },
+    {
+      "description": "Pe ORM ae CONN RCo RTA ede Sad Meee",
+      "qty": "1",
+      "unit_price": "5",
+      "amount": "5"
+    },
+    {
+      "description": "Per er tihenre ad Wie aO era rst spE se nce M NR Ooty",
+      "qty": "1",
+      "unit_price": "5",
+      "amount": "5"
+    }
+  ],
+  "subtotal": "35",
+  "tax": "0",
+  "total": "35",
+  "currency": "PKR"
+}

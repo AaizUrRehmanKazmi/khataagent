@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "Me",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Me",
+    "tax_id": null
+  },
+  "invoice_no": "45455",
+  "issue_date": "2023-04-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "Me",
+      "qty": "45",
+      "unit_price": "45",
+      "amount": "2025"
+    }
+  ],
+  "subtotal": "2025",
+  "tax": "0",
+  "total": "2025",
+  "currency": "IDR"
+}

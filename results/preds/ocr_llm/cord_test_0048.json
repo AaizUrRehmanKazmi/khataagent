@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "S-Hazelnut KOI Cafe",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "1X",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "1X S-Hazelnut KOI Cafe @25,000",
+      "qty": "1",
+      "unit_price": "25000",
+      "amount": "25000"
+    }
+  ],
+  "subtotal": "22728",
+  "tax": "22728",
+  "total": "25000",
+  "currency": "IDR"
+}

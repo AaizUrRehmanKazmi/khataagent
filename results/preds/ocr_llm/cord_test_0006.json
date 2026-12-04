@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "1 2GG TART",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "2HOCO CUS ARD PASTRY",
+    "tax_id": null
+  },
+  "invoice_no": "1 2EDBEAN BI‘EAD 9000 me",
+  "issue_date": "2023-04-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "1 2GG TART",
+      "qty": "1",
+      "unit_price": "13090",
+      "amount": "13090"
+    },
+    {
+      "description": "2HOCO CUS ARD PASTRY",
+      "qty": "2",
+      "unit_price": "24300",
+      "amount": "48600"
+    }
+  ],
+  "subtotal": "61690",
+  "tax": "4000",
+  "total": "65690",
+  "currency": "IDR"
+}
