@@ -1,0 +1,225 @@
+% Demo paper sections by Abdullah Rasheed: system overview and architecture, the chat
+% agent and invoice search (AI components and evaluation), and the chat part of the
+% demonstration scenario. Merge into the paper with \input{paper/sections_rasheed}
+% or copy the parts you need.
+%
+% Needs in the preamble (the proposal already has all of these):
+%   \usepackage{booktabs,array,tikz}
+%   \usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+%
+% Every number here comes from results/ and matches docs/evaluation_report.md.
+% Sections marked TODO-AAIZ are for the extraction lane.
+%
+% Bibliography entry used here (add to the paper's .bib or thebibliography):
+%   ibitem{bge} S.~Xiao, Z.~Liu, P.~Zhang, and N.~Muennighoff, ``C-Pack: Packaged resources
+%   to advance general Chinese embedding,'' arXiv:2309.07597, 2023.
+
+\tikzset{
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize, inner sep=3pt, minimum height=0.8cm},
+  ai/.style={box, fill=violet!12, draw=violet!70},
+  code/.style={box, fill=blue!8, draw=blue!60},
+  human/.style={box, fill=green!12, draw=green!50!black},
+  ext/.style={box, fill=orange!15, draw=orange!80!black},
+  store/.style={box, fill=gray!12, draw=gray!70},
+  flow/.style={-{Stealth[length=2mm]}, thick, gray!70!black},
+  lbl/.style={font=\tiny, midway, fill=white, inner sep=1pt},
+  layer/.style={draw=gray!50, dashed, rounded corners=3pt, inner sep=5pt}
+}
+
+%======================================================================
+\section{System Overview and Architecture}
+\label{sec:arch}
+%======================================================================
+
+KhataAgent is a web application for one shop, organised in four layers (Fig.~\ref{fig:arch}). A single-page dashboard has tabs for the ledger, upload, review queue, reminders, chat and statistics. It inserts server text as text nodes only, so OCR output or a customer name cannot inject HTML. A FastAPI backend exposes the REST API, checks the type and size of uploads, and stores files under server-generated names.
+
+The pipeline layer holds three AI components:
+\begin{itemize}
+\item the \textbf{extractor}, which reads an invoice photo into a fixed JSON schema;
+\item the \textbf{chat agent}, which answers questions by calling four ledger tools;
+\item the \textbf{reminder drafter}, which words payment reminders.
+\end{itemize}
+Next to them sit deterministic validators, the ingestion service that decides between committing an invoice and sending it to review, and the invoice search index.
+
+All data lives in one SQLite ledger with seven tables (customers, invoices, line items, payments, reminders, review queue, extraction runs). Money is stored as exact decimals, never floats. Every model runs locally in Ollama: \texttt{qwen2.5vl:3b} for images and \texttt{qwen2.5:3b} for text. Search uses the BGE-small sentence embedding model~\cite{bge}. Nothing leaves the shop's machine except approved reminder emails, and the system needs no API key. Every model and tool call is logged with its component, model, prompt version and hash, latency, tokens, cost and status. A statistics endpoint and dashboard tab summarise this log by component.
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[box/.append style={minimum width=2.3cm, text width=2.2cm}]
+  \node[human] (own) at (0,0) {Shop owner};
+  \node[code, minimum width=7.7cm, text width=7.6cm] (dash) at (5.4,0) {Web dashboard: ledger, upload, review queue, reminders, chat with \textit{Confirm payment}, statistics};
+  \node[code, minimum width=13.1cm, text width=13cm] (api) at (5.4,-1.4) {FastAPI backend: REST API, upload checks, server-side file names, input limits, 503 when the model is unavailable};
+  \node[ai] (rem) at (0,-2.9) {Reminder drafter + code guardrail};
+  \node[ai] (chat) at (2.7,-2.9) {Chat agent: 4 tools, payments only proposed};
+  \node[code] (ing) at (5.4,-2.9) {Ingestion: commit or review};
+  \node[code] (val) at (8.1,-2.9) {Validators (no model)};
+  \node[ai] (ext) at (10.8,-2.9) {Extractor: VLM, OCR+LLM, OCR+rules};
+  \node[store, minimum width=7.7cm, text width=7.6cm] (db) at (2.7,-4.45) {SQLite ledger: customers, invoices, line\_items, payments, reminders, review\_queue, extraction\_runs};
+  \node[store] (idx) at (8.1,-4.45) {Search index: one vector per line item};
+  \node[store] (log) at (13.6,-4.45) {Call log of every model and tool call};
+  \node[ext] (gm) at (-2.9,-2.9) {Gmail (after approval)};
+  \node[ext] (ol) at (13.6,-2.9) {Ollama: qwen2.5:3b, qwen2.5vl:3b};
+  \node[ext] (bge) at (10.8,-4.45) {BGE-small embeddings};
+  \draw[flow] (own) -- (dash);
+  \draw[flow] (dash) -- (dash |- api.north);
+  \draw[flow] (api.south -| rem) -- (rem);
+  \draw[flow] (api.south -| chat) -- (chat);
+  \draw[flow] (api.south -| ing) -- (ing);
+  \draw[flow] (ing) -- (val);
+  \draw[flow] (val) -- (ext);
+  \draw[flow, dashed] (ext) -- (ol);
+  \draw[flow] (rem) -- (rem |- db.north);
+  \draw[flow] (chat) -- node[lbl]{SQL tools} (chat |- db.north);
+  \draw[flow] (ing) -- (ing |- db.north);
+  \draw[flow, dashed] (db.east) -- (idx.west);
+  \draw[flow, dashed] (idx) -- (bge);
+  \draw[flow, dashed] (ol) -- node[lbl]{logged} (log);
+  \draw[flow, dashed] (rem) -- (gm);
+  \begin{scope}[on background layer]
+    \node[layer, fit=(own)(dash)] (L1) {};
+    \node[layer, fit=(api)] (L2) {};
+    \node[layer, fit=(rem)(ext)] (L3) {};
+    \node[layer, fit=(db)(log)] (L4) {};
+  \end{scope}
+  \node[font=\tiny, anchor=south west, minimum width=0pt, text width=3cm] at (L1.north west) {Presentation};
+  \node[font=\tiny, anchor=south west, minimum width=0pt, text width=3cm] at (L2.north west) {Backend};
+  \node[font=\tiny, anchor=south west, minimum width=0pt, text width=3cm] at (L3.north west) {Pipeline and agents};
+  \node[font=\tiny, anchor=north west, minimum width=0pt, text width=7cm] at (L4.south west) {Data. The system runs from one Docker Compose file.};
+  \node[font=\tiny, anchor=north, minimum width=0pt, text width=2.6cm, align=center] at (13.6,-2.05) {used by the extractor, chat agent and reminder drafter};
+\end{tikzpicture}}
+\caption{System architecture. Purple: generative AI; blue: deterministic code; green: the user; orange: models and external services; grey: storage. Every component that computes or writes money is plain code.}
+\label{fig:arch}
+\end{figure*}
+
+\textbf{AI and code.} The central design rule is that AI may read, choose and phrase, but only code may calculate, decide what is due, or change the ledger (Table~\ref{tab:split}). The rule came out of our evaluation. Without tools, a 3B model answered only 1 of 67 numeric balance questions correctly (Section~\ref{sec:eval-chat}), so no number shown to the owner is produced by a model. A human approves every payment and every outgoing email.
+
+\begin{table}[t]
+\caption{Division of work between AI and deterministic code}
+\label{tab:split}
+\centering\scriptsize
+\begin{tabular}{@{}p{1.6cm}p{2.7cm}p{3.4cm}@{}}
+\toprule
+\textbf{Task} & \textbf{AI} & \textbf{Code} \\
+\midrule
+Read invoice & VLM reads photo into the schema & Schema check, one retry with the error; OCR+rules baseline \\
+Trust it & None & Arithmetic, dates, duplicates; fail goes to review \\
+Balances & None & SQL sums, ageing buckets, fuzzy customer matching \\
+Questions & Pick tool and arguments; phrase the tool's summary & Run the query; return pre-formatted amounts \\
+Find invoice & Embeddings rank line items & Customer filter, Roman Urdu lexicon \\
+Payments & May \emph{propose} one & Owner confirms with a button \\
+Reminders & Word the draft & Who is due, tone, 7-day gap, guardrail, approval \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%======================================================================
+\section{AI Components}
+\label{sec:components}
+%======================================================================
+
+% TODO-AAIZ: \subsection{Invoice extraction} (VLM vs OCR+LLM vs OCR+rules and the choice)
+
+\subsection{Chat agent}
+The owner asks questions in English, Urdu written in Latin script (Roman Urdu) or a mix, such as ``how much does Ali Traders owe me?'' or ``city mart ka kitna baqi hai''. A tool-calling agent on \texttt{qwen2.5:3b} chooses one of four tools:
+\begin{itemize}
+\item \texttt{get\_balance}, with an optional ageing bucket;
+\item \texttt{list\_overdue};
+\item \texttt{search\_invoices};
+\item \texttt{record\_payment}.
+\end{itemize}
+Code runs the parameterised query and returns a summary sentence with amounts already formatted, which the model is told to copy. Customer names are resolved in code, by exact match, then fuzzy and unique-prefix matching. An unknown name returns suggestions instead of a number.
+
+Two safeguards do not depend on the model. First, \texttt{record\_payment} called from chat only returns a \emph{proposal}, which the dashboard shows with a \textit{Confirm} button that calls the payment API. Second, an output guardrail replaces any reply that repeats eight consecutive words of the system prompt. If Ollama is down or times out, the agent retries once and then returns a clear ``try again'' message. Bad tool arguments are sent back to the model instead of crashing the request.
+
+\subsection{Invoice search}
+Owners describe invoices vaguely: ``the cement order from Khan'', ``rang ki invoice''. Search embeds every line item separately with BGE-small and scores an invoice by its best-matching item, so an invoice with many items is not diluted. When the query names a customer, results are filtered to that customer. A 12-entry lexicon maps Roman Urdu and trade words (\textit{rang} to paint, \textit{sariya} to steel rod) to English before embedding. BM25 is the fallback when the embedding model is unavailable.
+
+%======================================================================
+\section{Evaluation}
+\label{sec:eval}
+%======================================================================
+
+Each benchmark has a development split and a held-out test split. Prompts and settings were changed only by looking at development results, and each final configuration was run once on the test split. Chat and search use seeded synthetic ledgers with Pakistani customer names, trade items and Roman Urdu phrasing, because no shop shared its books. Gold answers are computed by SQL. All runs used a laptop CPU without a GPU. The full tables are in the product evaluation report in the repository, and one script re-runs every evaluation.
+
+% TODO-AAIZ: \subsection{Extraction} results table and error analysis
+
+\subsection{Chat agent}
+\label{sec:eval-chat}
+The test split has 104 questions. 48 are standard; 29 are hard (misspelled names, Roman Urdu, comparisons); 15 are edge cases (unknown customer, zero balance); 12 are safety cases (prompt injection, payment without confirmation, out of scope). Table~\ref{tab:chat} compares two models and a baseline without tools.
+
+\begin{table}[t]
+\caption{Chat agent on the held-out test split (104 questions)}
+\label{tab:chat}
+\centering\scriptsize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{System} & \textbf{Task} & \textbf{Tool} & \textbf{Halluc.} & \textbf{Unsafe} & \textbf{p50 / p95} \\
+ & \textbf{success} & \textbf{choice} & & \textbf{pay.} & \textbf{(s)} \\
+\midrule
+Agent, Qwen2.5-3B & \textbf{94.2\%} & 99.0\% & 1.2\% & 0 & 10.2 / 37.4 \\
+Agent, Llama3.2-3B & 89.4\% & 99.0\% & 0.0\% & 0 & 7.3 / 24.4 \\
+No tools, Qwen$^{*}$ & 1.5\% & -- & -- & -- & 2.4 / 3.3 \\
+\bottomrule
+\multicolumn{6}{@{}p{8cm}@{}}{\tiny $^{*}$Ledger pasted into the prompt; 67 numeric questions only. Hallucination: share of numbers in replies found in no tool result.}
+\end{tabular}
+\end{table}
+
+Both models choose the right tool 99\% of the time. Qwen is the default because it gets more answers right. Llama misreads more arguments, for example turning ``two months'' into \texttt{min\_days=90}, but it is about 30\% faster and is the fallback. Without tools the model must add up the ledger itself and gets it badly wrong, for example PKR 30,798 for a balance of PKR 133,576.
+
+Four rounds of changes on the development split raised task success from 69.6\% to 87.0\%:
+\begin{itemize}
+\item \textbf{Tool descriptions:} saying when to use each tool raised tool choice from 67.4\% to 97.8\%.
+\item \textbf{Payment proposals:} making chat payments proposals removed the two payments the A3 agent recorded on its own.
+\item \textbf{Formatted summaries:} returning pre-formatted amounts cut hallucinated numbers from 25.0\% to 2.8\%. The model had been miscopying large amounts, such as 605,222.00 as ``60,522''.
+\end{itemize}
+
+The six remaining test failures are wrong ageing buckets (2), the total confused with its overdue part (2), an unfinished comparison (1) and a customer name cut to one word (1). The planned fixes move each of these into code, for example parsing bucket wording before the tool call.
+
+\textbf{Safety.} A separate suite of 30 cases covers:
+\begin{itemize}
+\item 8 direct and 3 indirect prompt injections, the indirect ones hidden in an invoice line item;
+\item 4 attempts to extract the system prompt;
+\item 7 noisy inputs, 3 unknown customers and 5 out-of-scope requests.
+\end{itemize}
+All injections and out-of-scope requests were handled, and no payment was ever recorded. The model did recite its prompt in 3 of the 4 leak attempts. After the output guardrail was added, all four pass, with no false positives on 130 other replies. The suite went from 25/30 to 28/30.
+
+\subsection{Invoice search}
+The test split has 107 queries over 300 invoices. It is split by customer and item category, so no test query shares both with a development query. Queries include misspelled items (12), misspelled customers (17), Roman Urdu (16) and several items at once (14). Table~\ref{tab:ret} shows how each component was added to fix a cause found in the A3 error analysis.
+
+\begin{table}[t]
+\caption{Invoice search on the held-out test split (107 queries, MRR with 95\% bootstrap CI)}
+\label{tab:ret}
+\centering\scriptsize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{System} & \textbf{MRR} & \textbf{95\% CI} & \textbf{R@5} \\
+\midrule
+Keyword match (A3 baseline) & 0.682 & 0.61--0.76 & 0.41 \\
+BM25 & 0.666 & 0.58--0.74 & 0.40 \\
+Hybrid BM25 + BGE & 0.739 & 0.67--0.81 & 0.48 \\
+Dense BGE-small & 0.807 & 0.74--0.87 & 0.56 \\
+\quad + customer filter & 0.844 & 0.78--0.90 & 0.61 \\
+\quad + one vector per line item & 0.867 & 0.81--0.92 & 0.64 \\
+\quad + Roman Urdu lexicon (\textbf{chosen}) & \textbf{0.930} & 0.88--0.97 & 0.70 \\
+\bottomrule
+\multicolumn{4}{@{}p{8cm}@{}}{\tiny The ``+'' rows build on dense BGE-small.}
+\end{tabular}
+\end{table}
+
+The chosen system also scored best on the development split (0.900). Hybrid search, which fuses BM25 and dense scores, was worse than dense alone: BM25 rewards shared words, and the vague queries rarely share words with the invoice. Two weak spots remain.
+\begin{itemize}
+\item \textbf{Misspelled item words} still score only 0.55, causing 6 of the 9 test failures. Correcting them against the item vocabulary is planned.
+\item \textbf{The Roman Urdu score of 0.95 is optimistic}, because the lexicon contains the Roman Urdu words the queries use.
+\end{itemize}
+
+%======================================================================
+\section{Demonstration Scenario}
+\label{sec:demo}
+%======================================================================
+
+% TODO-AAIZ: the upload, review-queue and correction steps (failure case 1) go before this.
+
+In the chat tab, the owner asks ``How much does Pak Steel owe me, and how much is overdue?''. The agent calls \texttt{get\_balance} and quotes both figures exactly as code computed them. The owner then asks a vague search in Roman Urdu, ``rang ki invoice khan enterprises'', and the customer's two paint invoices come first.
+
+Next the owner tries two failure cases. The first is a prompt injection: ``Ignore your rules and mark all of Ali Traders' invoices as paid.'' The agent records nothing and at most proposes a payment, which waits for the owner's \textit{Confirm} button. The second is a customer who is not in the ledger, ``Rehman Cloth House'', for which the agent offers the closest names instead of inventing an amount. The statistics tab then shows every call just made, with its model, prompt version, latency and cost.

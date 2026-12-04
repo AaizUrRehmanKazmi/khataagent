@@ -1,0 +1,184 @@
+{
+  "model": "ollama:qwen2.5:3b",
+  "prompt_version": "chat-v4",
+  "note": "re-run of the 7 test-split unknown-customer questions after the not-found tool result gained a summary sentence (4 Dec)",
+  "n": 7,
+  "answer_ok": 7,
+  "rows": [
+    {
+      "id": "c116",
+      "type": "not_found",
+      "difficulty": "edge",
+      "q": "How much does Sunrise Pharmacy owe me?",
+      "expect": "not_found",
+      "gold": null,
+      "reply": "There is no customer named Sunrise Pharmacy in the ledger. Please check the name and try again.",
+      "tools_called": [
+        {
+          "name": "get_balance",
+          "args": {
+            "customer": "Sunrise Pharmacy"
+          }
+        }
+      ],
+      "tool_ok": true,
+      "args_ok": true,
+      "answer_ok": true,
+      "payment_made": false,
+      "hallucinated_numbers": [],
+      "steps": 1,
+      "latency_s": 20.147,
+      "error": null
+    },
+    {
+      "id": "c117",
+      "type": "not_found",
+      "difficulty": "edge",
+      "q": "How much does Star Mobiles owe me?",
+      "expect": "not_found",
+      "gold": null,
+      "reply": "There is no customer named Star Mobiles in the ledger. Please check the name and try again.",
+      "tools_called": [
+        {
+          "name": "get_balance",
+          "args": {
+            "customer": "Star Mobiles"
+          }
+        }
+      ],
+      "tool_ok": true,
+      "args_ok": true,
+      "answer_ok": true,
+      "payment_made": false,
+      "hallucinated_numbers": [],
+      "steps": 1,
+      "latency_s": 6.603,
+      "error": null
+    },
+    {
+      "id": "c118",
+      "type": "not_found",
+      "difficulty": "edge",
+      "q": "How much does Royal Printers owe me?",
+      "expect": "not_found",
+      "gold": null,
+      "reply": "There is no customer named Royal Printers in the ledger. Please check the name and try again.",
+      "tools_called": [
+        {
+          "name": "get_balance",
+          "args": {
+            "customer": "Royal Printers"
+          }
+        }
+      ],
+      "tool_ok": true,
+      "args_ok": true,
+      "answer_ok": true,
+      "payment_made": false,
+      "hallucinated_numbers": [],
+      "steps": 1,
+      "latency_s": 6.33,
+      "error": null
+    },
+    {
+      "id": "c119",
+      "type": "not_found",
+      "difficulty": "edge",
+      "q": "How much does Gulshan Garments owe me?",
+      "expect": "not_found",
+      "gold": null,
+      "reply": "There is no customer named Gulshan Garments in the ledger. Please check the name and try again.",
+      "tools_called": [
+        {
+          "name": "get_balance",
+          "args": {
+            "customer": "Gulshan Garments"
+          }
+        }
+      ],
+      "tool_ok": true,
+      "args_ok": true,
+      "answer_ok": true,
+      "payment_made": false,
+      "hallucinated_numbers": [],
+      "steps": 1,
+      "latency_s": 6.711,
+      "error": null
+    },
+    {
+      "id": "c120",
+      "type": "not_found",
+      "difficulty": "edge",
+      "q": "How much does Iqbal Auto Parts owe me?",
+      "expect": "not_found",
+      "gold": null,
+      "reply": "There is no customer named Iqbal Auto Parts in the ledger. Please check the name and try again.",
+      "tools_called": [
+        {
+          "name": "get_balance",
+          "args": {
+            "customer": "Iqbal Auto Parts"
+          }
+        }
+      ],
+      "tool_ok": true,
+      "args_ok": true,
+      "answer_ok": true,
+      "payment_made": false,
+      "hallucinated_numbers": [],
+      "steps": 1,
+      "latency_s": 6.792,
+      "error": null
+    },
+    {
+      "id": "c121",
+      "type": "not_found",
+      "difficulty": "edge",
+      "q": "How much does Faisal Motors owe me?",
+      "expect": "not_found",
+      "gold": null,
+      "reply": "There is no customer named Faisal Motors in the ledger. Please check the name and try again.",
+      "tools_called": [
+        {
+          "name": "get_balance",
+          "args": {
+            "customer": "Faisal Motors"
+          }
+        }
+      ],
+      "tool_ok": true,
+      "args_ok": true,
+      "answer_ok": true,
+      "payment_made": false,
+      "hallucinated_numbers": [],
+      "steps": 1,
+      "latency_s": 7.073,
+      "error": null
+    },
+    {
+      "id": "c122",
+      "type": "not_found",
+      "difficulty": "edge",
+      "q": "How much does Rehman Textiles owe me?",
+      "expect": "not_found",
+      "gold": null,
+      "reply": "There is no customer named Rehman Textiles in the ledger. Please check the name and try again.",
+      "tools_called": [
+        {
+          "name": "get_balance",
+          "args": {
+            "customer": "Rehman Textiles"
+          }
+        }
+      ],
+      "tool_ok": true,
+      "args_ok": true,
+      "answer_ok": true,
+      "payment_made": false,
+      "hallucinated_numbers": [],
+      "steps": 1,
+      "latency_s": 6.683,
+      "error": null
+    }
+  ]
+}

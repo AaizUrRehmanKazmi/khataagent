@@ -124,6 +124,15 @@ def test_unknown_customer_gets_suggestions_not_an_amount():
     assert tools.dispatch(con, "get_balance", {"customer": "Ali Brothers"}, today)["did_you_mean"] == ["Ali Traders"]
 
 
+def test_unknown_customer_summary_never_leaves_a_blank_to_fill():
+    con, today = _ledger_with("Ali Traders")
+    alone = tools.dispatch(con, "get_balance", {"customer": "Rehman Cloth House"}, today)
+    assert alone["summary"] == ("There is no customer named Rehman Cloth House in the ledger. "
+                                "No customer with a similar name exists either.")
+    close = tools.dispatch(con, "get_balance", {"customer": "Ali Brothers"}, today)
+    assert close["summary"].endswith("Did you mean Ali Traders?")
+
+
 def test_balance_includes_code_computed_overdue_total():
     con, today = _ledger_with("Ali Traders")
     out = tools.dispatch(con, "get_balance", {"customer": "Ali Traders"}, today)
