@@ -3,6 +3,11 @@
 Usage:
   python -m eval.run_extraction --images data/images --labels data/test/labels \
       --systems vlm ocr_llm ocr_rules --out results/extraction.json
+
+CORD receipts label only some fields. Score only those, per receipt:
+  python -m eval.run_extraction --images data/cord/images --labels data/cord/labels \
+      --meta data/cord/meta --out results/extraction_cord.json
+or for every file the same way: --fields subtotal tax total line_items
 """
 from __future__ import annotations
 
@@ -11,7 +16,7 @@ import json
 from pathlib import Path
 
 from app.extractor import SYSTEMS
-from eval.metrics import load_gold, score_system
+from eval.metrics import load_gold, load_masks, score_system
 
 
 def main():
@@ -19,6 +24,10 @@ def main():
     ap.add_argument("--images", required=True)
     ap.add_argument("--labels", required=True)
     ap.add_argument("--systems", nargs="+", default=["vlm", "ocr_llm", "ocr_rules"])
+    ap.add_argument("--meta", default=None,
+                    help="meta dir from eval.convert_cord: score only the fields each receipt labels")
+    ap.add_argument("--fields", nargs="+", default=None,
+                    help="score only these fields for every file (e.g. subtotal tax total line_items)")
     ap.add_argument("--out", default="results/extraction.json")
     a = ap.parse_args()
 
@@ -29,6 +38,7 @@ def main():
     if len(stems) < 50:
         print(f"WARNING: only {len(stems)} labelled test invoices; rubric D1 needs >= 50")
 
+    masks = load_masks(a.meta) if a.meta else None
     report = {}
     for name in a.systems:
         fn = SYSTEMS[name]
@@ -37,7 +47,7 @@ def main():
             pred, info = fn(str(images[s]))
             results.append({"file": s, "pred": pred, "info": info})
             print(f"{name} {s} {'ok' if pred else 'FAIL'} {info.latency_s:.1f}s")
-        report[name] = score_system(results, gold)
+        report[name] = score_system(results, gold, a.fields, masks)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(report, indent=2, default=str))
     for name, r in report.items():

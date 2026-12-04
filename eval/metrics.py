@@ -47,42 +47,65 @@ def line_item_f1(pred: ExtractedInvoice, gold: ExtractedInvoice) -> float:
     return 0.0 if prec + rec == 0 else 2 * prec * rec / (prec + rec)
 
 
-def score_system(results: list[dict], gold: dict[str, ExtractedInvoice]) -> dict:
-    """results: [{file, pred (ExtractedInvoice|None), info (RunInfo)}]."""
+def score_system(results: list[dict], gold: dict[str, ExtractedInvoice],
+                 fields: list[str] | None = None, masks: dict[str, set[str]] | None = None) -> dict:
+    """results: [{file, pred (ExtractedInvoice|None), info (RunInfo)}].
+
+    Only fields that really appear on a document may be scored. `fields` limits scoring to
+    those fields for every file; `masks` ({file: fields labelled}) limits it per file. A field is
+    scored for a file only if it passes both. 'line_items' controls line-item F1. Failed or
+    invalid outputs count as wrong on every field that is scored for their file.
+    """
     n = len(results)
+    allowed = set(FIELDS) | {"line_items"} if fields is None else set(fields)
     per_field = {f: 0 for f in FIELDS}
+    denom = {f: 0 for f in FIELDS}
     li_f1, lat, cost = [], [], []
     valid = 0
     failures = []
     for r in results:
         pred, info, g = r["pred"], r["info"], gold[r["file"]]
+        present = allowed if masks is None else allowed & masks.get(r["file"], allowed)
+        scored = [f for f in FIELDS if f in present]
         lat.append(info.latency_s)
         cost.append(info.input_tokens / 1e6 * PRICE_IN_PER_M + info.output_tokens / 1e6 * PRICE_OUT_PER_M)
+        for f in scored:
+            denom[f] += 1
         if pred is None:
             failures.append({"file": r["file"], "cause": "schema_invalid_or_api_error", "detail": info.error})
-            li_f1.append(0.0)
+            if "line_items" in present:
+                li_f1.append(0.0)
             continue
         valid += 1
         pv, gv = field_values(pred), field_values(g)
-        wrong = [f for f in FIELDS if pv[f] != gv[f]]
-        for f in FIELDS:
+        wrong = [f for f in scored if pv[f] != gv[f]]
+        for f in scored:
             per_field[f] += pv[f] == gv[f]
         for f in wrong:
             failures.append({"file": r["file"], "cause": f"wrong_{f}", "pred": str(pv[f]), "gold": str(gv[f])})
-        li_f1.append(line_item_f1(pred, g))
+        if "line_items" in present:
+            li_f1.append(line_item_f1(pred, g))
     lat_sorted = sorted(lat)
     p95 = lat_sorted[min(n - 1, int(0.95 * n))] if n else 0.0
     return {
         "n": n,
         "schema_valid_rate": valid / n if n else 0.0,
-        "field_accuracy": {f: per_field[f] / n for f in FIELDS},
-        "macro_field_accuracy": sum(per_field.values()) / (n * len(FIELDS)) if n else 0.0,
+        "fields_scored": [f for f in FIELDS if denom[f]],
+        "field_n": {f: denom[f] for f in FIELDS if denom[f]},
+        "field_accuracy": {f: per_field[f] / denom[f] for f in FIELDS if denom[f]},
+        "macro_field_accuracy": sum(per_field.values()) / sum(denom.values()) if sum(denom.values()) else 0.0,
         "line_item_f1": statistics.mean(li_f1) if li_f1 else 0.0,
         "latency_p50_s": statistics.median(lat) if lat else 0.0,
         "latency_p95_s": p95,
         "cost_per_invoice_usd": statistics.mean(cost) if cost else 0.0,
         "failures": failures,
     }
+
+
+def load_masks(meta_dir: str) -> dict[str, set[str]]:
+    """meta/<stem>.json written by eval.convert_cord: which fields a document really labels."""
+    return {p.stem: set(json.loads(p.read_text()).get("fields_present", []))
+            for p in sorted(Path(meta_dir).glob("*.json"))}
 
 
 def load_gold(label_dir: str) -> dict[str, ExtractedInvoice]:
