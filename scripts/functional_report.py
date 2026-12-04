@@ -47,7 +47,7 @@ RULES = [
     ("test_labeling", "injection", "S"), ("test_labeling", "traversal", "S"), ("test_labeling", "", "E"),
     ("test_llm_local", "failures_raise", "R"), ("test_llm_local", "timeout", "R"),
     ("test_llm_local", "image", "F2"), ("test_llm_local", "vision", "F2"), ("test_llm_local", "", "F5"),
-    ("test_observability", "", "O"),
+    ("test_observability", "", "O"), ("test_reminder_ollama", "", "O"),
     ("test_reminders", "injection", "S"), ("test_reminders", "", "F7"),
     ("test_retrieval", "search_tool", "F6"), ("test_retrieval", "customer_named", "F6"),
     ("test_retrieval", "roman_urdu", "F6"), ("test_retrieval", "detect_customer", "F6"),
