@@ -148,13 +148,15 @@ class OllamaClient:
         self.messages = self
 
     def create(self, model: str, messages: list, max_tokens: int = 800, system: str | None = None,
-               tools: list | None = None, **_ignored) -> SimpleNamespace:
+               tools: list | None = None, format: str | dict | None = None, **_ignored) -> SimpleNamespace:
         msgs = to_ollama_messages(system, messages)
         if any(m.get("images") for m in msgs):
             model = vision_model()
         body = {"model": model, "messages": msgs, "stream": False,
                 # temperature 0 keeps benchmark runs repeatable
                 "options": {"num_ctx": self.num_ctx, "num_predict": max_tokens, "temperature": 0}}
+        if format:
+            body["format"] = format          # "json" makes Ollama return valid JSON only
         ollama_tools = to_ollama_tools(tools)
         if ollama_tools:
             body["tools"] = ollama_tools

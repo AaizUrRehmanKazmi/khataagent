@@ -25,13 +25,20 @@ from pydantic import ValidationError
 from . import llm_local
 from .schemas import ExtractedInvoice, Party, LineItem
 
-PROMPT_VERSION = "v1"
+PROMPT_VERSION = "v2"
 MODEL = os.getenv("KHATA_MODEL", "claude-sonnet-5-5")
 
 SYSTEM = (
-    "You extract data from invoice images or text. Return ONLY a JSON object matching the schema. "
-    "Dates as YYYY-MM-DD. Numbers as plain numerics without currency symbols or thousands separators. "
-    "Copy values exactly as printed; never compute or correct totals. Use null when a field is absent."
+    "You extract data from invoice or receipt images or text. Return ONLY one JSON object, "
+    "with these keys at the top level and no wrapper key: supplier {name}, customer {name}, "
+    "invoice_no, issue_date, due_date, line_items [{description, qty, unit_price, amount}], "
+    "subtotal, tax, total, currency. "
+    "Dates as YYYY-MM-DD. Numbers as plain numerics without currency symbols or thousands separators "
+    "(Indonesian receipts print 60.000 or 60,000 for sixty thousand: write 60000). "
+    "Copy values exactly as printed; never compute or correct totals. "
+    "Use null only for supplier, customer, invoice_no, issue_date and due_date when they are absent. "
+    "subtotal, tax, total, qty, unit_price and amount are always numbers: use 0 for tax when none is printed, "
+    "and use the printed line total for both unit_price and amount when only one price is shown."
 )
 
 
@@ -59,6 +66,25 @@ def _fill_absent(d: dict) -> dict:
     date, so a model that correctly says null would fail the schema. Those fields are never
     scored there, so fill them with the same placeholders the CORD labels use."""
     d = dict(d)
+    if d.get("tax") is None:
+        d["tax"] = "0"
+    items = []
+    for li in d.get("line_items") or []:
+        if not isinstance(li, dict):
+            continue
+        li = dict(li)
+        try:
+            qty = Decimal(str(li.get("qty") or 1))
+            if li.get("unit_price") is None and li.get("amount") is not None:
+                li["unit_price"] = str(Decimal(str(li["amount"])) / qty)
+            elif li.get("amount") is None and li.get("unit_price") is not None:
+                li["amount"] = str(Decimal(str(li["unit_price"])) * qty)
+        except (InvalidOperation, ZeroDivisionError):
+            pass
+        if li.get("unit_price") is not None and li.get("amount") is not None:
+            items.append(li)           # an item with no price at all cannot be scored; drop it
+    if "line_items" in d:
+        d["line_items"] = items
     for k in ("supplier", "customer"):
         if not isinstance(d.get(k), dict) or not d[k].get("name"):
             d[k] = {"name": "UNKNOWN"}
@@ -71,6 +97,9 @@ def _fill_absent(d: dict) -> dict:
 
 def _to_invoice(text: str) -> ExtractedInvoice:
     data = _parse_json(text)
+    # small models sometimes wrap the answer as {"ExtractedInvoice": {...}}; unwrap, nothing is invented
+    if len(data) == 1 and isinstance(next(iter(data.values())), dict) and "total" not in data:
+        data = next(iter(data.values()))
     if os.getenv("KHATA_EVAL_FILL_ABSENT") == "1":      # off by default: production never fills in
         data = _fill_absent(data)
     return ExtractedInvoice.model_validate(data)
@@ -95,9 +124,10 @@ def _call_llm(content: list, error_hint: str | None = None) -> tuple[str, int, i
     if error_hint:
         msgs[0]["content"] = content + [{"type": "text", "text":
             f"Your previous output failed validation: {error_hint}. Return corrected JSON only."}]
+    extra = {"format": "json"} if llm_local.provider() == "ollama" else {}   # Ollama JSON mode
     r = _client().messages.create(model=llm_local.resolve_model(None, MODEL), max_tokens=2000, system=SYSTEM + "\nSchema: "
                                   + json.dumps(ExtractedInvoice.model_json_schema()),
-                                  messages=msgs)
+                                  messages=msgs, **extra)
     return r.content[0].text, r.usage.input_tokens, r.usage.output_tokens
 
 
