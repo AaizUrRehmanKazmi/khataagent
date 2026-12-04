@@ -28,6 +28,9 @@ def main():
                     help="meta dir from eval.convert_cord: score only the fields each receipt labels")
     ap.add_argument("--fields", nargs="+", default=None,
                     help="score only these fields for every file (e.g. subtotal tax total line_items)")
+    ap.add_argument("--preds-dir", default=None,
+                    help="also write each system's extracted invoices here (<dir>/<system>/<stem>.json) "
+                         "for eval.validation_catch")
     ap.add_argument("--out", default="results/extraction.json")
     a = ap.parse_args()
 
@@ -48,6 +51,12 @@ def main():
             results.append({"file": s, "pred": pred, "info": info})
             print(f"{name} {s} {'ok' if pred else 'FAIL'} {info.latency_s:.1f}s")
         report[name] = score_system(results, gold, a.fields, masks)
+        if a.preds_dir:
+            d = Path(a.preds_dir) / name
+            d.mkdir(parents=True, exist_ok=True)
+            for r in results:
+                body = r["pred"].model_dump_json(indent=2) if r["pred"] else json.dumps({"error": r["info"].error})
+                (d / f"{r['file']}.json").write_text(body)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(report, indent=2, default=str))
     for name, r in report.items():
