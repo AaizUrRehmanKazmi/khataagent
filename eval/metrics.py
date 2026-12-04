@@ -4,6 +4,7 @@ latency p50/p95, cost per invoice, failure rate. Labels live in eval/labels/*.js
 from __future__ import annotations
 
 import json
+import os
 import statistics
 from decimal import Decimal
 from pathlib import Path
@@ -13,8 +14,10 @@ from app.schemas import ExtractedInvoice
 FIELDS = ["supplier", "customer", "invoice_no", "issue_date", "due_date", "subtotal", "tax", "total"]
 
 # USD per million tokens; set to your provider's current pricing before reporting cost.
-PRICE_IN_PER_M = 3.0
-PRICE_OUT_PER_M = 15.0
+# A local Ollama model has no per-token price, so its cost is reported as 0.
+_LOCAL = os.getenv("KHATA_LLM_PROVIDER", "").lower() == "ollama"
+PRICE_IN_PER_M = 0.0 if _LOCAL else 3.0
+PRICE_OUT_PER_M = 0.0 if _LOCAL else 15.0
 
 
 def _norm(v):
