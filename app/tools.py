@@ -101,7 +101,12 @@ def dispatch(con: sqlite3.Connection, name: str, args: dict, today: date | None 
     if name == "get_balance":
         cid, suggestions = find_customer(con, args["customer"])
         if cid is None:
-            return {"error": "customer_not_found", "customer": args["customer"], "did_you_mean": suggestions}
+            # a ready sentence, like the other tools, so the model has nothing to fill in;
+            # without it, an empty suggestion list came back as "Did you mean [did_you_mean]?"
+            hint = (f" Did you mean {' or '.join(suggestions)}?" if suggestions
+                    else " No customer with a similar name exists either.")
+            return {"error": "customer_not_found", "customer": args["customer"], "did_you_mean": suggestions,
+                    "summary": f"There is no customer named {args['customer']} in the ledger.{hint}"}
         bal = ledger.customer_balance(con, cid, today)
         canonical = con.execute("SELECT canonical_name FROM customers WHERE id=?", (cid,)).fetchone()[0]
         cur = _currency(con, cid)

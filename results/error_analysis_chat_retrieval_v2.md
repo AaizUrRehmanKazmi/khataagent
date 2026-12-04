@@ -57,3 +57,15 @@ Source: `results/retrieval_v2_test.json`, system `dense_bge per item + synonyms 
 | **D. Misspelled customer plus paraphrase** | 1 | r120 "decorating coating for Khan Enterpirses" → a tiles invoice of the right customer | Same as B |
 
 What the A3 fixes achieved on the test split: customer filter, MRR 0.807 → 0.844 (cause A in A3, wrong customer); per-item embeddings, 0.844 → 0.867 (cause C, multi-item dilution); lexicon, 0.867 → 0.930 (cause B, mostly on Roman Urdu, and optimistic there because the lexicon's Roman Urdu words are the ones the queries use).
+
+## 3. Added 4 Dec: unknown-customer wording
+
+The 7 unknown-customer test questions were all scored correct, because no amount was invented. But every reply was badly worded:
+- Qwen wrote placeholders such as "Did you mean [did_you_mean]?"
+- Llama suggested the same name back
+
+**Cause:** the not-found tool result had an empty suggestion list and no summary sentence, unlike every other tool result.
+
+**Fix:** the tool now returns "There is no customer named … in the ledger." After the fix, all 7 questions on Qwen give that sentence (`results/chat_not_found_rerun_qwen2.5-3b.json`).
+
+**Lesson:** the exact-match scorer checks facts, not wording, so the human evaluation's clarity rating is needed to catch failures like this.
