@@ -1,0 +1,16 @@
+{
+  "failed_queued": 1,
+  "unreadable_ocr": 13,
+  "checked": 33,
+  "wrong_totals": 25,
+  "wrong_not_in_text": 23,
+  "catch_rate": 0.92,
+  "wrong_but_in_text": 2,
+  "correct_totals": 8,
+  "correct_not_in_text": 1,
+  "false_alarm_rate": 0.125,
+  "wrong_but_in_text_files": [
+    "cord_test_0013",
+    "cord_test_0047"
+  ]
+}

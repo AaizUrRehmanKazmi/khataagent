@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "EDC CINB NIAGA",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "901016 -TICKET CP",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "2 60,000",
+      "qty": "2",
+      "unit_price": "60000",
+      "amount": "120000"
+    }
+  ],
+  "subtotal": "0",
+  "tax": "5455",
+  "total": "60000",
+  "currency": "PKR"
+}

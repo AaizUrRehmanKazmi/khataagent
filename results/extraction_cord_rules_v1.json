@@ -1,0 +1,964 @@
+{
+  "ocr_rules": {
+    "n": 100,
+    "schema_valid_rate": 1.0,
+    "fields_scored": [
+      "subtotal",
+      "tax",
+      "total"
+    ],
+    "field_n": {
+      "subtotal": 65,
+      "tax": 41,
+      "total": 95
+    },
+    "field_accuracy": {
+      "subtotal": 0.2153846153846154,
+      "tax": 0.17073170731707318,
+      "total": 0.25263157894736843
+    },
+    "macro_field_accuracy": 0.22388059701492538,
+    "line_item_f1": 0.05546712393977616,
+    "latency_p50_s": 1.6121678352355957,
+    "latency_p95_s": 24.073679208755493,
+    "cost_per_invoice_usd": 0.0,
+    "failures": [
+      {
+        "file": "cord_test_0000",
+        "cause": "wrong_subtotal",
+        "pred": "54545.00",
+        "gold": "60000.00"
+      },
+      {
+        "file": "cord_test_0001",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "91000.00"
+      },
+      {
+        "file": "cord_test_0002",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "28000.00"
+      },
+      {
+        "file": "cord_test_0002",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "28000.00"
+      },
+      {
+        "file": "cord_test_0003",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "11000.00"
+      },
+      {
+        "file": "cord_test_0003",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "11000.00"
+      },
+      {
+        "file": "cord_test_0004",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "194000.00"
+      },
+      {
+        "file": "cord_test_0004",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "174600.00"
+      },
+      {
+        "file": "cord_test_0007",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "100909.00"
+      },
+      {
+        "file": "cord_test_0007",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "10091.00"
+      },
+      {
+        "file": "cord_test_0007",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "111000.00"
+      },
+      {
+        "file": "cord_test_0008",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "45455.00"
+      },
+      {
+        "file": "cord_test_0008",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "4545.00"
+      },
+      {
+        "file": "cord_test_0008",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "50000.00"
+      },
+      {
+        "file": "cord_test_0009",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "36000.00"
+      },
+      {
+        "file": "cord_test_0011",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "230000.00"
+      },
+      {
+        "file": "cord_test_0012",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "120000.00"
+      },
+      {
+        "file": "cord_test_0013",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "4663646636.00"
+      },
+      {
+        "file": "cord_test_0013",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "4664.00"
+      },
+      {
+        "file": "cord_test_0013",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "51300.00"
+      },
+      {
+        "file": "cord_test_0014",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "238000.00"
+      },
+      {
+        "file": "cord_test_0014",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "25585.00"
+      },
+      {
+        "file": "cord_test_0014",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "281435.00"
+      },
+      {
+        "file": "cord_test_0015",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "63000.00"
+      },
+      {
+        "file": "cord_test_0016",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "63636.00"
+      },
+      {
+        "file": "cord_test_0016",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "6364.00"
+      },
+      {
+        "file": "cord_test_0016",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "70000.00"
+      },
+      {
+        "file": "cord_test_0017",
+        "cause": "wrong_subtotal",
+        "pred": "14000.00",
+        "gold": "91000.00"
+      },
+      {
+        "file": "cord_test_0017",
+        "cause": "wrong_total",
+        "pred": "14000.00",
+        "gold": "91000.00"
+      },
+      {
+        "file": "cord_test_0018",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "156000.00"
+      },
+      {
+        "file": "cord_test_0019",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "160000.00"
+      },
+      {
+        "file": "cord_test_0019",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "16000.00"
+      },
+      {
+        "file": "cord_test_0019",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "176000.00"
+      },
+      {
+        "file": "cord_test_0020",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "325600.00"
+      },
+      {
+        "file": "cord_test_0020",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "34351.00"
+      },
+      {
+        "file": "cord_test_0020",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "377859.00"
+      },
+      {
+        "file": "cord_test_0021",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "38000.00"
+      },
+      {
+        "file": "cord_test_0022",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "40000.00"
+      },
+      {
+        "file": "cord_test_0023",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "63000.00"
+      },
+      {
+        "file": "cord_test_0025",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "43000.00"
+      },
+      {
+        "file": "cord_test_0026",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "138000.00"
+      },
+      {
+        "file": "cord_test_0026",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "138000.00"
+      },
+      {
+        "file": "cord_test_0027",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "56000.00"
+      },
+      {
+        "file": "cord_test_0027",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "5600.00"
+      },
+      {
+        "file": "cord_test_0027",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "61600.00"
+      },
+      {
+        "file": "cord_test_0028",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "426195.00"
+      },
+      {
+        "file": "cord_test_0029",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "132636.00"
+      },
+      {
+        "file": "cord_test_0029",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "13264.00"
+      },
+      {
+        "file": "cord_test_0029",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "145900.00"
+      },
+      {
+        "file": "cord_test_0030",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "28636.00"
+      },
+      {
+        "file": "cord_test_0030",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "2864.00"
+      },
+      {
+        "file": "cord_test_0030",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "31500.00"
+      },
+      {
+        "file": "cord_test_0031",
+        "cause": "wrong_subtotal",
+        "pred": "500.00",
+        "gold": "85500.00"
+      },
+      {
+        "file": "cord_test_0032",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "24000.00"
+      },
+      {
+        "file": "cord_test_0032",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "24000.00"
+      },
+      {
+        "file": "cord_test_0033",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "117500.00"
+      },
+      {
+        "file": "cord_test_0033",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "19557.00"
+      },
+      {
+        "file": "cord_test_0033",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "148127.00"
+      },
+      {
+        "file": "cord_test_0034",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "85000.00"
+      },
+      {
+        "file": "cord_test_0034",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "8500.00"
+      },
+      {
+        "file": "cord_test_0034",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "93500.00"
+      },
+      {
+        "file": "cord_test_0035",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "54000.00"
+      },
+      {
+        "file": "cord_test_0036",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "40000.00"
+      },
+      {
+        "file": "cord_test_0036",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "40000.00"
+      },
+      {
+        "file": "cord_test_0038",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "561800.00"
+      },
+      {
+        "file": "cord_test_0038",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "60394.00"
+      },
+      {
+        "file": "cord_test_0038",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "664329.00"
+      },
+      {
+        "file": "cord_test_0040",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "68000.00"
+      },
+      {
+        "file": "cord_test_0041",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "31601700.00"
+      },
+      {
+        "file": "cord_test_0041",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "36500000.00"
+      },
+      {
+        "file": "cord_test_0042",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "15000.00"
+      },
+      {
+        "file": "cord_test_0042",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "1500.00"
+      },
+      {
+        "file": "cord_test_0042",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "16500.00"
+      },
+      {
+        "file": "cord_test_0043",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "16500000.00"
+      },
+      {
+        "file": "cord_test_0043",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "1500000.00"
+      },
+      {
+        "file": "cord_test_0043",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "16500000.00"
+      },
+      {
+        "file": "cord_test_0044",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "30000.00"
+      },
+      {
+        "file": "cord_test_0045",
+        "cause": "wrong_total",
+        "pred": "4.00",
+        "gold": "88000.00"
+      },
+      {
+        "file": "cord_test_0047",
+        "cause": "wrong_total",
+        "pred": "63000.00",
+        "gold": "6300000.00"
+      },
+      {
+        "file": "cord_test_0048",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "2272.00"
+      },
+      {
+        "file": "cord_test_0049",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "23000.00"
+      },
+      {
+        "file": "cord_test_0049",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "23000.00"
+      },
+      {
+        "file": "cord_test_0050",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "17727.00"
+      },
+      {
+        "file": "cord_test_0050",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "1773.00"
+      },
+      {
+        "file": "cord_test_0050",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "19500.00"
+      },
+      {
+        "file": "cord_test_0051",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "303646.00"
+      },
+      {
+        "file": "cord_test_0051",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "30365.00"
+      },
+      {
+        "file": "cord_test_0051",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "334000.00"
+      },
+      {
+        "file": "cord_test_0052",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "40000.00"
+      },
+      {
+        "file": "cord_test_0052",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "40000.00"
+      },
+      {
+        "file": "cord_test_0053",
+        "cause": "wrong_subtotal",
+        "pred": "123585.00",
+        "gold": "107000.00"
+      },
+      {
+        "file": "cord_test_0053",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "11235.00"
+      },
+      {
+        "file": "cord_test_0054",
+        "cause": "wrong_subtotal",
+        "pred": "10.00",
+        "gold": "10000.00"
+      },
+      {
+        "file": "cord_test_0055",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "54000.00"
+      },
+      {
+        "file": "cord_test_0056",
+        "cause": "wrong_tax",
+        "pred": "73.18",
+        "gold": "818.00"
+      },
+      {
+        "file": "cord_test_0056",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "8999.00"
+      },
+      {
+        "file": "cord_test_0058",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "55000.00"
+      },
+      {
+        "file": "cord_test_0058",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "5500.00"
+      },
+      {
+        "file": "cord_test_0058",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "60500.00"
+      },
+      {
+        "file": "cord_test_0059",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "618490.00"
+      },
+      {
+        "file": "cord_test_0059",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "61849.00"
+      },
+      {
+        "file": "cord_test_0059",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "680500.00"
+      },
+      {
+        "file": "cord_test_0060",
+        "cause": "wrong_subtotal",
+        "pred": "250.00",
+        "gold": "26250.00"
+      },
+      {
+        "file": "cord_test_0061",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "24500.00"
+      },
+      {
+        "file": "cord_test_0061",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "24500.00"
+      },
+      {
+        "file": "cord_test_0062",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "48000.00"
+      },
+      {
+        "file": "cord_test_0064",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "16000.00"
+      },
+      {
+        "file": "cord_test_0065",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "13000.00"
+      },
+      {
+        "file": "cord_test_0065",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "13000.00"
+      },
+      {
+        "file": "cord_test_0066",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "36364.00"
+      },
+      {
+        "file": "cord_test_0066",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "3636.00"
+      },
+      {
+        "file": "cord_test_0066",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "40000.00"
+      },
+      {
+        "file": "cord_test_0067",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "950000.00"
+      },
+      {
+        "file": "cord_test_0068",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "20000.00"
+      },
+      {
+        "file": "cord_test_0070",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "1565938.00"
+      },
+      {
+        "file": "cord_test_0071",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "198000.00"
+      },
+      {
+        "file": "cord_test_0072",
+        "cause": "wrong_subtotal",
+        "pred": "5909.00",
+        "gold": "15909.00"
+      },
+      {
+        "file": "cord_test_0072",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "1591.00"
+      },
+      {
+        "file": "cord_test_0072",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "17500.00"
+      },
+      {
+        "file": "cord_test_0074",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "30024.00"
+      },
+      {
+        "file": "cord_test_0074",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "330264.00"
+      },
+      {
+        "file": "cord_test_0075",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "256363.00"
+      },
+      {
+        "file": "cord_test_0075",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "25637.00"
+      },
+      {
+        "file": "cord_test_0075",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "282000.00"
+      },
+      {
+        "file": "cord_test_0078",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "30000.00"
+      },
+      {
+        "file": "cord_test_0079",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "22000.00"
+      },
+      {
+        "file": "cord_test_0082",
+        "cause": "wrong_subtotal",
+        "pred": "60000.00",
+        "gold": "385000.00"
+      },
+      {
+        "file": "cord_test_0082",
+        "cause": "wrong_total",
+        "pred": "60000.00",
+        "gold": "385000.00"
+      },
+      {
+        "file": "cord_test_0083",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "20909.00"
+      },
+      {
+        "file": "cord_test_0083",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "2091.00"
+      },
+      {
+        "file": "cord_test_0083",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "23000.00"
+      },
+      {
+        "file": "cord_test_0085",
+        "cause": "wrong_subtotal",
+        "pred": "197450.00",
+        "gold": "179500.00"
+      },
+      {
+        "file": "cord_test_0085",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "17950.00"
+      },
+      {
+        "file": "cord_test_0086",
+        "cause": "wrong_total",
+        "pred": "2.00",
+        "gold": "22000.00"
+      },
+      {
+        "file": "cord_test_0087",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "36500.00"
+      },
+      {
+        "file": "cord_test_0087",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "3650.00"
+      },
+      {
+        "file": "cord_test_0087",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "40150.00"
+      },
+      {
+        "file": "cord_test_0088",
+        "cause": "wrong_subtotal",
+        "pred": "600.00",
+        "gold": "47000.00"
+      },
+      {
+        "file": "cord_test_0089",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "40000.00"
+      },
+      {
+        "file": "cord_test_0089",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "40000.00"
+      },
+      {
+        "file": "cord_test_0091",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "21000.00"
+      },
+      {
+        "file": "cord_test_0093",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "16363.00"
+      },
+      {
+        "file": "cord_test_0093",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "1636.00"
+      },
+      {
+        "file": "cord_test_0093",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "17999.00"
+      },
+      {
+        "file": "cord_test_0094",
+        "cause": "wrong_subtotal",
+        "pred": "9.00",
+        "gold": "119000.00"
+      },
+      {
+        "file": "cord_test_0094",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "12733.00"
+      },
+      {
+        "file": "cord_test_0094",
+        "cause": "wrong_total",
+        "pred": "9.00",
+        "gold": "140063.00"
+      },
+      {
+        "file": "cord_test_0095",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "56181.00"
+      },
+      {
+        "file": "cord_test_0095",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "5618.00"
+      },
+      {
+        "file": "cord_test_0095",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "61799.00"
+      },
+      {
+        "file": "cord_test_0096",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "41000.00"
+      },
+      {
+        "file": "cord_test_0096",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "41000.00"
+      },
+      {
+        "file": "cord_test_0098",
+        "cause": "wrong_subtotal",
+        "pred": "0.00",
+        "gold": "215000.00"
+      },
+      {
+        "file": "cord_test_0098",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "22790.00"
+      },
+      {
+        "file": "cord_test_0098",
+        "cause": "wrong_total",
+        "pred": "0.00",
+        "gold": "250690.00"
+      },
+      {
+        "file": "cord_test_0099",
+        "cause": "wrong_tax",
+        "pred": "6818.00",
+        "gold": "68180.00"
+      }
+    ]
+  }
+}

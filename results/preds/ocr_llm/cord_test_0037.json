@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "CASH",
+    "tax_id": null
+  },
+  "invoice_no": "UNKNOWN",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "Popcorn Salt (Ss)",
+      "qty": "1",
+      "unit_price": "20000",
+      "amount": "20000"
+    }
+  ],
+  "subtotal": "20000",
+  "tax": "0",
+  "total": "20000",
+  "currency": "PKR"
+}

@@ -1,0 +1,43 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Gobiin's Mace",
+    "tax_id": null
+  },
+  "invoice_no": "XXXXXXXKKKXK",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "Mozarella Hot",
+      "qty": "1",
+      "unit_price": "38000",
+      "amount": "38000"
+    },
+    {
+      "description": "Chill Pepper Croquet",
+      "qty": "1",
+      "unit_price": "14000",
+      "amount": "14000"
+    },
+    {
+      "description": "Cheese Croquatte",
+      "qty": "1",
+      "unit_price": "44000",
+      "amount": "44000"
+    },
+    {
+      "description": "Plastik Amook",
+      "qty": "1",
+      "unit_price": "25000",
+      "amount": "25000"
+    }
+  ],
+  "subtotal": "91000",
+  "tax": "0",
+  "total": "91000",
+  "currency": "Rp."
+}

@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "MEGET",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "100,009",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "[MD] SOFT “STEAMED. CHEESEC.",
+      "qty": "2",
+      "unit_price": "20000",
+      "amount": "40000"
+    },
+    {
+      "description": "[MD] SOFT STEAMED CHOCCCA",
+      "qty": "2",
+      "unit_price": "20000",
+      "amount": "40000"
+    }
+  ],
+  "subtotal": "80000",
+  "tax": "0",
+  "total": "80000",
+  "currency": "PKR"
+}

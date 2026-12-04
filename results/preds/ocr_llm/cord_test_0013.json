@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "PATS",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Hep fMuaANEY Ze",
+    "tax_id": null
+  },
+  "invoice_no": "37",
+  "issue_date": "2023-02-23",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "Biery 5",
+      "qty": "1",
+      "unit_price": "23",
+      "amount": "23"
+    }
+  ],
+  "subtotal": "23",
+  "tax": "0",
+  "total": "23",
+  "currency": "IDR"
+}

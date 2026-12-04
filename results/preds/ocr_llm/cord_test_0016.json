@@ -1,0 +1,49 @@
+{
+  "supplier": {
+    "name": "LG",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "LONGAN",
+    "tax_id": null
+  },
+  "invoice_no": "PB1",
+  "issue_date": "2023-04-05",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "1 [LG] BLACK SAKURA",
+      "qty": "1",
+      "unit_price": "10000",
+      "amount": "10000"
+    },
+    {
+      "description": "1 LONGAN",
+      "qty": "1",
+      "unit_price": "10000",
+      "amount": "10000"
+    },
+    {
+      "description": "1 ROASTED ALMOND",
+      "qty": "1",
+      "unit_price": "10000",
+      "amount": "10000"
+    },
+    {
+      "description": "1 VANGGO",
+      "qty": "1",
+      "unit_price": "10000",
+      "amount": "10000"
+    },
+    {
+      "description": "1 VINERAL WATER (bundling) 5k",
+      "qty": "1",
+      "unit_price": "50000",
+      "amount": "50000"
+    }
+  ],
+  "subtotal": "70000",
+  "tax": "7000",
+  "total": "77000",
+  "currency": "IDR"
+}

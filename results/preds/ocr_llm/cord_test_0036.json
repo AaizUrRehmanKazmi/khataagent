@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Sedang ae",
+    "tax_id": null
+  },
+  "invoice_no": "XXL Crispy Chicken 40 006",
+  "issue_date": "2023-06-27",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "XXL Crispy Chicken",
+      "qty": "1",
+      "unit_price": "40.00",
+      "amount": "40000"
+    }
+  ],
+  "subtotal": "40000",
+  "tax": "0",
+  "total": "40000",
+  "currency": "IDR"
+}

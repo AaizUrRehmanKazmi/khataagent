@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "PLASTIC BAG REO CENTRAL ST",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "2100252000358",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "COPIA 1 /GB 1",
+      "qty": "1",
+      "unit_price": "45000",
+      "amount": "45000"
+    },
+    {
+      "description": "COPIA 1 /GB 1",
+      "qty": "1",
+      "unit_price": "18000",
+      "amount": "18000"
+    }
+  ],
+  "subtotal": "63000",
+  "tax": "0",
+  "total": "63000",
+  "currency": "IDR"
+}

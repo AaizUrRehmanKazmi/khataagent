@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "Bumbu Kaldu Ayam 1",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "Bumbu Kaldu Ayam",
+      "qty": "1",
+      "unit_price": "36000",
+      "amount": "36000"
+    }
+  ],
+  "subtotal": "36000",
+  "tax": "0",
+  "total": "36000",
+  "currency": "IDR"
+}

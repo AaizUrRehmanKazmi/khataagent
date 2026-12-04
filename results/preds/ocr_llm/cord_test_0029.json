@@ -1,0 +1,55 @@
+{
+  "supplier": {
+    "name": "COLD OCHA",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "BCA FROMO 1 94,455",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "BURS UDON SPICY",
+      "qty": "1",
+      "unit_price": "10000",
+      "amount": "10000"
+    },
+    {
+      "description": "K4&KE UDON",
+      "qty": "1",
+      "unit_price": "10000",
+      "amount": "10000"
+    },
+    {
+      "description": "SKEWERED SHUMAI",
+      "qty": "1",
+      "unit_price": "12270",
+      "amount": "12270"
+    },
+    {
+      "description": "SKEWERED TOFU ROLL",
+      "qty": "1",
+      "unit_price": "12270",
+      "amount": "12270"
+    },
+    {
+      "description": "EBI TEMPURA",
+      "qty": "1",
+      "unit_price": "13636",
+      "amount": "13636"
+    },
+    {
+      "description": "UDON (KIDS)",
+      "qty": "1",
+      "unit_price": "26182",
+      "amount": "26182"
+    }
+  ],
+  "subtotal": "80608",
+  "tax": "0",
+  "total": "80608",
+  "currency": "IDR"
+}

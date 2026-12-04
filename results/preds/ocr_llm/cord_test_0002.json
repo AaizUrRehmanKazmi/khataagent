@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "im NEAT CE",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "IU] JELLY LY",
+    "tax_id": null
+  },
+  "invoice_no": "woo Nos 102. ’",
+  "issue_date": "2023-04-15",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "CHANGE",
+      "qty": "1",
+      "unit_price": "100000",
+      "amount": "100000"
+    },
+    {
+      "description": "SUB [UT 28,000",
+      "qty": "1",
+      "unit_price": "26000",
+      "amount": "26000"
+    }
+  ],
+  "subtotal": "26000",
+  "tax": "0",
+  "total": "26000",
+  "currency": "PKR"
+}
