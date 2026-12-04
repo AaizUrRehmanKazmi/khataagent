@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0064",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "SINGLE SCOOP",
+      "qty": "1",
+      "unit_price": "16000.00",
+      "amount": "16000"
+    }
+  ],
+  "subtotal": "16000",
+  "tax": "0",
+  "total": "16000",
+  "currency": "IDR"
+}

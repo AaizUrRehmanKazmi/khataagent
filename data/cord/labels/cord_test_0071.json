@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0071",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "Cuka Apel Tetes",
+      "qty": "1",
+      "unit_price": "198000.00",
+      "amount": "198000"
+    }
+  ],
+  "subtotal": "198000",
+  "tax": "0",
+  "total": "198000",
+  "currency": "IDR"
+}

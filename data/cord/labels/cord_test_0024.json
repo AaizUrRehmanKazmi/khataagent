@@ -14,24 +14,24 @@
     {
       "description": "5001-Corn Flakes Cookies",
       "qty": "1",
-      "unit_price": "0.00",
-      "amount": "0"
+      "unit_price": "56000.00",
+      "amount": "56000"
     },
     {
       "description": "5003-Chokoreto Cookies",
       "qty": "1",
-      "unit_price": "0.00",
-      "amount": "0"
+      "unit_price": "62000.00",
+      "amount": "62000"
     },
     {
       "description": "6002-Plastic Bag Medium",
       "qty": "1",
       "unit_price": "0.00",
-      "amount": "0.0"
+      "amount": "0"
     }
   ],
-  "subtotal": "0.0",
+  "subtotal": "118000",
   "tax": "0",
-  "total": "0.0",
+  "total": "118000",
   "currency": "IDR"
 }

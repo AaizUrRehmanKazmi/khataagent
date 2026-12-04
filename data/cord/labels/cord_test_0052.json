@@ -14,18 +14,18 @@
     {
       "description": "THAI ICED TEA",
       "qty": "1",
-      "unit_price": "20.00",
-      "amount": "20.000"
+      "unit_price": "20000.00",
+      "amount": "20000"
     },
     {
       "description": "THAI ICED TEA",
       "qty": "1",
-      "unit_price": "20.00",
-      "amount": "20.000"
+      "unit_price": "20000.00",
+      "amount": "20000"
     }
   ],
-  "subtotal": "40.000",
+  "subtotal": "40000",
   "tax": "0",
-  "total": "40.000",
+  "total": "40000",
   "currency": "IDR"
 }

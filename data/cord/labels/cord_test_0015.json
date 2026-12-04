@@ -14,18 +14,18 @@
     {
       "description": "Lemon Tea (L)",
       "qty": "1",
-      "unit_price": "25.00",
-      "amount": "25.000"
+      "unit_price": "25000.00",
+      "amount": "25000"
     },
     {
       "description": "Caramel Small",
       "qty": "1",
-      "unit_price": "38.00",
-      "amount": "38.000"
+      "unit_price": "38000.00",
+      "amount": "38000"
     }
   ],
-  "subtotal": "63.000",
+  "subtotal": "63000",
   "tax": "0",
-  "total": "63.000",
+  "total": "63000",
   "currency": "IDR"
 }

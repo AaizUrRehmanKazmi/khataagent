@@ -14,18 +14,18 @@
     {
       "description": "Ash Chick Sambal Matah",
       "qty": "5",
-      "unit_price": "15.00",
-      "amount": "75.000"
+      "unit_price": "15000.00",
+      "amount": "75000"
     },
     {
       "description": "Jamur Goreng",
       "qty": "2",
-      "unit_price": "5.00",
-      "amount": "10.000"
+      "unit_price": "5000.00",
+      "amount": "10000"
     }
   ],
-  "subtotal": "85.000",
-  "tax": "8.500",
-  "total": "93.500",
+  "subtotal": "85000",
+  "tax": "8500",
+  "total": "93500",
   "currency": "IDR"
 }

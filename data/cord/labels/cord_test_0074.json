@@ -1,0 +1,43 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0074",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "BLACKCURRANT",
+      "qty": "1",
+      "unit_price": "32000.00",
+      "amount": "32000"
+    },
+    {
+      "description": "SPRITE",
+      "qty": "1",
+      "unit_price": "32000.00",
+      "amount": "32000"
+    },
+    {
+      "description": "GRILLED CALAMARI",
+      "qty": "1",
+      "unit_price": "85000.00",
+      "amount": "85000"
+    },
+    {
+      "description": "DINE FOR 2",
+      "qty": "1",
+      "unit_price": "129000.00",
+      "amount": "129000"
+    }
+  ],
+  "subtotal": "278000",
+  "tax": "30024",
+  "total": "330264",
+  "currency": "IDR"
+}

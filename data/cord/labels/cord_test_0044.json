@@ -14,12 +14,12 @@
     {
       "description": "Combo 1",
       "qty": "1",
-      "unit_price": "30.00",
-      "amount": "30.000"
+      "unit_price": "30000.00",
+      "amount": "30000"
     }
   ],
-  "subtotal": "30.000",
+  "subtotal": "30000",
   "tax": "0",
-  "total": "30.000",
+  "total": "30000",
   "currency": "IDR"
 }

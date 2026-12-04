@@ -1,0 +1,79 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0070",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "UDANG RE",
+      "qty": "2",
+      "unit_price": "216000.00",
+      "amount": "432000"
+    },
+    {
+      "description": "=*LARGE*==",
+      "qty": "2",
+      "unit_price": "0.00",
+      "amount": "0"
+    },
+    {
+      "description": "AYM GR JUN NJAN",
+      "qty": "1",
+      "unit_price": "108000.00",
+      "amount": "108000"
+    },
+    {
+      "description": "SAPO TH SEAFOOD",
+      "qty": "1",
+      "unit_price": "172000.00",
+      "amount": "172000"
+    },
+    {
+      "description": "POCAI 3",
+      "qty": "2",
+      "unit_price": "111000.00",
+      "amount": "222000"
+    },
+    {
+      "description": "=*MEDIUM*=",
+      "qty": "2",
+      "unit_price": "0.00",
+      "amount": "0"
+    },
+    {
+      "description": "GURAME FILLET M",
+      "qty": "1",
+      "unit_price": "163000.00",
+      "amount": "163000"
+    },
+    {
+      "description": "BIHUN GORENG JJ",
+      "qty": "1",
+      "unit_price": "116000.00",
+      "amount": "116000"
+    },
+    {
+      "description": "ICED TEA",
+      "qty": "5",
+      "unit_price": "12000.00",
+      "amount": "60000"
+    },
+    {
+      "description": "NASI PUTIH",
+      "qty": "7",
+      "unit_price": "10000.00",
+      "amount": "70000"
+    }
+  ],
+  "subtotal": "1343000",
+  "tax": "142358",
+  "total": "1565938",
+  "currency": "IDR"
+}

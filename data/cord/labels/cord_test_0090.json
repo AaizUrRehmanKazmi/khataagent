@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0090",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "CIRENG PANDAWA",
+      "qty": "1",
+      "unit_price": "26818.00",
+      "amount": "26818"
+    }
+  ],
+  "subtotal": "26818",
+  "tax": "2681",
+  "total": "29500",
+  "currency": "IDR"
+}

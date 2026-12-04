@@ -1,0 +1,55 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0075",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "CHOCO PUFF",
+      "qty": "1",
+      "unit_price": "29091.00",
+      "amount": "29091"
+    },
+    {
+      "description": "CREAMY BEEF CLS FTC",
+      "qty": "1",
+      "unit_price": "42727.00",
+      "amount": "42727"
+    },
+    {
+      "description": "NEW ORIENTAL CHK RICE",
+      "qty": "1",
+      "unit_price": "34545.00",
+      "amount": "34545"
+    },
+    {
+      "description": "LIPTON PITCHER",
+      "qty": "1",
+      "unit_price": "54545.00",
+      "amount": "54545"
+    },
+    {
+      "description": "SC/P SUPER SUPREME",
+      "qty": "1",
+      "unit_price": "47273.00",
+      "amount": "47273"
+    },
+    {
+      "description": "CB/P BLACK PEPP BEEF",
+      "qty": "1",
+      "unit_price": "48182.00",
+      "amount": "48182"
+    }
+  ],
+  "subtotal": "256363",
+  "tax": "25637",
+  "total": "282000",
+  "currency": "IDR"
+}

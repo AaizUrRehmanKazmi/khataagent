@@ -1,0 +1,55 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0061",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "TALAM UNGU",
+      "qty": "1",
+      "unit_price": "6500.00",
+      "amount": "6500"
+    },
+    {
+      "description": "AREM - AREM",
+      "qty": "1",
+      "unit_price": "8000.00",
+      "amount": "8000"
+    },
+    {
+      "description": "LEMPER",
+      "qty": "2",
+      "unit_price": "9000.00",
+      "amount": "18000"
+    },
+    {
+      "description": "MIKA SEDANG",
+      "qty": "1",
+      "unit_price": "0.00",
+      "amount": "0"
+    },
+    {
+      "description": "PLASTIK KECIL",
+      "qty": "1",
+      "unit_price": "0.00",
+      "amount": "0"
+    },
+    {
+      "description": "TEH KOTAK",
+      "qty": "1",
+      "unit_price": "5000.00",
+      "amount": "5000"
+    }
+  ],
+  "subtotal": "24500",
+  "tax": "0",
+  "total": "24500",
+  "currency": "IDR"
+}

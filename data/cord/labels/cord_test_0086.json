@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0086",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "Cheezemania",
+      "qty": "1",
+      "unit_price": "9500.00",
+      "amount": "9500"
+    },
+    {
+      "description": "Mamamia",
+      "qty": "1",
+      "unit_price": "12500.00",
+      "amount": "12500"
+    }
+  ],
+  "subtotal": "22000",
+  "tax": "0",
+  "total": "22000",
+  "currency": "IDR"
+}

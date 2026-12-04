@@ -14,8 +14,8 @@
     {
       "description": "BASO KUAH",
       "qty": "1",
-      "unit_price": "43.64",
-      "amount": "43.636"
+      "unit_price": "43636.00",
+      "amount": "43636"
     },
     {
       "description": "A.MINERAL GELAS",
@@ -24,8 +24,8 @@
       "amount": "3000"
     }
   ],
-  "subtotal": "3043.636",
-  "tax": "4.664",
-  "total": "51.300",
+  "subtotal": "4663646636",
+  "tax": "4664",
+  "total": "51300",
   "currency": "IDR"
 }

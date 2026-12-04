@@ -14,12 +14,12 @@
     {
       "description": "-TICKET CP",
       "qty": "2",
-      "unit_price": "30.00",
-      "amount": "60.000"
+      "unit_price": "30000.00",
+      "amount": "60000"
     }
   ],
-  "subtotal": "60.000",
-  "tax": "5.455",
-  "total": "60.000",
+  "subtotal": "60000",
+  "tax": "5455",
+  "total": "60000",
   "currency": "IDR"
 }
