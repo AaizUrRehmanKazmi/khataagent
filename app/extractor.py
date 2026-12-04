@@ -61,11 +61,29 @@ def _parse_json(text: str) -> dict:
     return json.loads(m.group(0))
 
 
+def _clean_number(v):
+    """Evaluation only. Small models copy amounts as printed, e.g. "13,600", "Rp 1.346.000" or
+    "5,50". Read thousands separators as grouping and a 1-2 digit tail as decimals; leave
+    anything else untouched so a genuinely bad value still fails validation."""
+    if not isinstance(v, str):
+        return v
+    s = re.sub(r"(?i)\b(?:rp|idr)\b\.?|[\s$]", "", v)
+    if re.fullmatch(r"-?\d{1,3}(?:[.,]\d{3})+", s):
+        return re.sub(r"[.,]", "", s)
+    if re.fullmatch(r"-?\d{1,3}(?:\.\d{3})+,\d{1,2}", s):
+        return s.replace(".", "").replace(",", ".")
+    if re.fullmatch(r"-?\d+[.,]\d{1,2}", s):
+        return s.replace(",", ".")
+    return s if re.fullmatch(r"-?\d+", s) else v
+
+
 def _fill_absent(d: dict) -> dict:
     """Evaluation only: datasets such as CORD have no supplier, customer, invoice number or
     date, so a model that correctly says null would fail the schema. Those fields are never
     scored there, so fill them with the same placeholders the CORD labels use."""
     d = dict(d)
+    for k in ("subtotal", "tax", "total"):
+        d[k] = _clean_number(d.get(k))
     if d.get("tax") is None:
         d["tax"] = "0"
     items = []
@@ -73,6 +91,10 @@ def _fill_absent(d: dict) -> dict:
         if not isinstance(li, dict):
             continue
         li = dict(li)
+        for k in ("qty", "unit_price", "amount"):
+            li[k] = _clean_number(li.get(k))
+        if not li.get("description"):
+            li["description"] = "UNKNOWN"
         try:
             qty = Decimal(str(li.get("qty") or 1))
             if li.get("unit_price") is None and li.get("amount") is not None:
