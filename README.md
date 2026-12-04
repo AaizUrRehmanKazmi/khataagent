@@ -120,20 +120,19 @@ uvicorn app.api:app --reload
 
 ### Local Docker deployment
 
-From a fresh demo checkout, start Docker Desktop in Linux container mode. Run the following in PowerShell from the repository root. Compose mounts `khata.db` as a file, so create it before starting the container. The demo commands use `NUL` as the Compose environment file. Run them in a shell without Gmail or Anthropic credentials set.
+With Docker Desktop running Linux containers, start the app and Ollama from the repository root:
 
-```powershell
-if (-not (Test-Path -LiteralPath khata.db)) { New-Item -ItemType File -Path khata.db | Out-Null }
-docker compose --env-file NUL up --build -d --wait --wait-timeout 180
-docker compose --env-file NUL ps
-curl.exe -fsS http://127.0.0.1:8000/stats
+```bash
+docker compose up --build --wait
+docker compose ps
+docker compose exec ollama ollama list
 ```
 
-Open the [dashboard](http://127.0.0.1:8000/). The Compose status should show `healthy`, and `/stats` should return JSON. The SQLite ledger starts empty. If an earlier attempt left a directory named `khata.db`, use a fresh checkout to run these steps.
+The first run builds the app image with `BAAI/bge-small-en-v1.5` cached and downloads `qwen2.5:3b` and `qwen2.5vl:3b` into the Ollama volume. Compose waits for both models before starting KhataAgent. The SQLite database is created at `data/khata.db` and stays on the host. To reuse the database from the previous setup, stop Compose and copy the old `khata.db` into `data/` before restarting, provided `data/khata.db` does not already exist.
 
-To stop the demo, run `docker compose --env-file NUL down`.
+Open the [dashboard](http://127.0.0.1:8000/) and check [pipeline stats](http://127.0.0.1:8000/stats). `docker compose ps` should show both KhataAgent and Ollama as healthy. To stop the stack, run `docker compose down`.
 
-Verified locally with Docker Compose on 28 November 2026. The image built successfully, Compose reported the container as `healthy`, and `/stats` returned JSON with zero extraction runs on the fresh ledger. The dashboard loaded at `http://127.0.0.1:8000/` and its Stats tab displayed the pipeline metrics. Render required sign-in, so there is no public demo URL.
+**Previous app-only deployment:** Verified locally with Docker Compose on 28 November 2026. The image built successfully, Compose reported the container as `healthy`, and `/stats` returned JSON with zero extraction runs on the fresh ledger. The dashboard loaded at `http://127.0.0.1:8000/` and its Stats tab displayed the pipeline metrics. Render required sign-in, so there is no public demo URL.
 
 Preview reminders without sending anything:
 

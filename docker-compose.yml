@@ -1,3 +1,8 @@
+x-ollama-models: &ollama-models
+  OLLAMA_HOST: http://ollama:11434
+  KHATA_LOCAL_MODEL: "${KHATA_LOCAL_MODEL:-qwen2.5:3b}"
+  KHATA_VISION_MODEL: "${KHATA_VISION_MODEL:-qwen2.5vl:3b}"
+
 services:
   khataagent:
     build: .
@@ -6,14 +11,47 @@ services:
     volumes:
       - ./uploads:/app/uploads
       - ./results:/app/results
-      - ./khata.db:/app/khata.db
+      - ./data:/app/data
     environment:
-      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
-      - GMAIL_USER=${GMAIL_USER:-}
-      - GMAIL_APP_PASSWORD=${GMAIL_APP_PASSWORD:-}
-      - KHATA_DEMO_MODE=${KHATA_DEMO_MODE:-0}
+      <<: *ollama-models
+      KHATA_DB: /app/data/khata.db
+      KHATA_LLM_PROVIDER: ollama
+      GMAIL_USER: "${GMAIL_USER:-}"
+      GMAIL_APP_PASSWORD: "${GMAIL_APP_PASSWORD:-}"
+      KHATA_DEMO_MODE: "${KHATA_DEMO_MODE:-0}"
+    depends_on:
+      ollama:
+        condition: service_healthy
+      ollama-models:
+        condition: service_completed_successfully
     healthcheck:
       test: ["CMD", "curl", "-f", "http://127.0.0.1:8000/stats"]
       interval: 30s
       timeout: 5s
       retries: 3
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama-models:/root/.ollama
+    healthcheck:
+      test: ["CMD-SHELL", "OLLAMA_HOST=127.0.0.1:11434 ollama list >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  ollama-models:
+    image: ollama/ollama:latest
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        for model in "$$KHATA_LOCAL_MODEL" "$$KHATA_VISION_MODEL"; do
+          ollama show "$$model" >/dev/null 2>&1 || ollama pull "$$model"
+        done
+    environment: *ollama-models
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+volumes:
+  ollama-models:

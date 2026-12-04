@@ -4,6 +4,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 khata.db
+data/khata.db*
 uploads/
 .env
 .env.*
