@@ -165,10 +165,32 @@ def extract_vlm(image_path: str, max_retries: int = 1) -> tuple[Optional[Extract
     return None, info
 
 
+_OCR_CONFIGS = ("", "--psm 6", "--psm 4")
+
+
+def _ocr_score(text: str) -> int:
+    """How useful an OCR reading looks: amount-like numbers, plus a bonus for a printed total."""
+    nums = len(re.findall(r"\d[\d.,]*\d", text))
+    return nums + (5 if re.search(r"total", text, re.I) else 0)
+
+
 def ocr_text(image_path: str) -> str:
+    """Tesseract on a plain image returns nothing for many phone photos of receipts. Try the
+    plain image, then a grayscale 2x enlargement with two page layouts, and keep the reading
+    with the most numbers. Deterministic and local; only picks between OCR outputs."""
     import pytesseract
-    from PIL import Image
-    return pytesseract.image_to_string(Image.open(image_path))
+    from PIL import Image, ImageOps
+    im = Image.open(image_path)
+    best = pytesseract.image_to_string(im)
+    if _ocr_score(best) >= 6:                      # already readable: skip the extra passes
+        return best
+    gray = ImageOps.autocontrast(im.convert("L"))
+    big = gray.resize((gray.width * 2, gray.height * 2), Image.LANCZOS)
+    for cfg in _OCR_CONFIGS:
+        text = pytesseract.image_to_string(big, config=cfg)
+        if _ocr_score(text) > _ocr_score(best):
+            best = text
+    return best
 
 
 def extract_ocr_llm(image_path: str, max_retries: int = 1) -> tuple[Optional[ExtractedInvoice], RunInfo]:
