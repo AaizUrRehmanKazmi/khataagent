@@ -14,8 +14,8 @@
     {
       "description": "Nasi Cap Cay Porsi B esar",
       "qty": "1",
-      "unit_price": "65.00",
-      "amount": "65.000"
+      "unit_price": "65000.00",
+      "amount": "65000"
     },
     {
       "description": "Teh Tawar",
@@ -26,12 +26,12 @@
     {
       "description": "Fu Yung Hai",
       "qty": "1",
-      "unit_price": "65.00",
-      "amount": "65.000"
+      "unit_price": "65000.00",
+      "amount": "65000"
     }
   ],
-  "subtotal": "138.000",
+  "subtotal": "138000",
   "tax": "0",
-  "total": "138.000",
+  "total": "138000",
   "currency": "IDR"
 }

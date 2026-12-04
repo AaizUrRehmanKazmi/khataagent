@@ -14,8 +14,8 @@
     {
       "description": "Chicken HCC. 1Pcs",
       "qty": "1",
-      "unit_price": "15.00",
-      "amount": "15.000"
+      "unit_price": "15000.00",
+      "amount": "15000"
     }
   ],
   "subtotal": "15000",

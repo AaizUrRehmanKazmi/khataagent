@@ -14,24 +14,24 @@
     {
       "description": "COPIA 1 /GB",
       "qty": "1",
-      "unit_price": "45000.00",
-      "amount": "45000.00"
+      "unit_price": "4500000.00",
+      "amount": "4500000"
     },
     {
       "description": "PLASTIC BAG RED CENTRAL SI",
       "qty": "1",
       "unit_price": "0.00",
-      "amount": "0.00"
+      "amount": "0"
     },
     {
       "description": "COPIA 1 /GB",
       "qty": "1",
-      "unit_price": "18000.00",
-      "amount": "18000.00"
+      "unit_price": "1800000.00",
+      "amount": "1800000"
     }
   ],
-  "subtotal": "63000.00",
+  "subtotal": "6300000",
   "tax": "0",
-  "total": "63000.00",
+  "total": "6300000",
   "currency": "IDR"
 }

@@ -1,0 +1,85 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0085",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "Nasi Putih",
+      "qty": "3",
+      "unit_price": "10000.00",
+      "amount": "30000"
+    },
+    {
+      "description": "Nasi Tambah",
+      "qty": "1",
+      "unit_price": "7000.00",
+      "amount": "7000"
+    },
+    {
+      "description": "Ayam Pop",
+      "qty": "2",
+      "unit_price": "20000.00",
+      "amount": "40000"
+    },
+    {
+      "description": "Samabal SP",
+      "qty": "1",
+      "unit_price": "11000.00",
+      "amount": "11000"
+    },
+    {
+      "description": "Sambal Gabus Asin Cb",
+      "qty": "1",
+      "unit_price": "18000.00",
+      "amount": "18000"
+    },
+    {
+      "description": "Kerupuk Kuah",
+      "qty": "1",
+      "unit_price": "15000.00",
+      "amount": "15000"
+    },
+    {
+      "description": "Ikan Bawal Besa",
+      "qty": "1",
+      "unit_price": "28500.00",
+      "amount": "28500"
+    },
+    {
+      "description": "Telur Dadar",
+      "qty": "1",
+      "unit_price": "10000.00",
+      "amount": "10000"
+    },
+    {
+      "description": "Teh Es",
+      "qty": "1",
+      "unit_price": "7000.00",
+      "amount": "7000"
+    },
+    {
+      "description": "Teh Manis",
+      "qty": "1",
+      "unit_price": "9000.00",
+      "amount": "9000"
+    },
+    {
+      "description": "Es Batu",
+      "qty": "1",
+      "unit_price": "4000.00",
+      "amount": "4000"
+    }
+  ],
+  "subtotal": "179500",
+  "tax": "17950",
+  "total": "197450",
+  "currency": "IDR"
+}

@@ -14,12 +14,12 @@
     {
       "description": "THAI ICED GREEN TEA",
       "qty": "1",
-      "unit_price": "24.00",
-      "amount": "24.000"
+      "unit_price": "24000.00",
+      "amount": "24000"
     }
   ],
-  "subtotal": "24.000",
+  "subtotal": "24000",
   "tax": "0",
-  "total": "24.000",
+  "total": "24000",
   "currency": "IDR"
 }

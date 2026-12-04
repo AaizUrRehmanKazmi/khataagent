@@ -14,12 +14,12 @@
     {
       "description": "TRAD KY TOAST CARTE",
       "qty": "1",
-      "unit_price": "28.18",
-      "amount": "28.182"
+      "unit_price": "28182.00",
+      "amount": "28182"
     }
   ],
-  "subtotal": "28.182",
-  "tax": "2.818",
-  "total": "31.000",
+  "subtotal": "28182",
+  "tax": "2818",
+  "total": "31000",
   "currency": "IDR"
 }

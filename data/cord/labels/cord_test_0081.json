@@ -1,0 +1,37 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0081",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "3002-Kyoto Choco Mochi",
+      "qty": "2",
+      "unit_price": "14000.00",
+      "amount": "28000"
+    },
+    {
+      "description": "1001-Choco Bun",
+      "qty": "1",
+      "unit_price": "22000.00",
+      "amount": "22000"
+    },
+    {
+      "description": "6001-Plastic Bag Small",
+      "qty": "1",
+      "unit_price": "0.00",
+      "amount": "0"
+    }
+  ],
+  "subtotal": "50000",
+  "tax": "0",
+  "total": "50000",
+  "currency": "IDR"
+}

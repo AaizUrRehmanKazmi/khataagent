@@ -14,12 +14,12 @@
     {
       "description": "Popcorn Salt (S)",
       "qty": "1",
-      "unit_price": "20.00",
-      "amount": "20.000"
+      "unit_price": "20000.00",
+      "amount": "20000"
     }
   ],
-  "subtotal": "20.000",
+  "subtotal": "20000",
   "tax": "0",
-  "total": "20.000",
+  "total": "20000",
   "currency": "IDR"
 }

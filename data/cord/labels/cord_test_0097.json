@@ -1,0 +1,37 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0097",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "BUBUR GO",
+      "qty": "2",
+      "unit_price": "20000.00",
+      "amount": "40000"
+    },
+    {
+      "description": "PUYUH GO",
+      "qty": "1",
+      "unit_price": "6000.00",
+      "amount": "6000"
+    },
+    {
+      "description": "SATE ATI GO",
+      "qty": "3",
+      "unit_price": "3000.00",
+      "amount": "9000"
+    }
+  ],
+  "subtotal": "55000",
+  "tax": "0",
+  "total": "55000",
+  "currency": "IDR"
+}

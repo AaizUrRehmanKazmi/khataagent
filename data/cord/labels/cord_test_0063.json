@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0063",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "Kopi Susu Kampung.",
+      "qty": "1",
+      "unit_price": "19000.00",
+      "amount": "19000"
+    },
+    {
+      "description": "Kopi Susu Kampung.",
+      "qty": "2",
+      "unit_price": "19000.00",
+      "amount": "38000"
+    }
+  ],
+  "subtotal": "57000",
+  "tax": "0",
+  "total": "57000",
+  "currency": "IDR"
+}

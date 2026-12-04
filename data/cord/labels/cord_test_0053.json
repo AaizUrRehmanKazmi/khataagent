@@ -14,24 +14,24 @@
     {
       "description": "Pecel Komplit + Nasi",
       "qty": "1",
-      "unit_price": "42.00",
-      "amount": "42.000"
+      "unit_price": "42000.00",
+      "amount": "42000"
     },
     {
       "description": "SOTO KUDUS",
       "qty": "1",
-      "unit_price": "47.00",
-      "amount": "47.000"
+      "unit_price": "47000.00",
+      "amount": "47000"
     },
     {
       "description": "Mineral Water",
       "qty": "2",
-      "unit_price": "9.00",
-      "amount": "18.000"
+      "unit_price": "9000.00",
+      "amount": "18000"
     }
   ],
-  "subtotal": "107.000",
-  "tax": "11.235",
-  "total": "123.585",
+  "subtotal": "107000",
+  "tax": "11235",
+  "total": "123585",
   "currency": "IDR"
 }

@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0077",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "TRIPPLE CHEESE",
+      "qty": "1",
+      "unit_price": "17000.00",
+      "amount": "17000"
+    }
+  ],
+  "subtotal": "17000",
+  "tax": "0",
+  "total": "17000",
+  "currency": "IDR"
+}

@@ -14,12 +14,12 @@
     {
       "description": "Cheese Tart",
       "qty": "6",
-      "unit_price": "27500.00",
-      "amount": "165000.00"
+      "unit_price": "2750000.00",
+      "amount": "16500000"
     }
   ],
-  "subtotal": "165000.00",
-  "tax": "15000.00",
-  "total": "165000.00",
+  "subtotal": "16500000",
+  "tax": "1500000",
+  "total": "16500000",
   "currency": "IDR"
 }

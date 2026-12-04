@@ -14,18 +14,18 @@
     {
       "description": "NASI GOR SFD TLR",
       "qty": "1",
-      "unit_price": "35.00",
-      "amount": "35.000"
+      "unit_price": "35000.00",
+      "amount": "35000"
     },
     {
       "description": "ES TEH TAWAR",
       "qty": "1",
-      "unit_price": "3.00",
-      "amount": "3.000"
+      "unit_price": "3000.00",
+      "amount": "3000"
     }
   ],
-  "subtotal": "38.000",
+  "subtotal": "38000",
   "tax": "0",
-  "total": "38.000",
+  "total": "38000",
   "currency": "IDR"
 }

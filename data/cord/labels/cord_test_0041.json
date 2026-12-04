@@ -14,66 +14,66 @@
     {
       "description": "Chicken Maryland",
       "qty": "1",
-      "unit_price": "47619.00",
-      "amount": "47619.00"
+      "unit_price": "4761900.00",
+      "amount": "4761900"
     },
     {
       "description": "Cappucino (Hot/Iced)",
       "qty": "1",
-      "unit_price": "30303.00",
-      "amount": "30303.00"
+      "unit_price": "3030300.00",
+      "amount": "3030300"
     },
     {
       "description": "Naga Lychee Juice",
       "qty": "1",
-      "unit_price": "34632.00",
-      "amount": "34632.00"
+      "unit_price": "3463200.00",
+      "amount": "3463200"
     },
     {
       "description": "Cafe Latte",
       "qty": "1",
-      "unit_price": "30303.00",
-      "amount": "30303.00"
+      "unit_price": "3030300.00",
+      "amount": "3030300"
     },
     {
       "description": "Hot Chocolate Marshmallo",
       "qty": "1",
-      "unit_price": "30303.00",
-      "amount": "30303.00"
+      "unit_price": "3030300.00",
+      "amount": "3030300"
     },
     {
       "description": "Chicken Cesar Salad",
       "qty": "1",
-      "unit_price": "43290.00",
-      "amount": "43290.00"
+      "unit_price": "4329000.00",
+      "amount": "4329000"
     },
     {
       "description": "Mineral Water",
       "qty": "1",
-      "unit_price": "12987.00",
-      "amount": "12987.00"
+      "unit_price": "1298700.00",
+      "amount": "1298700"
     },
     {
       "description": "Mineral Water",
       "qty": "1",
-      "unit_price": "12987.00",
-      "amount": "12987.00"
+      "unit_price": "1298700.00",
+      "amount": "1298700"
     },
     {
       "description": "Lychee/Peach/Lemon/Mango",
       "qty": "1",
-      "unit_price": "25974.00",
-      "amount": "25974.00"
+      "unit_price": "2597400.00",
+      "amount": "2597400"
     },
     {
       "description": "Chicken Maryland",
       "qty": "1",
-      "unit_price": "47619.00",
-      "amount": "47619.00"
+      "unit_price": "4761900.00",
+      "amount": "4761900"
     }
   ],
-  "subtotal": "316017.00",
+  "subtotal": "31601700",
   "tax": "0",
-  "total": "365000.00",
+  "total": "36500000",
   "currency": "IDR"
 }

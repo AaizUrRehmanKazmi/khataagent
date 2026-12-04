@@ -14,29 +14,29 @@
     {
       "description": "Lemon Tea (L).",
       "qty": "1",
-      "unit_price": "25.00",
-      "amount": "25.000"
+      "unit_price": "25000.00",
+      "amount": "25000"
     },
     {
       "description": "Mike & Ike Original",
       "qty": "1",
-      "unit_price": "28.00",
-      "amount": "28.000"
+      "unit_price": "28000.00",
+      "amount": "28000"
     },
     {
       "description": "Mike & Berry",
       "qty": "1",
-      "unit_price": "28.00",
-      "amount": "28.000"
+      "unit_price": "28000.00",
+      "amount": "28000"
     },
     {
       "description": "Roti Keju Manis.",
       "qty": "1",
-      "unit_price": "7.00",
-      "amount": "7.000"
+      "unit_price": "7000.00",
+      "amount": "7000"
     }
   ],
-  "subtotal": "88.000",
+  "subtotal": "88000",
   "tax": "0",
   "total": "88000",
   "currency": "IDR"

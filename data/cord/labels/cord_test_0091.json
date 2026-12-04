@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0091",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "BAKSO BNGKS",
+      "qty": "1",
+      "unit_price": "15000.00",
+      "amount": "15000"
+    },
+    {
+      "description": "GORENGAN",
+      "qty": "6",
+      "unit_price": "1000.00",
+      "amount": "6000"
+    }
+  ],
+  "subtotal": "21000",
+  "tax": "0",
+  "total": "21000",
+  "currency": "IDR"
+}

@@ -1,0 +1,16 @@
+{
+  "source": "CORD v2 (public dataset)",
+  "fields_present": [
+    "line_items",
+    "total"
+  ],
+  "fields_absent": [
+    "supplier",
+    "customer",
+    "invoice_no",
+    "issue_date",
+    "due_date",
+    "subtotal",
+    "tax"
+  ]
+}

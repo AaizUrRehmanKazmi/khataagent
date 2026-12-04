@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0084",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "Kroket",
+      "qty": "1",
+      "unit_price": "12000.00",
+      "amount": "12000"
+    },
+    {
+      "description": "Arem Arem",
+      "qty": "2",
+      "unit_price": "12000.00",
+      "amount": "24000"
+    }
+  ],
+  "subtotal": "36000",
+  "tax": "3600",
+  "total": "39600",
+  "currency": "IDR"
+}

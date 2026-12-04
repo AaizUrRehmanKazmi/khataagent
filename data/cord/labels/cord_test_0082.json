@@ -1,0 +1,37 @@
+{
+  "supplier": {
+    "name": "CORD Merchant",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Walk-in Customer",
+    "tax_id": null
+  },
+  "invoice_no": "CORD_TEST_0082",
+  "issue_date": "2026-01-01",
+  "due_date": "2026-01-31",
+  "line_items": [
+    {
+      "description": "Chocolate Log Cake",
+      "qty": "1",
+      "unit_price": "115000.00",
+      "amount": "115000"
+    },
+    {
+      "description": "Snowman Cake Chocolate",
+      "qty": "1",
+      "unit_price": "60000.00",
+      "amount": "60000"
+    },
+    {
+      "description": "Strawberry Log Cake",
+      "qty": "2",
+      "unit_price": "105000.00",
+      "amount": "210000"
+    }
+  ],
+  "subtotal": "385000",
+  "tax": "0",
+  "total": "385000",
+  "currency": "IDR"
+}
