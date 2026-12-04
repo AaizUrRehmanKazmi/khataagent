@@ -67,6 +67,11 @@ def _media_type(path: Path) -> str:
             ".webp": "image/webp"}.get(path.suffix.lower(), "image/png")
 
 
+def _is_transient(e: Exception) -> bool:
+    """Timeouts and connection drops are worth one more try; anything else is not."""
+    return bool(getattr(e, "transient", False)) or isinstance(e, (TimeoutError, ConnectionError))
+
+
 def _call_llm(content: list, error_hint: str | None = None) -> tuple[str, int, int]:
     msgs = [{"role": "user", "content": content}]
     if error_hint:
@@ -80,11 +85,15 @@ def _call_llm(content: list, error_hint: str | None = None) -> tuple[str, int, i
 
 def extract_vlm(image_path: str, max_retries: int = 1) -> tuple[Optional[ExtractedInvoice], RunInfo]:
     p = Path(image_path)
-    b64 = base64.b64encode(p.read_bytes()).decode()
-    content = [{"type": "image", "source": {"type": "base64", "media_type": _media_type(p), "data": b64}},
-               {"type": "text", "text": "Extract the invoice."}]
     info = RunInfo("vlm")
     t0, hint = time.time(), None
+    try:
+        b64 = base64.b64encode(p.read_bytes()).decode()
+    except OSError as e:
+        info.error = f"image: {e}"
+        return None, info
+    content = [{"type": "image", "source": {"type": "base64", "media_type": _media_type(p), "data": b64}},
+               {"type": "text", "text": "Extract the invoice."}]
     for attempt in range(max_retries + 1):
         try:
             text, i, o = _call_llm(content, hint)
@@ -100,6 +109,9 @@ def extract_vlm(image_path: str, max_retries: int = 1) -> tuple[Optional[Extract
             info.error = hint
         except Exception as e:  # API/network failure
             info.error = f"api: {e}"
+            if _is_transient(e) and attempt < max_retries:
+                info.retries = attempt + 1
+                continue
             break
     info.latency_s = time.time() - t0
     return None, info
@@ -136,6 +148,9 @@ def extract_ocr_llm(image_path: str, max_retries: int = 1) -> tuple[Optional[Ext
             info.error = hint
         except Exception as e:
             info.error = f"api: {e}"
+            if _is_transient(e) and attempt < max_retries:
+                info.retries = attempt + 1
+                continue
             break
     info.latency_s = time.time() - t0
     return None, info

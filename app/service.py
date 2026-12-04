@@ -41,7 +41,10 @@ def _enqueue(con: sqlite3.Connection, source: str, system: str, reason: str,
 def process_invoice(con: sqlite3.Connection, image_path: str, system: str = "vlm",
                     extractor: Extractor | None = None, today: date | None = None) -> dict:
     fn = extractor or SYSTEMS[system]
-    inv, info = fn(image_path)
+    try:
+        inv, info = fn(image_path)
+    except Exception as e:   # an extractor must never crash ingestion; send the file to a human
+        inv, info = None, RunInfo(system, error=f"extractor_crashed: {type(e).__name__}: {e}"[:300])
 
     if inv is None:
         qid = _enqueue(con, image_path, info.system, f"extraction_failed: {info.error}", None, info.raw)
