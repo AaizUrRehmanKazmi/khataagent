@@ -141,32 +141,183 @@ def extract_ocr_llm(image_path: str, max_retries: int = 1) -> tuple[Optional[Ext
     return None, info
 
 
-_NUM = r"([0-9][0-9,]*\.?[0-9]*)"
+# --- Baseline A: rules over OCR text -------------------------------------------------
+# Deliberately simple, but it must read the formats real receipts use: rupiah or rupee
+# amounts with '.' or ',' as thousands separators, DD/MM/YY dates, receipt and order
+# numbers, and labels such as SUBTTL or Sub-Total with or without a colon.
+
+_AMOUNT = re.compile(r"(?<![\w.,\-])(\d[\d.,]*\d|\d)(?![\d.,]*\d)(?!\s*%)")
+_MONTHS = {m: i for i, m in enumerate(
+    ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+_SKIP_SUPPLIER = re.compile(r"invoice|receipt|bill\b|date|time|tel|phone|cashier|table|order|ntn|strn|gst|tax", re.I)
+_NOT_ITEM = re.compile(r"total|sub\s*ttl|subtotal|sub-total|tax|gst|vat|ppn|pb-?1|cash|change|disc|"
+                       r"service|round|qty|items?\b|paid|balance|tender|card|visa|debit|credit|edc", re.I)
 
 
 def _num(s: str) -> Decimal:
-    return Decimal(s.replace(",", ""))
+    """'60.000' and '60,000' are 60000 (thousands groups); '1,180.00' and '1.180,00' are 1180.00;
+    '12.50' is 12.50. Raises InvalidOperation for text that is not a number."""
+    s = s.strip().strip(".,")
+    if re.fullmatch(r"\d{1,3}([.,]\d{3})+", s):                # only thousands groups
+        return Decimal(re.sub(r"[.,]", "", s))
+    if "." in s and "," in s:                                     # both: the last one is the decimal point
+        dec = "." if s.rfind(".") > s.rfind(",") else ","
+        whole, frac = s.rsplit(dec, 1)
+        return Decimal(re.sub(r"[.,]", "", whole) + "." + frac)
+    if re.fullmatch(r"\d+[.,]\d{1,2}", s):
+        return Decimal(s.replace(",", "."))
+    return Decimal(re.sub(r"[.,]", "", s))
+
+
+_CURRENCY = re.compile(r"\b(?:rp|rs|pkr|idr|inr|usd)\b\.?\s*|[$€£]", re.I)
+
+
+def _clean(line: str) -> str:
+    """OCR habits: 'Rp.118.000' (currency glued to the number) and '46, 000' (space after the separator)."""
+    line = _CURRENCY.sub(" ", line)
+    return re.sub(r"(?<=\d)([.,])\s+(?=\d{3}\b)", r"\1", line)
+
+
+def _amounts(line: str) -> list[str]:
+    """Numbers on a line, ignoring percentages (PB-1 10%)."""
+    return [m.group(1) for m in _AMOUNT.finditer(_clean(line))]
+
+
+def _last_amount(lines: list[str], label: re.Pattern, exclude: re.Pattern | None = None) -> Decimal | None:
+    """Last number on the last line whose text matches `label` (a total is printed at the end of its line)."""
+    found = None
+    for ln in lines:
+        if label.search(ln) and not (exclude and exclude.search(ln)):
+            nums = _amounts(ln)
+            if nums:
+                try:
+                    found = _num(nums[-1])
+                except InvalidOperation:
+                    continue
+    return found
+
+
+def _merge_columns(lines: list[str]) -> list[str]:
+    """Some receipts print the labels as one block and the amounts as another (SUBTTL / TAX / TOTAL
+    above 28.182 / 2.818 / 31.000). Pair them from the end of the amount block, which is where
+    the totals are, and return lines of the form '<label> <amount>'."""
+    out, i = [], 0
+    is_label = lambda ln: not _amounts(ln) and re.search(r"[A-Za-z]{2,}", ln)
+    is_amount = lambda ln: re.fullmatch(r"\s*\d[\d.,]*\d\s*", ln) is not None
+    while i < len(lines):
+        j = i
+        while j < len(lines) and is_label(lines[j]):
+            j += 1
+        k = j
+        while k < len(lines) and is_amount(lines[k]):
+            k += 1
+        labels, amounts = lines[i:j], lines[j:k]
+        if len(labels) >= 2 and len(amounts) >= len(labels):
+            tail = amounts[-len(labels):]
+            out += [f"{lb.strip()} {am.strip()}" for lb, am in zip(labels, tail)]
+            out += amounts[:len(amounts) - len(labels)]
+            i = k
+        else:
+            out.append(lines[i])
+            i += 1
+    return out
+
+
+def _total(lines: list[str]) -> Decimal | None:
+    grand = _last_amount(lines, re.compile(r"grand\s*total", re.I))
+    if grand:
+        return grand
+    found = None
+    for ln in lines:
+        if not re.search(r"\btotal\b", ln, re.I) or re.search(r"dis|tax|sub", ln, re.I):
+            continue
+        nums = _amounts(ln)
+        if re.search(r"qty|caty|items?\b", ln, re.I) and len(nums) < 2:
+            continue                                     # 'Total Qty 2' is a count, not an amount
+        try:
+            v = _num(nums[-1]) if nums else None
+        except InvalidOperation:
+            continue
+        if v:
+            found = v
+    return found
+
+
+def parse_date(text: str) -> date | None:
+    """ISO, DD/MM/YY(YY), DD-MM-YYYY, DD.MM.YY, DD-MMM-YY and '12 Jan 2026'. Day first."""
+    def make(d, m, y):
+        y = int(y)
+        y += 2000 if y < 100 else 0
+        try:
+            return date(y, int(m), int(d))
+        except ValueError:
+            return None
+    m = re.search(r"\b(\d{4})-(\d{2})-(\d{2})\b", text)
+    if m:
+        return make(m.group(3), m.group(2), m.group(1))
+    m = re.search(r"\b(\d{1,2})[/.\-](\d{1,2})[/.\-](\d{4}|\d{2})\b", text)
+    if m:
+        return make(m.group(1), m.group(2), m.group(3))
+    m = re.search(r"\b(\d{1,2})[\s\-/]([A-Za-z]{3})[A-Za-z]*[\s\-/,]*(\d{4}|\d{2})\b", text)
+    if m and m.group(2).lower() in _MONTHS:
+        return make(m.group(1), _MONTHS[m.group(2).lower()], m.group(3))
+    return None
+
+
+def _supplier(lines: list[str]) -> str:
+    """First line that looks like a business name: mostly letters, not a label or a code."""
+    for ln in lines[:12]:
+        ln = ln.strip()
+        letters = sum(c.isalpha() for c in ln)
+        if len(ln) >= 3 and letters >= 3 and letters / len(ln) >= 0.6 and not _SKIP_SUPPLIER.search(ln):
+            return ln
+    return (lines[0].strip() if lines else "")
+
+
+def _line_items(lines: list[str]) -> list[LineItem]:
+    """Lines of the form '<name> [qty] <amount>' that are not totals, tax, payment or similar."""
+    items = []
+    for ln in lines:
+        m = re.match(r"^\s*(?:(\d{1,3})\s*[xX]?\s+)?([A-Za-z][A-Za-z0-9 &'./\-]{2,40}?)\s+(?:(\d{1,3})\s*[xX]?\s+)?(\d[\d.,]*\d)\s*$", ln)
+        if not m or _NOT_ITEM.search(m.group(2)):
+            continue
+        try:
+            amount = _num(m.group(4))
+        except InvalidOperation:
+            continue
+        qty = Decimal(m.group(1) or m.group(3) or "1")
+        if amount <= 0 or qty <= 0:
+            continue
+        items.append(LineItem(description=m.group(2).strip(), qty=qty,
+                              unit_price=(amount / qty).quantize(Decimal("0.01")), amount=amount))
+    return items
 
 
 def parse_rules(text: str) -> ExtractedInvoice:
-    """Baseline A: regex/heuristics over OCR text. Deliberately simple."""
+    """Baseline A: regex/heuristics over OCR text."""
+    lines = _merge_columns([ln for ln in text.splitlines() if ln.strip()])
+
     def find(pattern):
         m = re.search(pattern, text, re.I)
         return m.group(1).strip() if m else None
 
-    inv_no = find(r"invoice\s*(?:no|number|#)[:.\s#]*([A-Za-z0-9\-/]+)") or ""
-    dt = find(r"date[:\s]*([0-9]{4}-[0-9]{2}-[0-9]{2})")
-    total = find(r"grand\s*total[^0-9]*" + _NUM) or find(r"total[^0-9]*" + _NUM)
-    tax = find(r"(?:tax|gst|vat)[^0-9]*" + _NUM) or "0"
-    sub = find(r"sub\s*total[^0-9]*" + _NUM)
-    cust = find(r"(?:bill(?:ed)?\s*to|customer)[:\s]*(.+)") or ""
-    supp = find(r"(?:from|supplier)[:\s]*(.+)") or (text.strip().splitlines() or [""])[0]
+    inv_no = find(r"(?:invoice|receipt|order|bill|check|trans(?:action)?|ref(?:erence)?)\s*"
+                  r"(?:no|number|num|#)\.?[:.\s#]*([A-Za-z0-9][A-Za-z0-9\-/]*)") or ""
+    issue = parse_date(text)
+    total = _total(lines)
+    sub = _last_amount(lines, re.compile(r"sub[\s\-]*t(?:o)?t(?:a)?l|subttl", re.I))
+    tax = _last_amount(lines, re.compile(r"\b(?:tax|gst|vat|ppn|pb-?1)\b", re.I),
+                       re.compile(r"incl|inclusive|total\s*tax\s*inc", re.I)) or Decimal("0")
+    cust = find(r"(?:bill(?:ed)?\s*to|customer|sold\s*to)[:\s]+(.+)")
+    supp = find(r"(?:from|supplier)[:\s]+(.+)") or _supplier(lines)
+    t = total if total is not None else Decimal("0")
+    walk_in = not cust                                  # a point-of-sale receipt: no named customer
     try:
-        t = _num(total) if total else Decimal("0")
         return ExtractedInvoice(
-            supplier=Party(name=supp), customer=Party(name=cust), invoice_no=inv_no,
-            issue_date=date.fromisoformat(dt) if dt else date(1970, 1, 1),
-            subtotal=_num(sub) if sub else t - _num(tax), tax=_num(tax), total=t)
+            supplier=Party(name=supp), customer=Party(name=cust or "Walk-in Customer"), invoice_no=inv_no,
+            issue_date=issue or date(1970, 1, 1), due_date=(issue if walk_in and issue else None),
+            line_items=_line_items(lines),
+            subtotal=sub if sub else max(t - tax, Decimal("0")), tax=tax, total=t)
     except (InvalidOperation, ValueError, ValidationError) as e:
         raise ValueError(str(e))
 
