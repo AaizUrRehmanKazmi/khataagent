@@ -17,6 +17,7 @@ from pathlib import Path
 
 from app.extractor import SYSTEMS
 from eval.metrics import load_gold, load_masks, score_system
+from eval.split import assign_split
 
 
 def main():
@@ -28,6 +29,9 @@ def main():
                     help="meta dir from eval.convert_cord: score only the fields each receipt labels")
     ap.add_argument("--fields", nargs="+", default=None,
                     help="score only these fields for every file (e.g. subtotal tax total line_items)")
+    ap.add_argument("--split", choices=["dev", "test"], default=None,
+                    help="only the receipts the fixed split (eval/split.py) puts in dev or test; "
+                         "tune on dev, report on test")
     ap.add_argument("--preds-dir", default=None,
                     help="also write each system's extracted invoices here (<dir>/<system>/<stem>.json) "
                          "for eval.validation_catch")
@@ -38,6 +42,8 @@ def main():
     images = {p.stem: p for p in Path(a.images).iterdir()
               if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}}
     stems = sorted(set(gold) & set(images))
+    if a.split:
+        stems = [s for s in stems if assign_split(s) == a.split]
     if len(stems) < 50:
         print(f"WARNING: only {len(stems)} labelled test invoices; rubric D1 needs >= 50")
 

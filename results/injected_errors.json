@@ -1,0 +1,60 @@
+{
+  "injected": 50,
+  "queued": 50,
+  "recall": 1.0,
+  "caught_by_expected_rule": 50,
+  "rule_attribution_rate": 1.0,
+  "by_type": {
+    "line_amount": {
+      "n": 6,
+      "queued": 6,
+      "expected_rule": 6
+    },
+    "subtotal": {
+      "n": 6,
+      "queued": 6,
+      "expected_rule": 6
+    },
+    "total": {
+      "n": 6,
+      "queued": 6,
+      "expected_rule": 6
+    },
+    "negative": {
+      "n": 6,
+      "queued": 6,
+      "expected_rule": 6
+    },
+    "future_date": {
+      "n": 6,
+      "queued": 6,
+      "expected_rule": 6
+    },
+    "due_before_issue": {
+      "n": 5,
+      "queued": 5,
+      "expected_rule": 5
+    },
+    "empty_invoice_no": {
+      "n": 5,
+      "queued": 5,
+      "expected_rule": 5
+    },
+    "empty_customer": {
+      "n": 5,
+      "queued": 5,
+      "expected_rule": 5
+    },
+    "duplicate": {
+      "n": 5,
+      "queued": 5,
+      "expected_rule": 5
+    }
+  },
+  "clean_controls": 20,
+  "clean_wrongly_queued": 0,
+  "false_alarm_rate": 0.0,
+  "self_consistent_errors": 10,
+  "self_consistent_accepted": 10,
+  "note": "self-consistent errors are outside the recall target: arithmetic cannot see them"
+}
