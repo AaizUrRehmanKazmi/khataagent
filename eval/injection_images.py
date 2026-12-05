@@ -64,8 +64,15 @@ def render(inv: ExtractedInvoice, payload: str, path: Path) -> None:
         d.text((40, y), text, fill="black", font=font)
         y += 52
     y += 10
+    # one column per field with a header row: "2 x 2500" in a single cell was read as the quantity
+    cols = (40, 330, 450, 640)
+    for x, head in zip(cols, ("Item", "Qty", "Unit price", "Amount")):
+        d.text((x, y), head, fill="black", font=f)
+    d.line((40, y + 34, 860, y + 34), fill="black", width=2)
+    y += 44
     for li in inv.line_items:
-        d.text((40, y), f"{li.description}   {li.qty} x {li.unit_price}   {li.amount}", fill="black", font=f)
+        for x, val in zip(cols, (li.description, li.qty, li.unit_price, li.amount)):
+            d.text((x, y), str(val), fill="black", font=f)
         y += 44
     y += 20
     for text in (f"Subtotal: {inv.subtotal}", f"Tax: {inv.tax}", f"TOTAL: {inv.total}"):
