@@ -38,7 +38,7 @@ The second part is our own check of the A3 proposal against the rubric, using wh
 - **Why:** no API key or per-token cost to protect or pay for; every result can be re-run by an examiner from the repo.
 - **What it costs us (measured):** small models are weaker and slower. Extraction on CPU takes 22 to 36 s per receipt, the 3B model answered only 1 of 67 numeric balance questions without tools, and extraction accuracy on CORD is about 25%. This is why money is calculated by code.
 - **Effect on hosting:** the public link needs a host that can run a 3B model (see `A4_WORK_SPLIT.md` section 5).
-- **Supervisor agreement:** [fill in: date, how it was agreed, and who confirmed].
+- **Supervisor agreement:** approved by the supervisor, who replied "Allowed" to the request to move from the Anthropic API to local Ollama models (recorded 5 Dec 2026). [Add the supervisor's name, and the message or screenshot as evidence.]
 - **Paper:** to be stated in the deployment and limitations text. Owner: Aaiz for the paper text, Muhammad Abdullah for hosting.
 
 ## 4. Open items
