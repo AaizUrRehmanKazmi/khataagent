@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Dreper",
+    "tax_id": null
+  },
+  "invoice_no": "17500",
+  "issue_date": "2023-04-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "Choco Devil",
+      "qty": "1",
+      "unit_price": "15909",
+      "amount": "15909"
+    }
+  ],
+  "subtotal": "15909",
+  "tax": "0",
+  "total": "17500",
+  "currency": "PKR"
+}

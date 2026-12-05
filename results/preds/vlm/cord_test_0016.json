@@ -1,0 +1,49 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "UNKNOWN",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "[LG] BLACK SAKURA",
+      "qty": "1",
+      "unit_price": "59091",
+      "amount": "59091"
+    },
+    {
+      "description": "LONGAN",
+      "qty": "1",
+      "unit_price": "0",
+      "amount": "0"
+    },
+    {
+      "description": "ROASTED ALMOND",
+      "qty": "1",
+      "unit_price": "0",
+      "amount": "0"
+    },
+    {
+      "description": "MANGGO",
+      "qty": "1",
+      "unit_price": "0",
+      "amount": "0"
+    },
+    {
+      "description": "MINERAL WATER (bundling) 5k",
+      "qty": "1",
+      "unit_price": "4545",
+      "amount": "4545"
+    }
+  ],
+  "subtotal": "63636",
+  "tax": "6364",
+  "total": "70000",
+  "currency": "IDR"
+}

@@ -1,0 +1,37 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "HPL754DR",
+  "issue_date": "2023-04-15",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "HPL754DR LUNCH BOX 3P SET W/RED BAG & SPONGE",
+      "qty": "8",
+      "unit_price": "243000",
+      "amount": "1944000"
+    },
+    {
+      "description": "HPL500 RICE CASE 7L W/CUP",
+      "qty": "5",
+      "unit_price": "195000",
+      "amount": "975000"
+    },
+    {
+      "description": "HPL754BB LUNCH BOX 3P SET W/BLACK BAG & SPONGE",
+      "qty": "4",
+      "unit_price": "243000",
+      "amount": "972000"
+    }
+  ],
+  "subtotal": "3912000",
+  "tax": "0",
+  "total": "3912000",
+  "currency": "IDR"
+}

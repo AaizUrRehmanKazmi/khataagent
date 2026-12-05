@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "123456",
+  "issue_date": "2023-04-15",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "APPLE CINNAMON PASTRY",
+      "qty": "1",
+      "unit_price": "22000",
+      "amount": "22000"
+    },
+    {
+      "description": "ROYAL CHEESE TART",
+      "qty": "2",
+      "unit_price": "32000",
+      "amount": "32000"
+    }
+  ],
+  "subtotal": "54000",
+  "tax": "0",
+  "total": "54000",
+  "currency": "IDR"
+}

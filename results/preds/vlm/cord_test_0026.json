@@ -1,0 +1,49 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "UNKNOWN",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "Cap Cay",
+      "qty": "1",
+      "unit_price": "65000",
+      "amount": "65000"
+    },
+    {
+      "description": "Nasi Cap Cay Porsi B",
+      "qty": "1",
+      "unit_price": "65000",
+      "amount": "65000"
+    },
+    {
+      "description": "Minuman",
+      "qty": "2",
+      "unit_price": "4000",
+      "amount": "4000"
+    },
+    {
+      "description": "Teh Tawar",
+      "qty": "1",
+      "unit_price": "65000",
+      "amount": "65000"
+    },
+    {
+      "description": "Lain-lain",
+      "qty": "1",
+      "unit_price": "65000",
+      "amount": "65000"
+    }
+  ],
+  "subtotal": "138000",
+  "tax": "0",
+  "total": "138000",
+  "currency": "Rp"
+}

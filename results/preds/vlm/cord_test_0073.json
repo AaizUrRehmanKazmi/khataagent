@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "22.000",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "1001-Choco Bun",
+      "qty": "1",
+      "unit_price": "22000",
+      "amount": "22000"
+    },
+    {
+      "description": "6001-Plastic Bag Small",
+      "qty": "1",
+      "unit_price": "0",
+      "amount": "0"
+    }
+  ],
+  "subtotal": "22000",
+  "tax": "0",
+  "total": "22000",
+  "currency": "PKR"
+}

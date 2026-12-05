@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "123456",
+  "issue_date": "2023-04-15",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "AIR MINERAL",
+      "qty": "1",
+      "unit_price": "818",
+      "amount": "818"
+    }
+  ],
+  "subtotal": "818",
+  "tax": "818",
+  "total": "8999",
+  "currency": "IDR"
+}

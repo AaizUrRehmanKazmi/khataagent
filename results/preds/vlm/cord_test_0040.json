@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "UNKNOWN",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "Snack Lestari, All",
+      "qty": "2",
+      "unit_price": "27000",
+      "amount": "54000"
+    },
+    {
+      "description": "Bakery Aneka Sisir banana, Pizza, yoko, Mar mer, Daging, abon, keju, cokelat, dll",
+      "qty": "2",
+      "unit_price": "7000",
+      "amount": "14000"
+    }
+  ],
+  "subtotal": "68000",
+  "tax": "0",
+  "total": "100000",
+  "currency": "IDR"
+}

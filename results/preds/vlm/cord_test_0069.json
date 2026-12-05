@@ -1,0 +1,37 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "Thar",
+    "tax_id": null
+  },
+  "invoice_no": "UNKNOWN",
+  "issue_date": "2017-02-23",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "[MD] SOFT MORNING ROLL",
+      "qty": "1",
+      "unit_price": "18000",
+      "amount": "18000"
+    },
+    {
+      "description": "REAL HONEY PANCAKE BREAD",
+      "qty": "2",
+      "unit_price": "20000",
+      "amount": "20000"
+    },
+    {
+      "description": "CUSTARD BRIOCHÉ",
+      "qty": "4",
+      "unit_price": "36000",
+      "amount": "36000"
+    }
+  ],
+  "subtotal": "74000",
+  "tax": "0",
+  "total": "74000",
+  "currency": "PKR"
+}

@@ -1,0 +1,37 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "FL-Xmas 30 Off",
+  "issue_date": "2023-04-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "FL Cake - French Vanilla SLC",
+      "qty": "1",
+      "unit_price": "68180",
+      "amount": "68180"
+    },
+    {
+      "description": "FL Cake - Green Tea SLC",
+      "qty": "1",
+      "unit_price": "68180",
+      "amount": "68180"
+    },
+    {
+      "description": "FL Cake - Belgium Choco SLC",
+      "qty": "1",
+      "unit_price": "68180",
+      "amount": "68180"
+    }
+  ],
+  "subtotal": "68180",
+  "tax": "6818",
+  "total": "75000",
+  "currency": "IDR"
+}

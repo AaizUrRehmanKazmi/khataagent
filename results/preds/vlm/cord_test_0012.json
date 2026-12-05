@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "0571-1854",
+  "issue_date": "2023-04-27",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "BLUS WANITA",
+      "qty": "1",
+      "unit_price": "120000",
+      "amount": "120000"
+    },
+    {
+      "description": "SHOPPING BAG",
+      "qty": "1",
+      "unit_price": "880",
+      "amount": "880"
+    }
+  ],
+  "subtotal": "120000",
+  "tax": "0",
+  "total": "120000",
+  "currency": "IDR"
+}

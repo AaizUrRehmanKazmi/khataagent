@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "Auntie Anne's",
+  "issue_date": "2023-04-15",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "STIX ECLAIRS",
+      "qty": "1",
+      "unit_price": "19000",
+      "amount": "19000"
+    },
+    {
+      "description": "ALMOND CREAM CHEESE",
+      "qty": "1",
+      "unit_price": "28000",
+      "amount": "28000"
+    }
+  ],
+  "subtotal": "47000",
+  "tax": "0",
+  "total": "47000",
+  "currency": "PKR"
+}

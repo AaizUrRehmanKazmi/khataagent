@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "201",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "BASO TAHU",
+      "qty": "1",
+      "unit_price": "43181",
+      "amount": "43181"
+    },
+    {
+      "description": "ES JERUK",
+      "qty": "1",
+      "unit_price": "13000",
+      "amount": "13000"
+    }
+  ],
+  "subtotal": "56181",
+  "tax": "5618",
+  "total": "61799",
+  "currency": "IDR"
+}

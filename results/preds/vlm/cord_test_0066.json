@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "UNKNOWN",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "PILLOW DURIA",
+      "qty": "1",
+      "unit_price": "36364",
+      "amount": "36364"
+    },
+    {
+      "description": "PLASTIK 25",
+      "qty": "0",
+      "unit_price": "0",
+      "amount": "0"
+    }
+  ],
+  "subtotal": "36364",
+  "tax": "3636",
+  "total": "40000",
+  "currency": "IDR"
+}

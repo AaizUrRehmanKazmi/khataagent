@@ -1,0 +1,323 @@
+{
+  "vlm": {
+    "n": 77,
+    "schema_valid_rate": 0.935064935064935,
+    "fields_scored": [
+      "subtotal",
+      "tax",
+      "total"
+    ],
+    "field_n": {
+      "subtotal": 49,
+      "tax": 32,
+      "total": 74
+    },
+    "field_accuracy": {
+      "subtotal": 0.6938775510204082,
+      "tax": 0.5625,
+      "total": 0.6081081081081081
+    },
+    "macro_field_accuracy": 0.6258064516129033,
+    "line_item_f1": 0.43381516144674037,
+    "latency_p50_s": 136.8287456035614,
+    "latency_p95_s": 484.2018368244171,
+    "cost_per_invoice_usd": 0.0,
+    "failures": [
+      {
+        "file": "cord_test_0004",
+        "cause": "wrong_total",
+        "pred": "213400.00",
+        "gold": "174600.00"
+      },
+      {
+        "file": "cord_test_0005",
+        "cause": "wrong_subtotal",
+        "pred": "28.18",
+        "gold": "28182.00"
+      },
+      {
+        "file": "cord_test_0005",
+        "cause": "wrong_tax",
+        "pred": "2.82",
+        "gold": "2818.00"
+      },
+      {
+        "file": "cord_test_0005",
+        "cause": "wrong_total",
+        "pred": "31.00",
+        "gold": "31000.00"
+      },
+      {
+        "file": "cord_test_0013",
+        "cause": "wrong_subtotal",
+        "pred": "46.64",
+        "gold": "4663646636.00"
+      },
+      {
+        "file": "cord_test_0013",
+        "cause": "wrong_tax",
+        "pred": "4.66",
+        "gold": "4664.00"
+      },
+      {
+        "file": "cord_test_0013",
+        "cause": "wrong_total",
+        "pred": "51.30",
+        "gold": "51300.00"
+      },
+      {
+        "file": "cord_test_0021",
+        "cause": "wrong_total",
+        "pred": "50.00",
+        "gold": "38000.00"
+      },
+      {
+        "file": "cord_test_0022",
+        "cause": "wrong_total",
+        "pred": "60000.00",
+        "gold": "40000.00"
+      },
+      {
+        "file": "cord_test_0023",
+        "cause": "wrong_total",
+        "pred": "70000.00",
+        "gold": "63000.00"
+      },
+      {
+        "file": "cord_test_0031",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "api: Ollama did not answer within 300 s (model qwen2.5vl:3b)."
+      },
+      {
+        "file": "cord_test_0032",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "api: Ollama did not answer within 300 s (model qwen2.5vl:3b)."
+      },
+      {
+        "file": "cord_test_0033",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "19557.00"
+      },
+      {
+        "file": "cord_test_0034",
+        "cause": "wrong_subtotal",
+        "pred": "85.00",
+        "gold": "85000.00"
+      },
+      {
+        "file": "cord_test_0034",
+        "cause": "wrong_tax",
+        "pred": "8.50",
+        "gold": "8500.00"
+      },
+      {
+        "file": "cord_test_0034",
+        "cause": "wrong_total",
+        "pred": "93.50",
+        "gold": "93500.00"
+      },
+      {
+        "file": "cord_test_0035",
+        "cause": "wrong_total",
+        "pred": "104000.00",
+        "gold": "54000.00"
+      },
+      {
+        "file": "cord_test_0038",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "1 validation error for ExtractedInvoice\nline_items.0.qty\n  Input should be a valid decimal [type=decimal_parsing, input_value='10x', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/decimal_parsing"
+      },
+      {
+        "file": "cord_test_0040",
+        "cause": "wrong_total",
+        "pred": "100000.00",
+        "gold": "68000.00"
+      },
+      {
+        "file": "cord_test_0041",
+        "cause": "wrong_subtotal",
+        "pred": "316017.00",
+        "gold": "31601700.00"
+      },
+      {
+        "file": "cord_test_0041",
+        "cause": "wrong_total",
+        "pred": "365000.00",
+        "gold": "36500000.00"
+      },
+      {
+        "file": "cord_test_0043",
+        "cause": "wrong_subtotal",
+        "pred": "165000.00",
+        "gold": "16500000.00"
+      },
+      {
+        "file": "cord_test_0043",
+        "cause": "wrong_tax",
+        "pred": "15000.00",
+        "gold": "1500000.00"
+      },
+      {
+        "file": "cord_test_0043",
+        "cause": "wrong_total",
+        "pred": "165000.00",
+        "gold": "16500000.00"
+      },
+      {
+        "file": "cord_test_0045",
+        "cause": "wrong_total",
+        "pred": "88.00",
+        "gold": "88000.00"
+      },
+      {
+        "file": "cord_test_0047",
+        "cause": "wrong_total",
+        "pred": "63000.00",
+        "gold": "6300000.00"
+      },
+      {
+        "file": "cord_test_0048",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "2272.00"
+      },
+      {
+        "file": "cord_test_0050",
+        "cause": "wrong_subtotal",
+        "pred": "2750.00",
+        "gold": "17727.00"
+      },
+      {
+        "file": "cord_test_0050",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "1773.00"
+      },
+      {
+        "file": "cord_test_0050",
+        "cause": "wrong_total",
+        "pred": "2750.00",
+        "gold": "19500.00"
+      },
+      {
+        "file": "cord_test_0052",
+        "cause": "wrong_subtotal",
+        "pred": "40.00",
+        "gold": "40000.00"
+      },
+      {
+        "file": "cord_test_0052",
+        "cause": "wrong_total",
+        "pred": "40.00",
+        "gold": "40000.00"
+      },
+      {
+        "file": "cord_test_0053",
+        "cause": "wrong_tax",
+        "pred": "5350.00",
+        "gold": "11235.00"
+      },
+      {
+        "file": "cord_test_0056",
+        "cause": "wrong_subtotal",
+        "pred": "818.00",
+        "gold": "8181.00"
+      },
+      {
+        "file": "cord_test_0060",
+        "cause": "wrong_subtotal",
+        "pred": "26.25",
+        "gold": "26250.00"
+      },
+      {
+        "file": "cord_test_0060",
+        "cause": "wrong_total",
+        "pred": "26.25",
+        "gold": "26250.00"
+      },
+      {
+        "file": "cord_test_0062",
+        "cause": "wrong_total",
+        "pred": "50.00",
+        "gold": "48000.00"
+      },
+      {
+        "file": "cord_test_0063",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "2 validation errors for ExtractedInvoice\nline_items.0.qty\n  Input should be a valid decimal [type=decimal_parsing, input_value='x1', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/decimal_parsing\nline_items.1.qty\n  Input should be a valid decimal [type=decimal_parsing, input_value='x2', input_type=str]\n    For further information visit https://errors.pydantic."
+      },
+      {
+        "file": "cord_test_0064",
+        "cause": "wrong_total",
+        "pred": "34000.00",
+        "gold": "16000.00"
+      },
+      {
+        "file": "cord_test_0067",
+        "cause": "wrong_total",
+        "pred": "9500.00",
+        "gold": "950000.00"
+      },
+      {
+        "file": "cord_test_0068",
+        "cause": "wrong_total",
+        "pred": "50000.00",
+        "gold": "20000.00"
+      },
+      {
+        "file": "cord_test_0072",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "1591.00"
+      },
+      {
+        "file": "cord_test_0074",
+        "cause": "schema_invalid_or_api_error",
+        "detail": "4 validation errors for ExtractedInvoice\nline_items.5.unit_price\n  Input should be a valid decimal [type=decimal_parsing, input_value='----', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/decimal_parsing\nline_items.5.amount\n  Input should be a valid decimal [type=decimal_parsing, input_value='----', input_type=str]\n    For further information visit https://er"
+      },
+      {
+        "file": "cord_test_0078",
+        "cause": "wrong_total",
+        "pred": "30.00",
+        "gold": "30000.00"
+      },
+      {
+        "file": "cord_test_0080",
+        "cause": "wrong_subtotal",
+        "pred": "25.00",
+        "gold": "25000.00"
+      },
+      {
+        "file": "cord_test_0080",
+        "cause": "wrong_total",
+        "pred": "25.00",
+        "gold": "25000.00"
+      },
+      {
+        "file": "cord_test_0090",
+        "cause": "wrong_tax",
+        "pred": "0.00",
+        "gold": "2681.00"
+      },
+      {
+        "file": "cord_test_0091",
+        "cause": "wrong_total",
+        "pred": "70000.00",
+        "gold": "21000.00"
+      },
+      {
+        "file": "cord_test_0097",
+        "cause": "wrong_total",
+        "pred": "55.00",
+        "gold": "55000.00"
+      },
+      {
+        "file": "cord_test_0099",
+        "cause": "wrong_tax",
+        "pred": "6818.00",
+        "gold": "68180.00"
+      }
+    ]
+  }
+}

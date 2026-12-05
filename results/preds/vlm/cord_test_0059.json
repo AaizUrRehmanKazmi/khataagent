@@ -1,0 +1,73 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "UNKNOWN",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "2 Tahu Isi",
+      "qty": "2",
+      "unit_price": "78000",
+      "amount": "156000"
+    },
+    {
+      "description": "5 Tea",
+      "qty": "5",
+      "unit_price": "30000",
+      "amount": "150000"
+    },
+    {
+      "description": "1 Kepiting 7-8.4ons - Chilly",
+      "qty": "1",
+      "unit_price": "297490",
+      "amount": "297490"
+    },
+    {
+      "description": "1 Udang Telur Asin - Regular",
+      "qty": "1",
+      "unit_price": "47500",
+      "amount": "47500"
+    },
+    {
+      "description": "1 Kailan 2 Rasa",
+      "qty": "1",
+      "unit_price": "45000",
+      "amount": "45000"
+    },
+    {
+      "description": "1 Mantau - 2 pcs",
+      "qty": "1",
+      "unit_price": "25000",
+      "amount": "25000"
+    },
+    {
+      "description": "2 Sweet Tea",
+      "qty": "2",
+      "unit_price": "16000",
+      "amount": "32000"
+    },
+    {
+      "description": "7 Nasi Putih",
+      "qty": "7",
+      "unit_price": "42000",
+      "amount": "294000"
+    },
+    {
+      "description": "1 Mantau - 3 pcs",
+      "qty": "1",
+      "unit_price": "37500",
+      "amount": "37500"
+    }
+  ],
+  "subtotal": "618490",
+  "tax": "61849",
+  "total": "680500",
+  "currency": "IDR"
+}
