@@ -38,6 +38,8 @@ A shop owner who sells on credit needs three things: record each invoice correct
 \section{Safety and Limitations}
 Three limits matter most. First, the extraction models are small, run on CPU, and take 22 to 36 seconds per receipt; their accuracy on CORD (Indonesian receipts, not our target invoices) is low, and Tesseract is the main cause. Second, arithmetic checks cannot see an error that is self-consistent: ten invoices with a wrong price and recomputed totals were all accepted. Third, the check that the total appears in the OCR text is measured offline and is not yet part of ingestion. The vision-model row of Table~\ref{tab:ext} is still to be measured. The numbers come from 77 receipts, so differences of a few points are within noise.
 
+\textbf{Change from the proposal.} The proposal planned hosted Claude models through the Anthropic API. We replaced them with local models served by Ollama (\texttt{qwen2.5:3b} for chat, reminders and OCR text, \texttt{qwen2.5vl:3b} for images), so that no API key or per-token cost is needed and every result can be re-run from the repository. The cost is quality and speed: small models are weaker, and the public deployment must be able to run a 3B model. Several results above, such as the tool-less balance answers and the extraction accuracy, follow from this choice, and they are the reason money is computed by code.
+
 \section{Conclusion}
 KhataAgent keeps the model on reading and wording, and uses code for money. The evaluation supports the split, and also shows what it does not cover. The next steps are the vision-model run, the OCR text check in ingestion, and test with real Pakistani invoices from the owner.
 
