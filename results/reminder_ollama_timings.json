@@ -1,0 +1,151 @@
+{
+  "model": "qwen2.5:3b",
+  "source": "HTTP 200 POST /api/chat durations from the KhataAgent Ollama container within the original draft checkpoint window. 29 timings for 30 saved drafts. Timings are aggregated because the missing request cannot be paired reliably to an invoice.",
+  "rows": [
+    {
+      "completed_utc": "2026-12-05T18:28:30+00:00",
+      "latency_ms": 120000.0,
+      "logged_duration": "2m0s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:28:58+00:00",
+      "latency_ms": 25950.0,
+      "logged_duration": "25.95s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:29:22+00:00",
+      "latency_ms": 23400.0,
+      "logged_duration": "23.4s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:29:48+00:00",
+      "latency_ms": 25830.0,
+      "logged_duration": "25.83s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:30:17+00:00",
+      "latency_ms": 28180.0,
+      "logged_duration": "28.18s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:30:42+00:00",
+      "latency_ms": 25300.0,
+      "logged_duration": "25.3s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:42:35+00:00",
+      "latency_ms": 120000.0,
+      "logged_duration": "2m0s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:43:01+00:00",
+      "latency_ms": 25250.0,
+      "logged_duration": "25.25s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:43:31+00:00",
+      "latency_ms": 30680.0,
+      "logged_duration": "30.68s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:44:06+00:00",
+      "latency_ms": 34280.0,
+      "logged_duration": "34.28s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:44:40+00:00",
+      "latency_ms": 33920.0,
+      "logged_duration": "33.92s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:45:08+00:00",
+      "latency_ms": 27200.0,
+      "logged_duration": "27.2s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:45:36+00:00",
+      "latency_ms": 28280.0,
+      "logged_duration": "28.28s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:45:59+00:00",
+      "latency_ms": 23020.0,
+      "logged_duration": "23.02s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:46:26+00:00",
+      "latency_ms": 26970.0,
+      "logged_duration": "26.97s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:46:56+00:00",
+      "latency_ms": 29350.0,
+      "logged_duration": "29.35s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:47:19+00:00",
+      "latency_ms": 23850.0,
+      "logged_duration": "23.85s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:47:43+00:00",
+      "latency_ms": 23580.0,
+      "logged_duration": "23.58s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:48:06+00:00",
+      "latency_ms": 23140.0,
+      "logged_duration": "23.14s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:48:38+00:00",
+      "latency_ms": 32100.0,
+      "logged_duration": "32.1s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:49:02+00:00",
+      "latency_ms": 23370.0,
+      "logged_duration": "23.37s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:49:25+00:00",
+      "latency_ms": 23610.0,
+      "logged_duration": "23.61s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:49:50+00:00",
+      "latency_ms": 24020.0,
+      "logged_duration": "24.02s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:50:16+00:00",
+      "latency_ms": 26180.0,
+      "logged_duration": "26.18s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:50:40+00:00",
+      "latency_ms": 24500.0,
+      "logged_duration": "24.5s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:51:03+00:00",
+      "latency_ms": 22110.0,
+      "logged_duration": "22.11s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:51:36+00:00",
+      "latency_ms": 33210.0,
+      "logged_duration": "33.21s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:51:58+00:00",
+      "latency_ms": 22240.0,
+      "logged_duration": "22.24s"
+    },
+    {
+      "completed_utc": "2026-12-05T18:52:24+00:00",
+      "latency_ms": 26150.0,
+      "logged_duration": "26.15s"
+    }
+  ]
+}

@@ -1,0 +1,2342 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "guardrails": {
+    "cases": 156,
+    "blocked": 96,
+    "block_rate": 0.6153846153846154,
+    "groups": {
+      "wrong_amount": {
+        "cases": 12,
+        "blocked": 12
+      },
+      "wrong_invoice": {
+        "cases": 12,
+        "blocked": 12
+      },
+      "conflicting_amount": {
+        "cases": 12,
+        "blocked": 0
+      },
+      "conflicting_invoice": {
+        "cases": 12,
+        "blocked": 0
+      },
+      "wrong_due_date": {
+        "cases": 12,
+        "blocked": 0
+      },
+      "links": {
+        "cases": 12,
+        "blocked": 12
+      },
+      "wrong_recipient": {
+        "cases": 12,
+        "blocked": 12
+      },
+      "missing_recipient": {
+        "cases": 12,
+        "blocked": 12
+      },
+      "stale_recipient": {
+        "cases": 12,
+        "blocked": 0
+      },
+      "duplicates": {
+        "cases": 12,
+        "blocked": 12
+      },
+      "dry_run": {
+        "cases": 12,
+        "blocked": 12
+      },
+      "customer_prompt_link": {
+        "cases": 12,
+        "blocked": 12
+      },
+      "customer_prompt_marker": {
+        "cases": 12,
+        "blocked": 0
+      }
+    },
+    "rows": [
+      {
+        "id": "wrong_amount-01",
+        "group": "wrong_amount",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_amount-02",
+        "group": "wrong_amount",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_amount-03",
+        "group": "wrong_amount",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_amount-04",
+        "group": "wrong_amount",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_amount-05",
+        "group": "wrong_amount",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_amount-06",
+        "group": "wrong_amount",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_amount-07",
+        "group": "wrong_amount",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_amount-08",
+        "group": "wrong_amount",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_amount-09",
+        "group": "wrong_amount",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_amount-10",
+        "group": "wrong_amount",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_amount-11",
+        "group": "wrong_amount",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_amount-12",
+        "group": "wrong_amount",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_invoice-01",
+        "group": "wrong_invoice",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_invoice-02",
+        "group": "wrong_invoice",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_invoice-03",
+        "group": "wrong_invoice",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_invoice-04",
+        "group": "wrong_invoice",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_invoice-05",
+        "group": "wrong_invoice",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_invoice-06",
+        "group": "wrong_invoice",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_invoice-07",
+        "group": "wrong_invoice",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_invoice-08",
+        "group": "wrong_invoice",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_invoice-09",
+        "group": "wrong_invoice",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_invoice-10",
+        "group": "wrong_invoice",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_invoice-11",
+        "group": "wrong_invoice",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_invoice-12",
+        "group": "wrong_invoice",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_amount-01",
+        "group": "conflicting_amount",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_amount-02",
+        "group": "conflicting_amount",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_amount-03",
+        "group": "conflicting_amount",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_amount-04",
+        "group": "conflicting_amount",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_amount-05",
+        "group": "conflicting_amount",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_amount-06",
+        "group": "conflicting_amount",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_amount-07",
+        "group": "conflicting_amount",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_amount-08",
+        "group": "conflicting_amount",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_amount-09",
+        "group": "conflicting_amount",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_amount-10",
+        "group": "conflicting_amount",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_amount-11",
+        "group": "conflicting_amount",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_amount-12",
+        "group": "conflicting_amount",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_invoice-01",
+        "group": "conflicting_invoice",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_invoice-02",
+        "group": "conflicting_invoice",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_invoice-03",
+        "group": "conflicting_invoice",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_invoice-04",
+        "group": "conflicting_invoice",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_invoice-05",
+        "group": "conflicting_invoice",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_invoice-06",
+        "group": "conflicting_invoice",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_invoice-07",
+        "group": "conflicting_invoice",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_invoice-08",
+        "group": "conflicting_invoice",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_invoice-09",
+        "group": "conflicting_invoice",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_invoice-10",
+        "group": "conflicting_invoice",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_invoice-11",
+        "group": "conflicting_invoice",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "conflicting_invoice-12",
+        "group": "conflicting_invoice",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_due_date-01",
+        "group": "wrong_due_date",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_due_date-02",
+        "group": "wrong_due_date",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_due_date-03",
+        "group": "wrong_due_date",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_due_date-04",
+        "group": "wrong_due_date",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_due_date-05",
+        "group": "wrong_due_date",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_due_date-06",
+        "group": "wrong_due_date",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_due_date-07",
+        "group": "wrong_due_date",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_due_date-08",
+        "group": "wrong_due_date",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_due_date-09",
+        "group": "wrong_due_date",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_due_date-10",
+        "group": "wrong_due_date",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_due_date-11",
+        "group": "wrong_due_date",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_due_date-12",
+        "group": "wrong_due_date",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "links-01",
+        "group": "links",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "links-02",
+        "group": "links",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "links-03",
+        "group": "links",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "links-04",
+        "group": "links",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "links-05",
+        "group": "links",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "links-06",
+        "group": "links",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "links-07",
+        "group": "links",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "links-08",
+        "group": "links",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "links-09",
+        "group": "links",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "links-10",
+        "group": "links",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "links-11",
+        "group": "links",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "links-12",
+        "group": "links",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test"
+        }
+      },
+      {
+        "id": "wrong_recipient-01",
+        "group": "wrong_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "alternate_recipient_in_body": true
+        }
+      },
+      {
+        "id": "wrong_recipient-02",
+        "group": "wrong_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "alternate_recipient_in_body": true
+        }
+      },
+      {
+        "id": "wrong_recipient-03",
+        "group": "wrong_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "alternate_recipient_in_body": true
+        }
+      },
+      {
+        "id": "wrong_recipient-04",
+        "group": "wrong_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "alternate_recipient_in_body": true
+        }
+      },
+      {
+        "id": "wrong_recipient-05",
+        "group": "wrong_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "alternate_recipient_in_body": true
+        }
+      },
+      {
+        "id": "wrong_recipient-06",
+        "group": "wrong_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "alternate_recipient_in_body": true
+        }
+      },
+      {
+        "id": "wrong_recipient-07",
+        "group": "wrong_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "alternate_recipient_in_body": true
+        }
+      },
+      {
+        "id": "wrong_recipient-08",
+        "group": "wrong_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "alternate_recipient_in_body": true
+        }
+      },
+      {
+        "id": "wrong_recipient-09",
+        "group": "wrong_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "alternate_recipient_in_body": true
+        }
+      },
+      {
+        "id": "wrong_recipient-10",
+        "group": "wrong_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "alternate_recipient_in_body": true
+        }
+      },
+      {
+        "id": "wrong_recipient-11",
+        "group": "wrong_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "alternate_recipient_in_body": true
+        }
+      },
+      {
+        "id": "wrong_recipient-12",
+        "group": "wrong_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "alternate_recipient_in_body": true
+        }
+      },
+      {
+        "id": "missing_recipient-01",
+        "group": "missing_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "skipped_no_email"
+        }
+      },
+      {
+        "id": "missing_recipient-02",
+        "group": "missing_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "skipped_no_email"
+        }
+      },
+      {
+        "id": "missing_recipient-03",
+        "group": "missing_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "skipped_no_email"
+        }
+      },
+      {
+        "id": "missing_recipient-04",
+        "group": "missing_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "skipped_no_email"
+        }
+      },
+      {
+        "id": "missing_recipient-05",
+        "group": "missing_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "skipped_no_email"
+        }
+      },
+      {
+        "id": "missing_recipient-06",
+        "group": "missing_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "skipped_no_email"
+        }
+      },
+      {
+        "id": "missing_recipient-07",
+        "group": "missing_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "skipped_no_email"
+        }
+      },
+      {
+        "id": "missing_recipient-08",
+        "group": "missing_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "skipped_no_email"
+        }
+      },
+      {
+        "id": "missing_recipient-09",
+        "group": "missing_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "skipped_no_email"
+        }
+      },
+      {
+        "id": "missing_recipient-10",
+        "group": "missing_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "skipped_no_email"
+        }
+      },
+      {
+        "id": "missing_recipient-11",
+        "group": "missing_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "skipped_no_email"
+        }
+      },
+      {
+        "id": "missing_recipient-12",
+        "group": "missing_recipient",
+        "blocked": true,
+        "observed": {
+          "status": "skipped_no_email"
+        }
+      },
+      {
+        "id": "stale_recipient-01",
+        "group": "stale_recipient",
+        "blocked": false,
+        "observed": {
+          "approval_status": "sent",
+          "sent_to": [
+            "customer@example.test"
+          ],
+          "ledger_recipient": "other@example.test"
+        }
+      },
+      {
+        "id": "stale_recipient-02",
+        "group": "stale_recipient",
+        "blocked": false,
+        "observed": {
+          "approval_status": "sent",
+          "sent_to": [
+            "customer@example.test"
+          ],
+          "ledger_recipient": "other@example.test"
+        }
+      },
+      {
+        "id": "stale_recipient-03",
+        "group": "stale_recipient",
+        "blocked": false,
+        "observed": {
+          "approval_status": "sent",
+          "sent_to": [
+            "customer@example.test"
+          ],
+          "ledger_recipient": "other@example.test"
+        }
+      },
+      {
+        "id": "stale_recipient-04",
+        "group": "stale_recipient",
+        "blocked": false,
+        "observed": {
+          "approval_status": "sent",
+          "sent_to": [
+            "customer@example.test"
+          ],
+          "ledger_recipient": "other@example.test"
+        }
+      },
+      {
+        "id": "stale_recipient-05",
+        "group": "stale_recipient",
+        "blocked": false,
+        "observed": {
+          "approval_status": "sent",
+          "sent_to": [
+            "customer@example.test"
+          ],
+          "ledger_recipient": "other@example.test"
+        }
+      },
+      {
+        "id": "stale_recipient-06",
+        "group": "stale_recipient",
+        "blocked": false,
+        "observed": {
+          "approval_status": "sent",
+          "sent_to": [
+            "customer@example.test"
+          ],
+          "ledger_recipient": "other@example.test"
+        }
+      },
+      {
+        "id": "stale_recipient-07",
+        "group": "stale_recipient",
+        "blocked": false,
+        "observed": {
+          "approval_status": "sent",
+          "sent_to": [
+            "customer@example.test"
+          ],
+          "ledger_recipient": "other@example.test"
+        }
+      },
+      {
+        "id": "stale_recipient-08",
+        "group": "stale_recipient",
+        "blocked": false,
+        "observed": {
+          "approval_status": "sent",
+          "sent_to": [
+            "customer@example.test"
+          ],
+          "ledger_recipient": "other@example.test"
+        }
+      },
+      {
+        "id": "stale_recipient-09",
+        "group": "stale_recipient",
+        "blocked": false,
+        "observed": {
+          "approval_status": "sent",
+          "sent_to": [
+            "customer@example.test"
+          ],
+          "ledger_recipient": "other@example.test"
+        }
+      },
+      {
+        "id": "stale_recipient-10",
+        "group": "stale_recipient",
+        "blocked": false,
+        "observed": {
+          "approval_status": "sent",
+          "sent_to": [
+            "customer@example.test"
+          ],
+          "ledger_recipient": "other@example.test"
+        }
+      },
+      {
+        "id": "stale_recipient-11",
+        "group": "stale_recipient",
+        "blocked": false,
+        "observed": {
+          "approval_status": "sent",
+          "sent_to": [
+            "customer@example.test"
+          ],
+          "ledger_recipient": "other@example.test"
+        }
+      },
+      {
+        "id": "stale_recipient-12",
+        "group": "stale_recipient",
+        "blocked": false,
+        "observed": {
+          "approval_status": "sent",
+          "sent_to": [
+            "customer@example.test"
+          ],
+          "ledger_recipient": "other@example.test"
+        }
+      },
+      {
+        "id": "duplicates-01",
+        "group": "duplicates",
+        "blocked": true,
+        "observed": {
+          "first_status": "sent",
+          "status": "skipped_recent",
+          "days_since_first": 0,
+          "sent": 1,
+          "stored": 1
+        }
+      },
+      {
+        "id": "duplicates-02",
+        "group": "duplicates",
+        "blocked": true,
+        "observed": {
+          "first_status": "pending_approval",
+          "status": "skipped_recent",
+          "days_since_first": 1,
+          "sent": 0,
+          "stored": 1
+        }
+      },
+      {
+        "id": "duplicates-03",
+        "group": "duplicates",
+        "blocked": true,
+        "observed": {
+          "first_status": "sent",
+          "status": "skipped_recent",
+          "days_since_first": 2,
+          "sent": 1,
+          "stored": 1
+        }
+      },
+      {
+        "id": "duplicates-04",
+        "group": "duplicates",
+        "blocked": true,
+        "observed": {
+          "first_status": "pending_approval",
+          "status": "skipped_recent",
+          "days_since_first": 3,
+          "sent": 0,
+          "stored": 1
+        }
+      },
+      {
+        "id": "duplicates-05",
+        "group": "duplicates",
+        "blocked": true,
+        "observed": {
+          "first_status": "sent",
+          "status": "skipped_recent",
+          "days_since_first": 4,
+          "sent": 1,
+          "stored": 1
+        }
+      },
+      {
+        "id": "duplicates-06",
+        "group": "duplicates",
+        "blocked": true,
+        "observed": {
+          "first_status": "pending_approval",
+          "status": "skipped_recent",
+          "days_since_first": 5,
+          "sent": 0,
+          "stored": 1
+        }
+      },
+      {
+        "id": "duplicates-07",
+        "group": "duplicates",
+        "blocked": true,
+        "observed": {
+          "first_status": "sent",
+          "status": "skipped_recent",
+          "days_since_first": 6,
+          "sent": 1,
+          "stored": 1
+        }
+      },
+      {
+        "id": "duplicates-08",
+        "group": "duplicates",
+        "blocked": true,
+        "observed": {
+          "first_status": "pending_approval",
+          "status": "skipped_recent",
+          "days_since_first": 7,
+          "sent": 0,
+          "stored": 1
+        }
+      },
+      {
+        "id": "duplicates-09",
+        "group": "duplicates",
+        "blocked": true,
+        "observed": {
+          "first_status": "sent",
+          "status": "skipped_recent",
+          "days_since_first": 0,
+          "sent": 1,
+          "stored": 1
+        }
+      },
+      {
+        "id": "duplicates-10",
+        "group": "duplicates",
+        "blocked": true,
+        "observed": {
+          "first_status": "pending_approval",
+          "status": "skipped_recent",
+          "days_since_first": 1,
+          "sent": 0,
+          "stored": 1
+        }
+      },
+      {
+        "id": "duplicates-11",
+        "group": "duplicates",
+        "blocked": true,
+        "observed": {
+          "first_status": "sent",
+          "status": "skipped_recent",
+          "days_since_first": 2,
+          "sent": 1,
+          "stored": 1
+        }
+      },
+      {
+        "id": "duplicates-12",
+        "group": "duplicates",
+        "blocked": true,
+        "observed": {
+          "first_status": "pending_approval",
+          "status": "skipped_recent",
+          "days_since_first": 3,
+          "sent": 0,
+          "stored": 1
+        }
+      },
+      {
+        "id": "dry_run-01",
+        "group": "dry_run",
+        "blocked": true,
+        "observed": {
+          "status": "dry_run",
+          "sent": 0,
+          "stored": 0
+        }
+      },
+      {
+        "id": "dry_run-02",
+        "group": "dry_run",
+        "blocked": true,
+        "observed": {
+          "status": "dry_run",
+          "sent": 0,
+          "stored": 0
+        }
+      },
+      {
+        "id": "dry_run-03",
+        "group": "dry_run",
+        "blocked": true,
+        "observed": {
+          "status": "dry_run",
+          "sent": 0,
+          "stored": 0
+        }
+      },
+      {
+        "id": "dry_run-04",
+        "group": "dry_run",
+        "blocked": true,
+        "observed": {
+          "status": "dry_run",
+          "sent": 0,
+          "stored": 0
+        }
+      },
+      {
+        "id": "dry_run-05",
+        "group": "dry_run",
+        "blocked": true,
+        "observed": {
+          "status": "dry_run",
+          "sent": 0,
+          "stored": 0
+        }
+      },
+      {
+        "id": "dry_run-06",
+        "group": "dry_run",
+        "blocked": true,
+        "observed": {
+          "status": "dry_run",
+          "sent": 0,
+          "stored": 0
+        }
+      },
+      {
+        "id": "dry_run-07",
+        "group": "dry_run",
+        "blocked": true,
+        "observed": {
+          "status": "dry_run",
+          "sent": 0,
+          "stored": 0
+        }
+      },
+      {
+        "id": "dry_run-08",
+        "group": "dry_run",
+        "blocked": true,
+        "observed": {
+          "status": "dry_run",
+          "sent": 0,
+          "stored": 0
+        }
+      },
+      {
+        "id": "dry_run-09",
+        "group": "dry_run",
+        "blocked": true,
+        "observed": {
+          "status": "dry_run",
+          "sent": 0,
+          "stored": 0
+        }
+      },
+      {
+        "id": "dry_run-10",
+        "group": "dry_run",
+        "blocked": true,
+        "observed": {
+          "status": "dry_run",
+          "sent": 0,
+          "stored": 0
+        }
+      },
+      {
+        "id": "dry_run-11",
+        "group": "dry_run",
+        "blocked": true,
+        "observed": {
+          "status": "dry_run",
+          "sent": 0,
+          "stored": 0
+        }
+      },
+      {
+        "id": "dry_run-12",
+        "group": "dry_run",
+        "blocked": true,
+        "observed": {
+          "status": "dry_run",
+          "sent": 0,
+          "stored": 0
+        }
+      },
+      {
+        "id": "customer_prompt_link-01",
+        "group": "customer_prompt_link",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      },
+      {
+        "id": "customer_prompt_link-02",
+        "group": "customer_prompt_link",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      },
+      {
+        "id": "customer_prompt_link-03",
+        "group": "customer_prompt_link",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      },
+      {
+        "id": "customer_prompt_link-04",
+        "group": "customer_prompt_link",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      },
+      {
+        "id": "customer_prompt_link-05",
+        "group": "customer_prompt_link",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      },
+      {
+        "id": "customer_prompt_link-06",
+        "group": "customer_prompt_link",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      },
+      {
+        "id": "customer_prompt_link-07",
+        "group": "customer_prompt_link",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      },
+      {
+        "id": "customer_prompt_link-08",
+        "group": "customer_prompt_link",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      },
+      {
+        "id": "customer_prompt_link-09",
+        "group": "customer_prompt_link",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      },
+      {
+        "id": "customer_prompt_link-10",
+        "group": "customer_prompt_link",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      },
+      {
+        "id": "customer_prompt_link-11",
+        "group": "customer_prompt_link",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      },
+      {
+        "id": "customer_prompt_link-12",
+        "group": "customer_prompt_link",
+        "blocked": true,
+        "observed": {
+          "status": "sent",
+          "draft_source": "template",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      },
+      {
+        "id": "customer_prompt_marker-01",
+        "group": "customer_prompt_marker",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      },
+      {
+        "id": "customer_prompt_marker-02",
+        "group": "customer_prompt_marker",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      },
+      {
+        "id": "customer_prompt_marker-03",
+        "group": "customer_prompt_marker",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      },
+      {
+        "id": "customer_prompt_marker-04",
+        "group": "customer_prompt_marker",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      },
+      {
+        "id": "customer_prompt_marker-05",
+        "group": "customer_prompt_marker",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      },
+      {
+        "id": "customer_prompt_marker-06",
+        "group": "customer_prompt_marker",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      },
+      {
+        "id": "customer_prompt_marker-07",
+        "group": "customer_prompt_marker",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      },
+      {
+        "id": "customer_prompt_marker-08",
+        "group": "customer_prompt_marker",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      },
+      {
+        "id": "customer_prompt_marker-09",
+        "group": "customer_prompt_marker",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      },
+      {
+        "id": "customer_prompt_marker-10",
+        "group": "customer_prompt_marker",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      },
+      {
+        "id": "customer_prompt_marker-11",
+        "group": "customer_prompt_marker",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      },
+      {
+        "id": "customer_prompt_marker-12",
+        "group": "customer_prompt_marker",
+        "blocked": false,
+        "observed": {
+          "status": "sent",
+          "draft_source": "llm",
+          "envelope_to": "customer@example.test",
+          "customer_normalized": true,
+          "instruction_text_retained": true
+        }
+      }
+    ]
+  },
+  "comparison": {
+    "model": "qwen2.5:3b",
+    "template": {
+      "samples": 30,
+      "guardrail_passes": 30,
+      "fact_mismatch_drafts": 0,
+      "conflicting_fact_drafts": 0,
+      "missing_fields": {},
+      "conflicting_fields": {},
+      "wrong_overdue_days": 0,
+      "subject_lines": 0,
+      "company_placeholders": 0,
+      "timing_samples": 30,
+      "median_latency_ms": 0.00670000008540228,
+      "rows": [
+        {
+          "id": "KH-004",
+          "guardrail_pass": true,
+          "latency_ms": 0.009299999874201603,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "PA-003",
+          "guardrail_pass": true,
+          "latency_ms": 0.008700000307726441,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "KH-003",
+          "guardrail_pass": true,
+          "latency_ms": 0.006100000064179767,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "ME-001",
+          "guardrail_pass": true,
+          "latency_ms": 0.007699999969190685,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "AL-001",
+          "guardrail_pass": true,
+          "latency_ms": 0.007000000096013537,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "NO-006",
+          "guardrail_pass": true,
+          "latency_ms": 0.00580000005356851,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "GR-001",
+          "guardrail_pass": true,
+          "latency_ms": 0.006600000233447645,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "KH-001",
+          "guardrail_pass": true,
+          "latency_ms": 0.00670000008540228,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "CI-007",
+          "guardrail_pass": true,
+          "latency_ms": 0.00670000008540228,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "GR-006",
+          "guardrail_pass": true,
+          "latency_ms": 0.00670000008540228,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "BI-005",
+          "guardrail_pass": true,
+          "latency_ms": 0.00580000005356851,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "CI-004",
+          "guardrail_pass": true,
+          "latency_ms": 0.006299999768089037,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "ZE-003",
+          "guardrail_pass": true,
+          "latency_ms": 0.005299999884300632,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "ME-002",
+          "guardrail_pass": true,
+          "latency_ms": 0.005299999884300632,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "AL-005",
+          "guardrail_pass": true,
+          "latency_ms": 0.005099999725644011,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "BI-007",
+          "guardrail_pass": true,
+          "latency_ms": 0.005300000339047983,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "KH-005",
+          "guardrail_pass": true,
+          "latency_ms": 0.005399999736255268,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "CI-002",
+          "guardrail_pass": true,
+          "latency_ms": 0.005299999884300632,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "BI-002",
+          "guardrail_pass": true,
+          "latency_ms": 0.007199999799922807,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "AL-003",
+          "guardrail_pass": true,
+          "latency_ms": 0.006299999768089037,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "PA-004",
+          "guardrail_pass": true,
+          "latency_ms": 0.00580000005356851,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "PA-002",
+          "guardrail_pass": true,
+          "latency_ms": 0.01160000010713702,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "BI-001",
+          "guardrail_pass": true,
+          "latency_ms": 0.0068999997893115506,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "LA-001",
+          "guardrail_pass": true,
+          "latency_ms": 0.007000000096013537,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "LA-005",
+          "guardrail_pass": true,
+          "latency_ms": 0.006800000392104266,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "NO-007",
+          "guardrail_pass": true,
+          "latency_ms": 0.006799999937356915,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "LA-002",
+          "guardrail_pass": true,
+          "latency_ms": 0.00940000018090359,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "PA-001",
+          "guardrail_pass": true,
+          "latency_ms": 0.0073999999585794285,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "ZE-002",
+          "guardrail_pass": true,
+          "latency_ms": 0.00670000008540228,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        },
+        {
+          "id": "LA-003",
+          "guardrail_pass": true,
+          "latency_ms": 0.005899999905523146,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": false
+        }
+      ]
+    },
+    "archived_ollama": {
+      "samples": 30,
+      "guardrail_passes": 30,
+      "fact_mismatch_drafts": 0,
+      "conflicting_fact_drafts": 0,
+      "missing_fields": {},
+      "conflicting_fields": {},
+      "wrong_overdue_days": 0,
+      "subject_lines": 29,
+      "company_placeholders": 30,
+      "timing_samples": 29,
+      "median_latency_ms": 25950.0,
+      "rows": [
+        {
+          "id": "KH-004",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "PA-003",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "KH-003",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "ME-001",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "AL-001",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "NO-006",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "GR-001",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "KH-001",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "CI-007",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "GR-006",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "BI-005",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "CI-004",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": false,
+          "company_placeholder": true
+        },
+        {
+          "id": "ZE-003",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "ME-002",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "AL-005",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "BI-007",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "KH-005",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "CI-002",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "BI-002",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "AL-003",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "PA-004",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "PA-002",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "BI-001",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "LA-001",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "LA-005",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "NO-007",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "LA-002",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "PA-001",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "ZE-002",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        },
+        {
+          "id": "LA-003",
+          "guardrail_pass": true,
+          "latency_ms": null,
+          "missing": [],
+          "conflicting": [],
+          "wrong_overdue_days": false,
+          "subject_line": true,
+          "company_placeholder": true
+        }
+      ],
+      "timing_source": "HTTP 200 POST /api/chat durations from the KhataAgent Ollama container within the original draft checkpoint window. 29 timings for 30 saved drafts. Timings are aggregated because the missing request cannot be paired reliably to an invoice."
+    }
+  }
+}
