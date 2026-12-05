@@ -1,0 +1,53 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds,calc}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+\title{KhataAgent: Invoice Capture and Payment Reminders for Small Retailers, with AI that Reads and Code that Counts\\[3pt]
+\normalsize AI-4009 Generative AI, Demo Paper}
+\author{
+\IEEEauthorblockN{Aaiz Ur Rehman Kazmi}
+\IEEEauthorblockA{\textit{FAST-NUCES}\\Roll No: 23I-0589, Section D}
+\and
+\IEEEauthorblockN{Abdullah Rasheed}
+\IEEEauthorblockA{\textit{FAST-NUCES}\\Roll No: [ROLL-NO-2]}
+\and
+\IEEEauthorblockN{Muhammad Abdullah}
+\IEEEauthorblockA{\textit{FAST-NUCES}\\Roll No: [ROLL-NO-3]}
+}
+\maketitle
+
+\begin{abstract}
+Small retailers in Pakistan keep credit accounts on paper and chase late payments by hand. KhataAgent reads supplier invoice photos into a ledger, answers questions about balances and invoices in English and Roman Urdu, and drafts payment reminders that the owner approves. Its design rule is that the AI may read, choose and phrase, but only code may calculate, decide what is due or change the ledger. We measure each part on held-out data. On 77 CORD receipts, extraction with small local models is weak (about one money field in four correct), but deterministic checks queue all 50 injected inconsistencies and an instruction written on an invoice image caused no payment. We report where the design fails: the checks flag only 36\% of real model errors, because a small model's mistakes usually still add up.
+\end{abstract}
+
+\section{Introduction}
+A shop owner who sells on credit needs three things: record each invoice correctly, know who owes what, and remind people politely. Mistakes in the first two cost money, so a language model should not be trusted with them alone. Our system keeps the model on tasks where a wrong answer is visible to the owner, and gives arithmetic, dates, duplicates and the ledger to code. The demonstration shows the path of one invoice from a photo to a reviewed ledger entry, and what happens when the model is wrong or is attacked.
+
+\input{paper/sections_rasheed}
+
+\section{Safety and Limitations}
+Three limits matter most. First, the extraction models are small, run on CPU, and take 22 to 36 seconds per receipt; their accuracy on CORD (Indonesian receipts, not our target invoices) is low, and Tesseract is the main cause. Second, arithmetic checks cannot see an error that is self-consistent: ten invoices with a wrong price and recomputed totals were all accepted. Third, the check that the total appears in the OCR text is measured offline and is not yet part of ingestion. The vision-model row of Table~\ref{tab:ext} is still to be measured. The numbers come from 77 receipts, so differences of a few points are within noise.
+
+\section{Conclusion}
+KhataAgent keeps the model on reading and wording, and uses code for money. The evaluation supports the split, and also shows what it does not cover. The next steps are the vision-model run, the OCR text check in ingestion, and test with real Pakistani invoices from the owner.
+
+\textit{AI tool disclosure:} parts of the code, evaluation scripts and this text were prepared with an AI assistant, and checked by the authors against the results files.
+
+\begin{thebibliography}{9}
+\bibitem{bge} S.~Xiao, Z.~Liu, P.~Zhang, and N.~Muennighoff, ``C-Pack: Packaged resources to advance general Chinese embedding,'' arXiv:2309.07597, 2023.
+\bibitem{cord} S.~Park \textit{et al.}, ``CORD: A consolidated receipt dataset for post-OCR parsing,'' in \textit{Workshop on Document Intelligence at NeurIPS}, 2019.
+\bibitem{tesseract} R.~Smith, ``An overview of the Tesseract OCR engine,'' in \textit{Proc. ICDAR}, 2007.
+\bibitem{qwen} A.~Yang \textit{et al.}, ``Qwen2.5 technical report,'' arXiv:2412.15115, 2024.
+\bibitem{qwenvl} S.~Bai \textit{et al.}, ``Qwen2.5-VL technical report,'' arXiv:2502.13923, 2025.
+\end{thebibliography}
+\end{document}

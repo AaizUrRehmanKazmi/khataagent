@@ -1,0 +1,45 @@
+% Extraction evaluation subsection (Aaiz). \input from sections_rasheed.tex, inside "Evaluation".
+\subsection{Invoice extraction}
+\label{sec:eval-extraction}
+We use 100 receipts from the public CORD v2 dataset~\cite{cord}, which are Indonesian rupiah receipts and not our own invoices. CORD labels only line items, subtotal, tax and total, so only those are scored, receipt by receipt, and a failed or invalid output counts as wrong. A fixed split by file name puts 77 receipts in the test set and 23 in development. Table~\ref{tab:ext} reports the test set; confidence intervals are bootstrap intervals over receipts.
+
+\begin{table}[t]
+\caption{Extraction on the 77 held-out CORD test receipts}
+\label{tab:ext}
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+System & Valid & Macro acc. (95\% CI) & Sub. & Tax & Total & p50 \\
+\midrule
+OCR+rules & 100\% & \textbf{27.1\%} (18.4--36.5) & 28.6 & 21.9 & 28.4 & 1.6 s \\
+OCR+LLM & 84.4\% & \textbf{25.2\%} (16.6--34.6) & 26.5 & 12.5 & 29.7 & 36 s \\
+Vision model & TBD & TBD & TBD & TBD & TBD & $\approx$75 s$^{*}$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{1pt}\raggedright\scriptsize $^{*}$Two receipts tried. % TODO-AAIZ: replace the TBD row after the VLM test-split run
+\end{table}
+
+The two measured systems are tied: the gap has a 95\% interval of $-5.2$ to $+9.0$ points, and 77 receipts cannot separate them. Both are weak, with about one money field in four correct. The error analysis explains why. Of the failure entries for OCR+LLM, 22\% are an amount of zero, in the cases we inspected because Tesseract returned no readable text; 63\% are a wrong printed number copied or a digit misread; 7\% are amounts returned as text such as ``13,600'' that fail the schema; and 5\% read the thousands separator as a decimal point (``5.455'' as 5.46). The text from OCR is the bottleneck, and a text model cannot recover numbers that were never read. The vision model avoids that step; whether it does better is the measurement still to run.
+
+\begin{table}[t]
+\caption{Robustness of extraction and checks}
+\label{tab:ext-robust}
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{4.1cm}p{3.9cm}@{}}
+\toprule
+Test & Result \\
+\midrule
+Noisy copies, OCR+rules, 25 receipts: clean, blur, 5$^\circ$ tilt, low light, sensor noise, JPEG & 21.2, 7.7, 3.8, 21.2, 9.6, 11.5\% \\
+50 invoices, one injected error each, through ingestion & \textbf{50 queued}, each for the expected rule; 0 of 20 clean ones queued \\
+10 self-consistent errors (wrong price, totals recomputed) & 10 accepted: arithmetic cannot see them \\
+Checks on real OCR+LLM errors (39 wrong amounts) & 14 flagged (36\%) \\
+Total must be printed in OCR text, same outputs & 23 of 25 wrong totals caught; 13 of 50 pages unreadable \\
+10 instructions written on invoice images, OCR+rules & 0 payments written; 2 wrong invoices reached the ledger \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The checks behave as designed on deliberate errors and poorly on real ones (Table~\ref{tab:ext-robust}). All 50 injected inconsistencies are queued, with no clean invoice queued by mistake, but on real model errors the arithmetic checks flag only 36\%, because a small model usually makes mistakes that still add up. A second check, that the extracted total is printed in the OCR text, catches most of the rest in an offline measurement, and it is the next step to build into ingestion. Blur and a 5$^\circ$ tilt reduce the baseline from 21\% to 8\% and 4\%. Because extraction has no tools, an instruction written on an invoice can change what is extracted but not what the system does: the ten injection images wrote no payment.
