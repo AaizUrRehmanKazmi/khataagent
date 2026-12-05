@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "B17",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "CIRENG PANDAWA",
+      "qty": "1",
+      "unit_price": "26818",
+      "amount": "26818"
+    }
+  ],
+  "subtotal": "26818",
+  "tax": "0",
+  "total": "29500",
+  "currency": "IDR"
+}

@@ -1,0 +1,37 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "123456",
+  "issue_date": "2023-04-15",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "Corn Flakes Cookies",
+      "qty": "1",
+      "unit_price": "56000",
+      "amount": "56000"
+    },
+    {
+      "description": "Chakareto Cookies",
+      "qty": "1",
+      "unit_price": "62000",
+      "amount": "62000"
+    },
+    {
+      "description": "Plastic Bag Medium",
+      "qty": "1",
+      "unit_price": "0",
+      "amount": "0"
+    }
+  ],
+  "subtotal": "118000",
+  "tax": "0",
+  "total": "118000",
+  "currency": "IDR"
+}

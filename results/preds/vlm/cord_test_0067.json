@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "2005",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "CHEESE JOHN",
+      "qty": "1",
+      "unit_price": "9500.00",
+      "amount": "9500.00"
+    }
+  ],
+  "subtotal": "9500.00",
+  "tax": "0",
+  "total": "9500.00",
+  "currency": "PKR"
+}

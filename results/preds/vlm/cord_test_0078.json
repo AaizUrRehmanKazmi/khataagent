@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "123456",
+  "issue_date": "2023-04-15",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "Lemon Tea (L)",
+      "qty": "1",
+      "unit_price": "25.0",
+      "amount": "25.0"
+    },
+    {
+      "description": "Extra Jelly Lychee",
+      "qty": "1",
+      "unit_price": "5.0",
+      "amount": "5.0"
+    }
+  ],
+  "subtotal": "30.0",
+  "tax": "0",
+  "total": "30.0",
+  "currency": "IDR"
+}

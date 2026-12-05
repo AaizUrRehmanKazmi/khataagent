@@ -1,0 +1,37 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "J. STB PROMO",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "J.STB PROMO",
+      "qty": "1",
+      "unit_price": "17500",
+      "amount": "17500"
+    },
+    {
+      "description": "Y.B.BAT",
+      "qty": "1",
+      "unit_price": "46000",
+      "amount": "46000"
+    },
+    {
+      "description": "Y.BASO PROM",
+      "qty": "1",
+      "unit_price": "27500",
+      "amount": "27500"
+    }
+  ],
+  "subtotal": "91000",
+  "tax": "0",
+  "total": "91000",
+  "currency": "PKR"
+}

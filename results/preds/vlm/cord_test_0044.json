@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "1188",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "Combo 1",
+      "qty": "1",
+      "unit_price": "30000",
+      "amount": "30000"
+    }
+  ],
+  "subtotal": "30000",
+  "tax": "0",
+  "total": "30000",
+  "currency": "PKR"
+}

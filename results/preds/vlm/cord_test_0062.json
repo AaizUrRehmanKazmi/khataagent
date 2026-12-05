@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "XXI",
+  "issue_date": "2023-04-15",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "XXI Java Tea (M)",
+      "qty": "1",
+      "unit_price": "18.0",
+      "amount": "18.0"
+    },
+    {
+      "description": "Combo 2",
+      "qty": "1",
+      "unit_price": "30.0",
+      "amount": "30.0"
+    }
+  ],
+  "subtotal": "48.0",
+  "tax": "0",
+  "total": "50.0",
+  "currency": "PKR"
+}

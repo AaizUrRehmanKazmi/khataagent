@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "UNKNOWN",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "Ptgs Eggiart",
+      "qty": "1",
+      "unit_price": "12000",
+      "amount": "12000"
+    },
+    {
+      "description": "Choco Melt",
+      "qty": "1",
+      "unit_price": "11000",
+      "amount": "11000"
+    }
+  ],
+  "subtotal": "23000",
+  "tax": "0",
+  "total": "23000",
+  "currency": "PKR"
+}

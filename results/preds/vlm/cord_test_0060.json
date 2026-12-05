@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "UNKNOWN",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "Topping Milo Sparkle (untuk 1 Porsi)",
+      "qty": "1",
+      "unit_price": "1.25",
+      "amount": "1.25"
+    },
+    {
+      "description": "Bola Ubi Mini Original (14 Pcs)",
+      "qty": "2",
+      "unit_price": "12.5",
+      "amount": "25"
+    }
+  ],
+  "subtotal": "26.25",
+  "tax": "0",
+  "total": "26.25",
+  "currency": "IDR"
+}

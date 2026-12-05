@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "ASH",
+  "issue_date": "2023-04-11",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "BASO TAHU",
+      "qty": "2",
+      "unit_price": "6000",
+      "amount": "12000"
+    },
+    {
+      "description": "NASI PUTIH",
+      "qty": "2",
+      "unit_price": "6000",
+      "amount": "12000"
+    }
+  ],
+  "subtotal": "110000",
+  "tax": "0",
+  "total": "110000",
+  "currency": "IDR"
+}

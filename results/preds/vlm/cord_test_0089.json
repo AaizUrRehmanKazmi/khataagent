@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "123456789",
+  "issue_date": "2023-04-15",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "XXL Crispy Chicken",
+      "qty": "1",
+      "unit_price": "40000",
+      "amount": "40000"
+    },
+    {
+      "description": "- Pedas sedikit",
+      "qty": "1",
+      "unit_price": "0",
+      "amount": "0"
+    }
+  ],
+  "subtotal": "40000",
+  "tax": "0",
+  "total": "40000",
+  "currency": "IDR"
+}

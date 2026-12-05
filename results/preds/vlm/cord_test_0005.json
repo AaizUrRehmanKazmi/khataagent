@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "UNKNOWN",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "TRAD KY TOAST CARTE",
+      "qty": "1.0",
+      "unit_price": "28.182",
+      "amount": "28.182"
+    }
+  ],
+  "subtotal": "28.182",
+  "tax": "2.818",
+  "total": "31.0",
+  "currency": "IDR"
+}

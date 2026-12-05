@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "1000000000000",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "BASO KUAH",
+      "qty": "1",
+      "unit_price": "43.636",
+      "amount": "43.636"
+    },
+    {
+      "description": "A.MINERAL GELAS",
+      "qty": "1",
+      "unit_price": "3.0",
+      "amount": "3.0"
+    }
+  ],
+  "subtotal": "46.636",
+  "tax": "4.664",
+  "total": "51.3",
+  "currency": "IDR"
+}

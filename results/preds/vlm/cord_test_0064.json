@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "UNKNOWN",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "SINGLE SCOOP",
+      "qty": "1",
+      "unit_price": "16000",
+      "amount": "16000"
+    }
+  ],
+  "subtotal": "16000",
+  "tax": "0",
+  "total": "34000",
+  "currency": "IDR"
+}

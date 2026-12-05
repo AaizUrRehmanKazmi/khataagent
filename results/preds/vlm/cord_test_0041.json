@@ -1,0 +1,79 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "365000.00",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "Chicken Maryland",
+      "qty": "1",
+      "unit_price": "47619.0",
+      "amount": "47619.0"
+    },
+    {
+      "description": "Cappuccino (Hot/Iced)",
+      "qty": "1",
+      "unit_price": "30303.0",
+      "amount": "30303.0"
+    },
+    {
+      "description": "Naga Lychee Juice",
+      "qty": "1",
+      "unit_price": "34632.0",
+      "amount": "34632.0"
+    },
+    {
+      "description": "Cafe Latte",
+      "qty": "1",
+      "unit_price": "30303.0",
+      "amount": "30303.0"
+    },
+    {
+      "description": "Hot Chocolate Marshmallow",
+      "qty": "1",
+      "unit_price": "30303.0",
+      "amount": "30303.0"
+    },
+    {
+      "description": "Chicken Cesar Salad",
+      "qty": "1",
+      "unit_price": "43290.0",
+      "amount": "43290.0"
+    },
+    {
+      "description": "Mineral Water",
+      "qty": "1",
+      "unit_price": "12987.0",
+      "amount": "12987.0"
+    },
+    {
+      "description": "Mineral Water",
+      "qty": "1",
+      "unit_price": "12987.0",
+      "amount": "12987.0"
+    },
+    {
+      "description": "Lychee/Peach/Lemon/Mango",
+      "qty": "1",
+      "unit_price": "25974.0",
+      "amount": "25974.0"
+    },
+    {
+      "description": "Chicken Maryland",
+      "qty": "1",
+      "unit_price": "47619.0",
+      "amount": "47619.0"
+    }
+  ],
+  "subtotal": "316017.0",
+  "tax": "0",
+  "total": "365000.0",
+  "currency": "PKR"
+}

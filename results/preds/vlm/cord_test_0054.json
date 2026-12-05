@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "D1a1c",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "KACANG HERAH",
+      "qty": "1",
+      "unit_price": "10000",
+      "amount": "10000"
+    }
+  ],
+  "subtotal": "10000",
+  "tax": "0",
+  "total": "10000",
+  "currency": "IDR"
+}

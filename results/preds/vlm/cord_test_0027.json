@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "11",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "PKT AYAM",
+      "qty": "2.00",
+      "unit_price": "33000",
+      "amount": "66000"
+    },
+    {
+      "description": "GULAI OTAK",
+      "qty": "2.00",
+      "unit_price": "23000",
+      "amount": "46000"
+    }
+  ],
+  "subtotal": "56000",
+  "tax": "5600",
+  "total": "61600",
+  "currency": "IDR"
+}

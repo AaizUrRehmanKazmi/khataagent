@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "UNKNOWN",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "ADD CHICKEN BOX",
+      "qty": "1",
+      "unit_price": "909",
+      "amount": "909"
+    }
+  ],
+  "subtotal": "100909",
+  "tax": "10091",
+  "total": "111000",
+  "currency": "IDR"
+}

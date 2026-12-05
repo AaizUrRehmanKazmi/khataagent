@@ -1,0 +1,61 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "UNKNOWN",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "GRILLED BABY POTATO",
+      "qty": "1",
+      "unit_price": "50500",
+      "amount": "50500"
+    },
+    {
+      "description": "HOT TUNA",
+      "qty": "1",
+      "unit_price": "67000",
+      "amount": "67000"
+    },
+    {
+      "description": "HOT TUNA",
+      "qty": "1",
+      "unit_price": "67000",
+      "amount": "67000"
+    },
+    {
+      "description": "Disc -100%(ITM06)",
+      "qty": "1",
+      "unit_price": "-67000",
+      "amount": "-67000"
+    },
+    {
+      "description": "SUBTTL",
+      "qty": "1",
+      "unit_price": "117500",
+      "amount": "117500"
+    },
+    {
+      "description": "SVC CHG 6%",
+      "qty": "1",
+      "unit_price": "11070",
+      "amount": "11070"
+    },
+    {
+      "description": "PB1 10%",
+      "qty": "1",
+      "unit_price": "19557",
+      "amount": "19557"
+    }
+  ],
+  "subtotal": "117500",
+  "tax": "0",
+  "total": "148127",
+  "currency": "PKR"
+}

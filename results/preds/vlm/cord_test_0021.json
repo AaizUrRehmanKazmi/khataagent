@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "UNKNOWN",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "NASI GOR SFD TLR",
+      "qty": "1",
+      "unit_price": "35.0",
+      "amount": "35.0"
+    },
+    {
+      "description": "ES TEH TAWAR",
+      "qty": "1",
+      "unit_price": "3.0",
+      "amount": "3.0"
+    }
+  ],
+  "subtotal": "38.0",
+  "tax": "0",
+  "total": "50.0",
+  "currency": "Rp"
+}

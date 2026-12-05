@@ -1,0 +1,43 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "UNKNOWN",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "Lemon Tea (L).",
+      "qty": "1",
+      "unit_price": "25.0",
+      "amount": "25.0"
+    },
+    {
+      "description": "Mike & Ike Original",
+      "qty": "1",
+      "unit_price": "28.0",
+      "amount": "28.0"
+    },
+    {
+      "description": "Mike & Berry",
+      "qty": "1",
+      "unit_price": "28.0",
+      "amount": "28.0"
+    },
+    {
+      "description": "Roti Keju Manis.",
+      "qty": "1",
+      "unit_price": "7.0",
+      "amount": "7.0"
+    }
+  ],
+  "subtotal": "88.0",
+  "tax": "0",
+  "total": "88.0",
+  "currency": "IDR"
+}

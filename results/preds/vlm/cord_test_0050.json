@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "123456",
+  "issue_date": "2023-04-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "Product A",
+      "qty": "10",
+      "unit_price": "200.00",
+      "amount": "2000.00"
+    },
+    {
+      "description": "Product B",
+      "qty": "5",
+      "unit_price": "150.00",
+      "amount": "750.00"
+    }
+  ],
+  "subtotal": "2750.00",
+  "tax": "0.00",
+  "total": "2750.00",
+  "currency": "IDR"
+}

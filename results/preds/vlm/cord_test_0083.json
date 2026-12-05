@@ -1,0 +1,25 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "1",
+  "issue_date": "2023-04-15",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "COOKIES AND CREAM",
+      "qty": "1",
+      "unit_price": "20909",
+      "amount": "20909"
+    }
+  ],
+  "subtotal": "20909",
+  "tax": "2091",
+  "total": "23000",
+  "currency": "IDR"
+}

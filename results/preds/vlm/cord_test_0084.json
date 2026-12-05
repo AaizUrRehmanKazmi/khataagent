@@ -1,0 +1,31 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "UNKNOWN",
+  "issue_date": "1970-01-01",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "Kroket",
+      "qty": "1",
+      "unit_price": "12000",
+      "amount": "12000"
+    },
+    {
+      "description": "Arem Arem",
+      "qty": "2",
+      "unit_price": "12000",
+      "amount": "24000"
+    }
+  ],
+  "subtotal": "36000",
+  "tax": "3600",
+  "total": "39600",
+  "currency": "Rp"
+}

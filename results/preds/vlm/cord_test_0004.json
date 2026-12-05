@@ -1,0 +1,37 @@
+{
+  "supplier": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "customer": {
+    "name": "UNKNOWN",
+    "tax_id": null
+  },
+  "invoice_no": "12345",
+  "issue_date": "2023-04-15",
+  "due_date": null,
+  "line_items": [
+    {
+      "description": "ICE BLACK COFFEE",
+      "qty": "2",
+      "unit_price": "82000",
+      "amount": "164000"
+    },
+    {
+      "description": "AVOCADO COFFEE",
+      "qty": "1",
+      "unit_price": "61000",
+      "amount": "61000"
+    },
+    {
+      "description": "CHICKEN KATSU FF",
+      "qty": "1",
+      "unit_price": "51000",
+      "amount": "51000"
+    }
+  ],
+  "subtotal": "194000",
+  "tax": "19400",
+  "total": "213400",
+  "currency": "IDR"
+}
