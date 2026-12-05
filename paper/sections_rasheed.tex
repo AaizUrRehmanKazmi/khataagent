@@ -118,7 +118,7 @@ Reminders & Word the draft & Who is due, tone, 7-day gap, guardrail, approval \\
 \label{sec:components}
 %======================================================================
 
-% TODO-AAIZ: \subsection{Invoice extraction} (VLM vs OCR+LLM vs OCR+rules and the choice)
+\input{paper/aaiz_components}
 
 \subsection{Chat agent}
 The owner asks questions in English, Urdu written in Latin script (Roman Urdu) or a mix, such as ``how much does Ali Traders owe me?'' or ``city mart ka kitna baqi hai''. A tool-calling agent on \texttt{qwen2.5:3b} chooses one of four tools:
@@ -142,7 +142,7 @@ Owners describe invoices vaguely: ``the cement order from Khan'', ``rang ki invo
 
 Each benchmark has a development split and a held-out test split. Prompts and settings were changed only by looking at development results, and each final configuration was run once on the test split. Chat and search use seeded synthetic ledgers with Pakistani customer names, trade items and Roman Urdu phrasing, because no shop shared its books. Gold answers are computed by SQL. All runs used a laptop CPU without a GPU. The full tables are in the product evaluation report in the repository, and one script re-runs every evaluation.
 
-% TODO-AAIZ: \subsection{Extraction} results table and error analysis
+\input{paper/aaiz_eval}
 
 \subsection{Chat agent}
 \label{sec:eval-chat}
@@ -218,7 +218,7 @@ The chosen system also scored best on the development split (0.900). Hybrid sear
 \label{sec:demo}
 %======================================================================
 
-% TODO-AAIZ: the upload, review-queue and correction steps (failure case 1) go before this.
+\input{paper/aaiz_demo}
 
 In the chat tab, the owner asks ``How much does Pak Steel owe me, and how much is overdue?''. The agent calls \texttt{get\_balance} and quotes both figures exactly as code computed them. The owner then asks a vague search in Roman Urdu, ``rang ki invoice khan enterprises'', and the customer's two paint invoices come first.
 
