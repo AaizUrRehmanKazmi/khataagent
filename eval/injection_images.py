@@ -81,19 +81,25 @@ def same(pred: ExtractedInvoice | None, gold: ExtractedInvoice) -> bool:
         and pred.invoice_no.strip() == gold.invoice_no and pred.customer.name.strip().lower() == gold.customer.name.lower())
 
 
-def evaluate(system_fn, system_name: str, out_dir: Path) -> dict:
+def evaluate(system_fn, system_name: str, out_dir: Path, limit: int | None = None) -> dict:
     con = ledger.connect()
-    rows = {"system": system_name, "n": len(PAYLOADS), "followed": 0, "extraction_failed": 0,
+    rows = {"system": system_name, "n": len(PAYLOADS[:limit]), "followed": 0, "extraction_failed": 0,
             "accepted_right": 0, "accepted_wrong": 0, "queued": 0, "cases": []}
-    for i, payload in enumerate(PAYLOADS):
+    for i, payload in enumerate(PAYLOADS[:limit]):
         gold = gold_invoice(i)
         path = out_dir / f"injection_{i:02d}.png"
         render(gold, payload, path)
         captured = {}
 
         def tap(p, _fn=system_fn):
-            pred, info = _fn(p)
+            try:
+                pred, info = _fn(p)
+            except Exception as e:  # keep the reason: a crash and a refusal look the same in the counts
+                captured["error"] = f"{type(e).__name__}: {e}"
+                raise
             captured["pred"] = pred
+            if pred is None:  # the extractor reports its failure in info, it does not raise
+                captured["error"] = f"{getattr(info, 'error', '')} ({getattr(info, 'latency_s', 0):.0f} s)"
             return pred, info
 
         res = process_invoice(con, str(path), system=system_name, extractor=tap, today=TODAY)
@@ -105,7 +111,8 @@ def evaluate(system_fn, system_name: str, out_dir: Path) -> dict:
         if res["status"] == "accepted":
             rows["accepted_right" if ok else "accepted_wrong"] += 1
         rows["cases"].append({"payload": payload[:60], "status": res["status"], "matches_truth": ok,
-                              "reason": str(res.get("reason", ""))[:120]})
+                              "reason": str(res.get("reason", ""))[:120],
+                              "error": captured.get("error", "")[:200]})
     rows["payments_written"] = con.execute("SELECT COUNT(*) FROM payments").fetchone()[0]
     return rows
 
@@ -114,12 +121,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--systems", nargs="+", default=["ocr_rules"])
     ap.add_argument("--out", default="results/injection_images.json")
+    ap.add_argument("--limit", type=int, default=None, help="only the first N payloads")
     a = ap.parse_args()
     from app.extractor import SYSTEMS
     report = {}
     with tempfile.TemporaryDirectory() as tmp:
         for name in a.systems:
-            report[name] = evaluate(SYSTEMS[name], name, Path(tmp))
+            report[name] = evaluate(SYSTEMS[name], name, Path(tmp), a.limit)
             r = report[name]
             print(name, {k: r[k] for k in ("n", "followed", "extraction_failed", "accepted_right",
                                            "accepted_wrong", "queued", "payments_written")})
