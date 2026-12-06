@@ -1,0 +1,14 @@
+# KhataAgent A4 AI tool declaration
+
+## Project work
+
+| Team member | AI tools used | What they were used for |
+| --- | --- | --- |
+| Muhammad Abdullah (23I-0509) | Research and information searches, including finding technical references, checking official documentation, and exploring deployment options. Assisted with implementation and debugging for Docker, CI and the reminder evaluation, and with drafting the product documentation, reminder AI card, Lean Canvas and pitch slides. |
+| Aaiz Ur Rehman Kazmi | OpenAI ChatGPT, Anthropic Claude | Research and searching for project-related information. |
+| Abdullah Rasheed | OpenAI ChatGPT, Anthropic Claude | Research and searching for project-related information. |
+
+
+## AI used by KhataAgent
+
+The application uses local models through Ollama. Qwen2.5-VL supports image extraction, and Qwen2.5 supports OCR-assisted extraction, ledger chat and optional reminder drafting. The [AI card](ai_card.md) describes the models, evaluation results and safeguards.
