@@ -1,5 +1,6 @@
 """Injected-error set, noisy images, prompt injection on invoice images, and --split."""
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 from PIL import Image
@@ -121,7 +122,7 @@ def test_split_flag_runs_only_that_split(tmp_path, monkeypatch):
                                      "--split", "dev", "--out", str(tmp_path / "o.json")])
     run_extraction.main()
     want = {s for s in stems if assign_split(s) == "dev"}
-    assert want and {p.rsplit("/", 1)[1][:-4] for p in seen} == want
+    assert want and {Path(p).stem for p in seen} == want
 
 
 # ---- error report ---------------------------------------------------------------------------
