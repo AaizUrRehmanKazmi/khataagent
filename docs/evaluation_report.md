@@ -1,5 +1,7 @@
 # KhataAgent: product evaluation report
 
+Group (all Section A): Aaiz Ur Rehman Kazmi (23I-0589), Abdullah Rasheed (23I-0646), Muhammad Abdullah (23I-0509).
+
 Assignment 4, Pure Product track (rubric E4). This report covers four things:
 - the functional tests and their pass rate
 - the evaluation of every AI component
