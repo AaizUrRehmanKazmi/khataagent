@@ -296,7 +296,7 @@ Method (`eval/human_eval.py`, `human_eval/HOW_TO_RATE.md`):
   - **clarity** (1–3)
 - **Agreement:** Fleiss' kappa across the three raters and Cohen's kappa for each pair. The automatic exact-match scorer is compared with the human majority (Cohen's kappa), which checks the automatic metric used in section 4.3.
 
-Results: **[TODO: run `python -m eval.human_eval agree --out results/human_eval.json` once the three sheets are in, and fill in this table]**
+Results: **[TODO: run `python -m eval.human_eval agree --out results/human_eval.json` once at least two sheets are rated (the rubric needs two raters; unrated sheets are skipped), and fill in this table]**
 
 | Criterion | Items rated by all | Fleiss' kappa | All three agree | Majority mean |
 | --- | --- | --- | --- | --- |
