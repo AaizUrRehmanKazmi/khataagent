@@ -5,57 +5,146 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KhataAgent</title>
 <style>
-  :root { --bg:#f6f7f9; --card:#fff; --ink:#1b1f24; --muted:#657080; --line:#e1e5ea;
-          --accent:#1f6f5c; --accent-ink:#fff; --warn:#b4540a; --bad:#b3261e; --ok:#1f7a3f; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#14171a; --card:#1c2024; --ink:#e8ebee; --muted:#9aa5b1; --line:#2c3238;
-            --accent:#4fb89b; --accent-ink:#0b1512; --warn:#e0a060; --bad:#f08a82; --ok:#6fcf8f; }
+  :root {
+    color-scheme: light;
+    --canvas:#f4f7f6; --surface:#fff; --ink:#192b29; --muted:#71807d; --line:#e5ebe8;
+    --accent:#147d68; --accent-dark:#0f5f50; --accent-soft:#e7f4f0; --sidebar:#132b28;
+    --sidebar-muted:#a5bbb5; --warn:#a65a17; --warn-soft:#fff4e5; --bad:#ad4541;
+    --bad-soft:#fff0ef; --ok:#247b52; --shadow:0 8px 24px rgba(27,54,47,.045);
   }
   * { box-sizing:border-box; }
-  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
-  header { padding:14px 20px; border-bottom:1px solid var(--line); background:var(--card); display:flex; gap:16px; align-items:baseline; flex-wrap:wrap; }
-  header h1 { margin:0; font-size:18px; }
-  header .sub { color:var(--muted); font-size:13px; }
-  nav { display:flex; gap:4px; padding:10px 20px 0; flex-wrap:wrap; }
-  nav button { background:none; border:1px solid transparent; border-bottom:none; padding:8px 14px; border-radius:8px 8px 0 0; cursor:pointer; color:var(--muted); font:inherit; }
-  nav button.active { background:var(--card); border-color:var(--line); color:var(--ink); font-weight:600; }
-  main { padding:0 20px 40px; max-width:1100px; }
-  section { background:var(--card); border:1px solid var(--line); border-radius:0 8px 8px 8px; padding:18px; }
-  h2 { margin:0 0 12px; font-size:16px; }
+  body { margin:0; font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--canvas); color:var(--ink); }
+  button, input, select, textarea { font:inherit; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid #9ed5c8; outline-offset:2px; }
+  .app-shell { min-height:100vh; }
+  .sidebar { position:fixed; inset:0 auto 0 0; z-index:2; width:248px; display:flex; flex-direction:column; padding:25px 16px 18px; color:#fff; background:var(--sidebar); }
+  .brand { display:flex; align-items:center; gap:12px; padding:0 9px 30px; }
+  .brand-mark { display:grid; place-items:center; width:38px; height:38px; border-radius:12px; color:#12342d; background:#a7e0ca; font-weight:800; letter-spacing:-.06em; }
+  .brand-name { font-size:16px; font-weight:700; letter-spacing:-.03em; }
+  .brand-caption { color:#a5bbb5; font-size:11px; }
+  .nav-caption { padding:0 11px 9px; color:#839e97; font-size:10px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; }
+  nav { display:grid; gap:5px; }
+  nav button { display:flex; align-items:center; gap:12px; width:100%; min-height:43px; padding:9px 11px; border:0; border-radius:9px; text-align:left; color:var(--sidebar-muted); background:transparent; cursor:pointer; transition:background .16s,color .16s; }
+  nav button:hover { color:#fff; background:rgba(255,255,255,.07); }
+  nav button.active { color:#fff; background:#24534a; box-shadow:inset 3px 0 #91d6bd; }
+  .nav-icon { display:grid; place-items:center; width:21px; height:21px; border-radius:6px; color:#b9d1c9; background:rgba(255,255,255,.08); font-size:12px; font-weight:700; }
+  nav button.active .nav-icon { color:#143d34; background:#a7e0ca; }
+  .sidebar-footer { margin-top:auto; padding:14px 10px 2px; border-top:1px solid rgba(255,255,255,.12); }
+  .connection { display:flex; align-items:center; gap:9px; color:#d5e4df; font-size:12px; }
+  .connection-dot { width:8px; height:8px; border-radius:50%; background:#6ed1a3; box-shadow:0 0 0 4px rgba(110,209,163,.12); }
+  .sidebar-note { margin:7px 0 0 17px; color:#8da79f; font-size:11px; }
+  .main-shell { min-height:100vh; margin-left:248px; }
+  .topbar { position:sticky; top:0; z-index:1; display:flex; justify-content:space-between; align-items:center; min-height:102px; padding:19px clamp(22px,4vw,54px); border-bottom:1px solid var(--line); background:rgba(255,255,255,.94); backdrop-filter:blur(12px); }
+  .eyebrow { margin-bottom:3px; color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+  .topbar h1 { margin:0; font-size:24px; line-height:1.25; letter-spacing:-.04em; }
+  .topbar-right { display:flex; align-items:center; gap:14px; }
+  .local-tag { display:flex; align-items:center; gap:8px; padding:7px 11px; border:1px solid var(--line); border-radius:99px; color:#50635e; background:#fff; font-size:12px; }
+  .avatar { display:grid; place-items:center; width:36px; height:36px; border-radius:50%; color:#245d50; background:#e1f1eb; font-size:12px; font-weight:700; }
+  main { width:100%; max-width:1440px; margin:0 auto; padding:30px clamp(22px,4vw,54px) 52px; }
+  section { min-height:250px; padding:26px; border:1px solid var(--line); border-radius:14px; background:var(--surface); box-shadow:var(--shadow); }
+  h2 { margin:0 0 15px; font-size:17px; letter-spacing:-.025em; }
+  p { margin:10px 0; }
   table { width:100%; border-collapse:collapse; }
-  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  th, td { padding:13px 14px; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle; }
+  th { color:#82908c; background:#f8faf9; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+  th:first-child { border-radius:7px 0 0 7px; }
+  th:last-child { border-radius:0 7px 7px 0; }
+  td { color:#3e504b; }
+  tr:last-child td { border-bottom:0; }
+  tbody tr:hover td { background:#fbfcfc; }
   td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
-  button.btn { background:var(--accent); color:var(--accent-ink); border:0; border-radius:6px; padding:7px 14px; cursor:pointer; font:inherit; }
-  button.btn.secondary { background:none; color:var(--ink); border:1px solid var(--line); }
-  button.btn.danger { background:none; color:var(--bad); border:1px solid var(--bad); }
-  button.btn:disabled { opacity:.5; cursor:default; }
-  input, select, textarea { font:inherit; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:6px 8px; }
-  textarea { width:100%; min-height:200px; font:12.5px/1.4 ui-monospace,Menlo,Consolas,monospace; }
-  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:8px 0; }
+  button.btn { display:inline-flex; justify-content:center; align-items:center; min-height:38px; padding:8px 15px; border:1px solid var(--accent); border-radius:8px; color:#fff; background:var(--accent); font-weight:600; cursor:pointer; transition:background .15s,transform .15s; }
+  button.btn:hover:not(:disabled) { border-color:var(--accent-dark); background:var(--accent-dark); transform:translateY(-1px); }
+  button.btn.secondary { border-color:var(--line); color:#38514a; background:#fff; }
+  button.btn.secondary:hover:not(:disabled) { border-color:#bfd4cc; color:var(--accent-dark); background:#f7fbf9; }
+  button.btn.danger { border-color:#f0d4d1; color:var(--bad); background:#fff; }
+  button.btn.danger:hover:not(:disabled) { background:var(--bad-soft); }
+  button.btn:disabled { opacity:.55; cursor:wait; }
+  input, select, textarea { min-height:40px; padding:8px 11px; border:1px solid #dce5e1; border-radius:8px; color:var(--ink); background:#fff; }
+  input::placeholder { color:#9aa8a3; }
+  textarea { width:100%; min-height:200px; font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:12px 0; }
+  .email-status { min-width:105px; font-size:12px; }
+  .email-status.success { color:var(--ok); }
+  .email-status.pending { color:var(--muted); }
+  .email-status.dirty { color:var(--warn); }
+  .email-status.error { color:var(--bad); }
   .muted { color:var(--muted); font-size:13px; }
-  .pill { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
-  .pill.ok { color:var(--ok); border-color:var(--ok); } .pill.bad { color:var(--bad); border-color:var(--bad); } .pill.warn { color:var(--warn); border-color:var(--warn); }
-  .bars { display:grid; gap:6px; margin-top:10px; }
-  .bar { display:grid; grid-template-columns:70px 1fr 120px; gap:10px; align-items:center; font-size:13px; }
-  .bar .track { height:14px; background:var(--bg); border-radius:7px; overflow:hidden; border:1px solid var(--line); }
-  .bar .fill { height:100%; background:var(--accent); }
-  .bar.late .fill { background:var(--warn); } .bar.very .fill { background:var(--bad); }
-  .card { border:1px solid var(--line); border-radius:8px; padding:12px; margin:10px 0; }
-  .chat-log { max-height:360px; overflow:auto; margin-bottom:10px; }
-  .msg { padding:8px 12px; border-radius:8px; margin:6px 0; white-space:pre-wrap; max-width:80%; }
-  .msg.user { background:var(--accent); color:var(--accent-ink); margin-left:auto; }
-  .msg.bot { background:var(--bg); border:1px solid var(--line); }
-  #toast { position:fixed; bottom:18px; right:18px; background:var(--ink); color:var(--bg); padding:10px 14px; border-radius:8px; display:none; max-width:360px; }
-  .grid4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-bottom:14px; }
-  .stat { border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
-  .stat b { display:block; font-size:20px; font-variant-numeric:tabular-nums; }
+  .pill { display:inline-flex; align-items:center; padding:3px 9px; border:1px solid var(--line); border-radius:99px; color:#52645f; background:#f8faf9; font-size:11px; font-weight:600; }
+  .pill.ok { border-color:#cfe8d8; color:var(--ok); background:#f0f8f3; }
+  .pill.bad { border-color:#f2d4d1; color:var(--bad); background:var(--bad-soft); }
+  .pill.warn { border-color:#f0dfc4; color:var(--warn); background:var(--warn-soft); }
+  .bars { display:grid; gap:11px; margin-top:16px; }
+  .bar { display:grid; grid-template-columns:78px minmax(100px,1fr) 100px; gap:13px; align-items:center; color:#65756f; font-size:12px; }
+  .bar .track { height:9px; overflow:hidden; border-radius:99px; background:#edf2ef; }
+  .bar .fill { height:100%; border-radius:inherit; background:#53a98b; }
+  .bar.late .fill { background:#e1a34f; }
+  .bar.very .fill { background:#d56f65; }
+  .card { margin:12px 0; padding:17px; border:1px solid var(--line); border-radius:11px; background:#fff; }
+  .chat-log { display:flex; flex-direction:column; gap:8px; max-height:430px; min-height:190px; overflow:auto; margin:17px 0; padding:17px; border:1px solid var(--line); border-radius:12px; background:#f8faf9; }
+  .msg { max-width:min(78%,680px); padding:11px 14px; border-radius:12px; white-space:pre-wrap; }
+  .msg.user { align-self:flex-end; border-bottom-right-radius:4px; color:#fff; background:var(--accent); }
+  .msg.bot { align-self:flex-start; border:1px solid var(--line); border-bottom-left-radius:4px; background:#fff; }
+  #toast { position:fixed; right:24px; bottom:22px; z-index:4; display:none; max-width:min(420px,calc(100vw - 32px)); padding:12px 17px; border:1px solid #294d45; border-radius:10px; color:#fff; background:#193b35; box-shadow:0 12px 35px rgba(17,45,38,.22); }
+  .grid4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:13px; margin-bottom:22px; }
+  .stat { min-height:105px; padding:17px 18px; border:1px solid var(--line); border-radius:11px; background:linear-gradient(145deg,#fff,#fbfdfc); }
+  .stat .muted { font-size:11px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; }
+  .stat b { display:block; margin-top:9px; color:#1e3932; font-size:25px; letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
+  #view > div > h2:first-child { display:none; }
+  #view > div > p.muted:first-child { padding:12px; }
+  .page-empty { padding:25px; border:1px dashed #d7e2dd; border-radius:10px; color:var(--muted); background:#fbfcfc; }
+  @media (max-width:760px) {
+    .sidebar { width:72px; align-items:center; padding:17px 8px 13px; }
+    .brand { padding:0 0 24px; }
+    .brand-copy, .nav-caption, .nav-label, .sidebar-note { display:none; }
+    nav { width:100%; }
+    nav button { justify-content:center; padding:10px 0; }
+    .nav-icon { width:34px; height:34px; font-size:13px; }
+    .sidebar-footer { width:100%; padding:13px 0 2px; }
+    .connection { justify-content:center; }
+    .connection span:last-child { display:none; }
+    .main-shell { margin-left:72px; }
+    .topbar { min-height:82px; padding:15px 20px; }
+    .topbar h1 { font-size:20px; }
+    .local-tag { display:none; }
+    main { padding:18px 14px 32px; }
+    section { padding:18px 14px; border-radius:11px; }
+    table { display:block; overflow-x:auto; white-space:nowrap; }
+  }
+  @media (max-width:440px) {
+    .sidebar { width:58px; }
+    .brand-mark { width:34px; height:34px; }
+    .main-shell { margin-left:58px; }
+    .topbar { padding:13px 14px; }
+    .avatar { width:31px; height:31px; }
+    main { padding-right:10px; padding-left:10px; }
+    .msg { max-width:92%; }
+    .bar { grid-template-columns:62px minmax(50px,1fr) 78px; gap:8px; }
+  }
 </style>
 </head>
 <body>
-<header><h1>KhataAgent</h1><span class="sub">Invoice capture, ledger and payment reminders</span></header>
-<nav id="nav"></nav>
-<main><section id="view"></section></main>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">K</div>
+      <div class="brand-copy"><div class="brand-name">KhataAgent</div><div class="brand-caption">Smart business ledger</div></div>
+    </div>
+    <div class="nav-caption">Workspace</div>
+    <nav id="nav" aria-label="Main navigation"></nav>
+    <div class="sidebar-footer">
+      <div class="connection"><span class="connection-dot" aria-hidden="true"></span><span>Local AI ready</span></div>
+      <div class="sidebar-note">Your data stays on this device</div>
+    </div>
+  </aside>
+  <div class="main-shell">
+    <header class="topbar">
+      <div><div class="eyebrow">KhataAgent / <span id="section-name">Overview</span></div><h1 id="page-title">Customer ledger</h1></div>
+      <div class="topbar-right"><span class="local-tag"><span class="connection-dot" aria-hidden="true"></span>Private workspace</span><span class="avatar" aria-label="Account">AA</span></div>
+    </header>
+    <main><section id="view" aria-live="polite"></section></main>
+  </div>
+</div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -87,11 +176,31 @@ function toast(msg) { const t = $("#toast"); t.textContent = msg; t.style.displa
 function guard(fn) { return async (...a) => { try { await fn(...a); } catch (e) { toast(e.message || String(e)); } }; }
 
 const tabs = { Ledger: ledger, Upload: upload, "Review queue": review, Reminders: remindersView, Chat: chat, Stats: stats };
+const navIcons = { Ledger: "▤", Upload: "+", "Review queue": "◷", Reminders: "↗", Chat: "···", Stats: "▥" };
+const pageTitles = {
+  Ledger: ["Overview", "Customer ledger"],
+  Upload: ["Invoices", "Add an invoice"],
+  "Review queue": ["Invoices", "Review queue"],
+  Reminders: ["Payments", "Payment reminders"],
+  Chat: ["Assistant", "Ask about balances"],
+  Stats: ["Insights", "Pipeline statistics"]
+};
 let current = "Ledger";
 function renderNav() {
   const nav = $("#nav"); nav.replaceChildren();
-  for (const name of Object.keys(tabs))
-    nav.append(h("button", { class: name === current ? "active" : "", onclick: () => { current = name; renderNav(); show(); } }, name));
+  const [section, title] = pageTitles[current];
+  $("#section-name").textContent = section;
+  $("#page-title").textContent = title;
+  for (const name of Object.keys(tabs)) {
+    const active = name === current;
+    nav.append(h("button", {
+      class: active ? "active" : "",
+      "aria-current": active ? "page" : null,
+      title: name,
+      onclick: () => { current = name; renderNav(); show(); }
+    }, h("span", { class: "nav-icon", "aria-hidden": "true" }, navIcons[name]),
+    h("span", { class: "nav-label" }, name)));
+  }
 }
 function show() { const v = $("#view"); v.replaceChildren(h("p", { class: "muted" }, "Loading…")); guard(async () => { v.replaceChildren(await tabs[current]()); })(); }
 
@@ -172,14 +281,43 @@ async function remindersView() {
   const preview = h("div");
   const run = (mode) => guard(async () => {
     const r = await post("/reminders/run", { mode });
-    preview.replaceChildren(h("h2", { style: "margin-top:16px" }, mode === "dry_run" ? "Preview (nothing sent)" : "Result"),
-      r.length ? r.map((x) => h("div", { class: "card" }, h("div", {}, h("span", { class: "pill" }, x.status), ` ${x.customer} · invoice ${x.invoice_no} · level ${x.level}`), x.body ? h("pre", { style: "white-space:pre-wrap" }, x.body) : null))
-               : h("p", { class: "muted" }, "No overdue invoices need a reminder."));
+    const cards = r.map((x) => h("div", { class: "card" }, h("div", {}, h("span", { class: "pill" }, x.status), ` ${x.customer} · invoice ${x.invoice_no} · level ${x.level}`), x.body ? h("pre", { style: "white-space:pre-wrap" }, x.body) : null));
+    preview.replaceChildren(
+      h("h2", { style: "margin-top:16px" }, mode === "dry_run" ? "Preview (nothing sent)" : "Result"),
+      ...(cards.length ? cards : [h("p", { class: "muted" }, "No overdue invoices need a reminder.")])
+    );
     if (mode !== "dry_run") show();
   });
-  const emailRows = customers.map((c) => { const i = h("input", { type: "email", placeholder: "customer@example.com", value: c.email || "" });
-    return h("div", { class: "row" }, h("span", { style: "min-width:180px" }, c.name), i,
-      h("button", { class: "btn secondary", onclick: guard(async () => { await api(`/customers/${c.id}/email`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: i.value }) }); toast("Email saved"); }) }, "Save")); });
+  const emailRows = customers.map((c) => {
+    const i = h("input", { type: "email", placeholder: "customer@example.com", value: c.email || "" });
+    const status = h("span", { class: "email-status muted", "aria-live": "polite" });
+    let savedEmail = c.email || "";
+    i.addEventListener("input", () => {
+      status.className = "email-status " + (i.value.trim() === savedEmail ? "success" : "dirty");
+      status.textContent = i.value.trim() === savedEmail ? "Saved" : "Unsaved changes";
+    });
+    const save = h("button", { class: "btn secondary", onclick: guard(async () => {
+      const email = i.value.trim();
+      save.disabled = true;
+      status.className = "email-status pending";
+      status.textContent = "Saving…";
+      try {
+        await api(`/customers/${c.id}/email`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }) });
+        savedEmail = email;
+        i.value = email;
+        status.className = "email-status success";
+        status.textContent = "Saved";
+        toast("Email saved");
+      } catch (e) {
+        status.className = "email-status error";
+        status.textContent = "Save failed";
+        throw e;
+      } finally {
+        save.disabled = false;
+      }
+    }) }, "Save");
+    return h("div", { class: "row" }, h("span", { style: "min-width:180px" }, c.name), i, save, status);
+  });
   return h("div", {}, h("h2", {}, "Payment reminders"),
     h("div", { class: "row" }, h("button", { class: "btn secondary", onclick: run("dry_run") }, "Preview"), h("button", { class: "btn", onclick: run("approval") }, "Queue for approval")),
     preview,
@@ -205,20 +343,26 @@ async function chat() {
   const draw = () => log.replaceChildren(...chatHistory.map((m) => h("div", { class: "msg " + m.role }, m.text, m.pending ? confirmBtn(m) : null)));
   draw();
   const input = h("input", { type: "text", maxlength: "1000", style: "flex:1;min-width:220px", placeholder: "How much does Ali Traders owe me?" });
+  const sendButton = h("button", { class: "btn", onclick: null }, "Send");
   const send = guard(async () => {
     const q = input.value.trim(); if (!q) return;
     chatHistory.push({ role: "user", text: q }); input.value = ""; draw();
+    const thinking = { role: "bot", text: "Thinking…" };
+    chatHistory.push(thinking); draw();
+    input.disabled = true; sendButton.disabled = true;
     try {
       const r = await post("/chat", { question: q });
-      chatHistory.push({ role: "bot", text: r.answer });
+      thinking.text = r.answer;
       // the agent can only propose a payment; it is written when the owner presses Confirm
       for (const p of r.pending_payments || []) chatHistory.push({ role: "bot", pending: p, text: `Payment of ${money(p.amount)} on invoice ${p.invoice_no} is waiting for your confirmation.` });
     }
-    catch (e) { chatHistory.push({ role: "bot", text: "Sorry, the assistant is unavailable: " + e.message }); }
+    catch (e) { thinking.text = "Sorry, the assistant is unavailable: " + e.message; }
+    finally { input.disabled = false; sendButton.disabled = false; }
     draw(); log.scrollTop = log.scrollHeight;
   });
+  sendButton.onclick = send;
   input.addEventListener("keydown", (e) => { if (e.key === "Enter") send(); });
-  return h("div", {}, h("h2", {}, "Ask about balances"), log, h("div", { class: "row" }, input, h("button", { class: "btn", onclick: send }, "Send")),
+  return h("div", {}, h("h2", {}, "Ask about balances"), log, h("div", { class: "row" }, input, sendButton),
     h("p", { class: "muted" }, "Every figure comes from a ledger tool call; the model only chooses the tool and words the answer."));
 }
 
