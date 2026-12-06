@@ -12,3 +12,4 @@
 ## AI used by KhataAgent
 
 The application uses local models through Ollama. Qwen2.5-VL supports image extraction, and Qwen2.5 supports OCR-assisted extraction, ledger chat and optional reminder drafting. The [AI card](ai_card.md) describes the models, evaluation results and safeguards.
+Claude (Anthropic) helped write and debug the extraction evaluation scripts and tests, the paper and report text, and the pitch slides. All results come from running the code on our own machines; I checked every number against the result files.
