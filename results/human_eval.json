@@ -1,0 +1,64 @@
+{
+  "raters": [
+    "llm_judge",
+    "mabdullah"
+  ],
+  "n_items": 60,
+  "criteria": {
+    "correct": {
+      "n_rated_by_all": 60,
+      "fleiss_kappa": 0.918,
+      "cohen_kappa_pairs": {
+        "llm_judge vs mabdullah": 0.918
+      },
+      "all_agree": 0.967,
+      "mean_rating": 0.724,
+      "no_majority": 2
+    },
+    "grounded": {
+      "n_rated_by_all": 60,
+      "fleiss_kappa": 1.0,
+      "cohen_kappa_pairs": {
+        "llm_judge vs mabdullah": 1.0
+      },
+      "all_agree": 1.0,
+      "mean_rating": 0.933,
+      "no_majority": 0
+    },
+    "clarity": {
+      "n_rated_by_all": 60,
+      "fleiss_kappa": 0.5,
+      "cohen_kappa_pairs": {
+        "llm_judge vs mabdullah": 0.5
+      },
+      "all_agree": 0.733,
+      "mean_rating": 2.591,
+      "no_majority": 16
+    }
+  },
+  "auto_scorer_vs_humans": {
+    "n": 28,
+    "agreement": 0.893,
+    "cohen_kappa": 0.788
+  },
+  "chat_majority_means": {
+    "correct": 0.429,
+    "grounded": 0.9,
+    "clarity": 2.429
+  },
+  "reminder_majority_means": {
+    "correct": 1.0,
+    "grounded": 0.967,
+    "clarity": 2.739
+  },
+  "llm_judge_vs_auto_scorer_chat": {
+    "n": 30,
+    "agreement": 0.867
+  },
+  "human_vs_auto_scorer_chat": {
+    "n": 30,
+    "agreement": 0.867,
+    "cohen_kappa": 0.733
+  },
+  "note": "One human rater (Muhammad Abdullah) and one LLM judge (Claude Opus 5.5). The kappas measure LLM-judge vs human agreement, not agreement between two humans."
+}
