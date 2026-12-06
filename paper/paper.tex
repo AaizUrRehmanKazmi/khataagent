@@ -27,7 +27,7 @@
 \maketitle
 
 \begin{abstract}
-Small retailers in Pakistan keep credit accounts on paper and chase late payments by hand. KhataAgent reads supplier invoice photos into a ledger, answers questions about balances and invoices in English and Roman Urdu, and drafts payment reminders that the owner approves. Its design rule is that the AI may read, choose and phrase, but only code may calculate, decide what is due or change the ledger. We measure each part on held-out data. On 77 CORD receipts, extraction with small local models is weak (about one money field in four correct), but deterministic checks queue all 50 injected inconsistencies and an instruction written on an invoice image caused no payment. We report where the design fails: the checks flag only 36\% of real model errors, because a small model's mistakes usually still add up.
+Small retailers in Pakistan keep credit accounts on paper and chase late payments by hand. KhataAgent reads supplier invoice photos into a ledger, answers questions about balances and invoices in English and Roman Urdu, and drafts payment reminders that the owner approves. Its design rule is that the AI may read, choose and phrase, but only code may calculate, decide what is due or change the ledger. We measure each part on held-out data. On 77 CORD receipts, a small local vision model reads 63\% of money fields correctly, against about 26\% for OCR-based systems, but it takes about two minutes per receipt on CPU, and deterministic checks queue all 50 injected inconsistencies and an instruction written on an invoice image caused no payment. We report where the design fails: the checks flag only 36\% of real model errors, because a small model's mistakes usually still add up.
 \end{abstract}
 
 \section{Introduction}
@@ -36,12 +36,12 @@ A shop owner who sells on credit needs three things: record each invoice correct
 \input{paper/sections_rasheed}
 
 \section{Safety and Limitations}
-Three limits matter most. First, the extraction models are small, run on CPU, and take 22 to 36 seconds per receipt; their accuracy on CORD (Indonesian receipts, not our target invoices) is low, and Tesseract is the main cause. Second, arithmetic checks cannot see an error that is self-consistent: ten invoices with a wrong price and recomputed totals were all accepted. Third, the check that the total appears in the OCR text is measured offline and is not yet part of ingestion. The vision-model row of Table~\ref{tab:ext} is still to be measured. The numbers come from 77 receipts, so differences of a few points are within noise.
+Three limits matter most. First, the extraction models are small and run on CPU: OCR+LLM takes 36 s per receipt and the vision model 137 s, and even the vision model gets about 37\% of money fields wrong on CORD (Indonesian receipts, not our target invoices). Tesseract is the main cause of the OCR systems' errors. Second, arithmetic checks cannot see an error that is self-consistent: ten invoices with a wrong price and recomputed totals were all accepted. Third, the check that the total appears in the OCR text is measured offline and is not yet part of ingestion. The OCR text check does not exist for the vision model. The numbers come from 77 receipts, so differences of a few points are within noise.
 
 \textbf{Change from the proposal.} The proposal planned hosted Claude models through the Anthropic API. We replaced them with local models served by Ollama (\texttt{qwen2.5:3b} for chat, reminders and OCR text, \texttt{qwen2.5vl:3b} for images), so that no API key or per-token cost is needed and every result can be re-run from the repository. The cost is quality and speed: small models are weaker, and the public deployment must be able to run a 3B model. Several results above, such as the tool-less balance answers and the extraction accuracy, follow from this choice, and they are the reason money is computed by code.
 
 \section{Conclusion}
-KhataAgent keeps the model on reading and wording, and uses code for money. The evaluation supports the split, and also shows what it does not cover. The next steps are the vision-model run, the OCR text check in ingestion, and test with real Pakistani invoices from the owner.
+KhataAgent keeps the model on reading and wording, and uses code for money. The evaluation supports the split, and also shows what it does not cover. The next steps are a faster vision path, a check on extracted totals that also works for the vision model, and a test with real Pakistani invoices from owners.
 
 \textit{AI tool disclosure:} parts of the code, evaluation scripts and this text were prepared with an AI assistant, and checked by the authors against the results files.
 
