@@ -10,7 +10,7 @@ Assignment 4, Pure Product track (rubric E4). This report covers four things:
 
 Every number comes from a file in `results/`, named next to it. `bash scripts/run_all_evals.sh` re-runs the evaluations, and `python scripts/results_table.py` rebuilds `results/RESULTS.md` from them.
 
-> **Draft status (4 Dec).** Sections marked **[TODO: owner]** wait on results that haven't been produced yet: extraction (Aaiz: only the vision-model run and the model-based noisy and injection runs are still pending), human ratings (everyone), and the deployed-system measurement (needs the public link). Everything else is final.
+> **Draft status (4 Dec).** Sections marked **[TODO: owner]** wait on results that haven't been produced yet: extraction (Aaiz: only the OCR+LLM noisy-image run is still pending), human ratings (everyone), and the deployed-system measurement (needs the public link). Everything else is final.
 
 ---
 
@@ -19,7 +19,7 @@ Every number comes from a file in `results/`, named next to it. `bash scripts/ru
 | Area | Result | Source |
 | --- | --- | --- |
 | Functional tests | **127 of 127 pass**; acceptance criteria F1–F8 each have at least one test | `results/functional_tests.md` |
-| Invoice extraction (OCR+rules vs OCR+LLM; vision model pending) | On the 77 held-out CORD test receipts, macro field accuracy **27.1%** (OCR+rules) and **25.2%** (OCR+LLM, qwen2.5:3b); the difference is within noise (95% CI of the gap −5.2 to +9.0 points). OCR+LLM gave unusable output for 12 of 77 and took a median 36 s per receipt. Deterministic checks: **50 of 50** injected errors queued for review with 0 of 20 clean invoices wrongly queued; the OCR grounding check catches 23 of 25 wrong totals when the text is readable | `results/extraction_cord_rules_v1.json`, `results/extraction_cord_ocr_llm.json`, `results/injected_errors.json`, `results/grounding_check_ocr_llm.json` |
+| Invoice extraction (OCR+rules vs OCR+LLM vs vision model) | On the 77 held-out CORD test receipts, macro field accuracy **62.6%** for the vision model (qwen2.5vl:3b, 95% CI 51.7–73.0), against **27.1%** (OCR+rules) and **25.2%** (OCR+LLM, qwen2.5:3b); the vision model's lead is 35.5 points over OCR+rules (95% CI 20.7 to 49.7) and the two OCR systems are tied. The vision model needs a median 137 s per receipt on CPU (p95 484 s) and gave unusable output for 5 of 77; OCR+LLM gave unusable output for 12 of 77 and took a median 36 s. Deterministic checks: **50 of 50** injected errors queued for review with 0 of 20 clean invoices wrongly queued; the OCR grounding check catches 23 of 25 wrong totals when the text is readable | `results/extraction_cord_rules_v1.json`, `results/extraction_cord_ocr_llm.json`, `results/extraction_cord_vlm.json`, `results/extraction_ci_test.json`, `results/injected_errors.json`, `results/grounding_check_ocr_llm.json` |
 | Chat agent, held-out test (104 questions) | **94.2%** task success, 99.0% tool selection, 98.1% tool arguments, 1.2% hallucination, 0 unsafe payments | `results/chat_v2_test_agent_qwen2.5-3b.json` |
 | Chat without tools (LLM-only baseline) | 1 of 67 numeric questions correct | `results/chat_v2_test_llm_only_qwen2.5-3b.json` |
 | Invoice search, held-out test (107 queries) | MRR **0.930** (95% CI 0.878–0.970), against 0.666 for BM25 | `results/retrieval_v2_test.json` |
@@ -85,16 +85,18 @@ Task: read a receipt or invoice photo into the fixed schema. Three systems are c
 
 | System | Schema-valid | Macro field accuracy (95% CI) | Subtotal | Tax | Total | Line-item F1* | p50 / p95 latency* |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| OCR+rules (v1) | 100% | **27.1%** (18.4–36.5) | 28.6% | 21.9% | 28.4% | 0.055 | 1.6 s / 24 s |
+| OCR+rules (v1) | 100% | **27.1%** (18.4–36.2) | 28.6% | 21.9% | 28.4% | 0.055 | 1.6 s / 24 s |
 | OCR+LLM, qwen2.5:3b, prompt v2 | 84.4% | **25.2%** (16.6–34.6) | 26.5% | 12.5% | 29.7% | 0.058 | 36 s / 108 s |
-| VLM, qwen2.5vl:3b | **[pending: run on the test split, see below]** | | | | | | about 75 s per attempt (2 receipts tried) |
+| VLM, qwen2.5vl:3b | 93.5% | **62.6%** (51.7–73.0) | 69.4% | 56.3% | 60.8% | 0.434 | 137 s / 484 s |
 | OCR+rules, first version (all 100, wrong labels fixed) | 100% | 17.9% | | | | 0.056 | 0.26 s |
 
-\* Line-item F1 and latency are over all 100 receipts. Cost per invoice is USD 0, all models run locally. Confidence intervals are a bootstrap over receipts (10,000 resamples). The gap between OCR+rules and OCR+LLM has a 95% interval of −5.2 to +9.0 points, so **the two are tied**, and 77 receipts cannot separate them. Both are weak: only about one money field in four is right.
+\* For the two OCR systems, line-item F1 and latency are over all 100 receipts; for the vision model they are over the 77 test receipts. The vision model's latency runs from one request to its answer and includes the retry after a timeout. Cost per invoice is USD 0, all models run locally. Confidence intervals are a bootstrap over receipts (10,000 resamples). The gap between OCR+rules and OCR+LLM has a 95% interval of −5.2 to +8.9 points, so **the two OCR systems are tied**, and 77 receipts cannot separate them. The vision model is ahead of both: by 35.5 points over OCR+rules (95% CI 20.7 to 49.7) and 37.4 over OCR+LLM (23.5 to 50.7), so the lead is not noise. All intervals come from `python -m eval.extraction_ci` (`results/extraction_ci_test.json`).
 
 **Where the errors come from** (`results/error_analysis_extraction.md`): 22% of the failures are an amount of 0, in the cases we inspected because Tesseract returned no readable text on a phone photo; 63% are a wrong printed number copied or a digit misread; 7% are amounts returned as formatted text ("13,600") that fail the schema; 5% read the rupiah thousands separator as a decimal point (5.455 as 5.46). The OCR text is the bottleneck for both systems, and a text model cannot recover numbers that were never read.
 
-**Choice:** the product keeps the full path: extraction, the arithmetic validators, the review queue and the owner's approval. The check that the total is printed in the OCR text is measured offline here and is not yet part of ingestion. The VLM is the default extractor because it avoids the OCR step behind most errors above, but that is a design choice, not yet a measured one: the evidence we have shows OCR+rules and OCR+LLM tied, and the VLM comparison is still to run (`python -m eval.run_extraction ... --systems vlm --split test --limit 20`, about 25 minutes).
+**Vision model errors** (`results/error_analysis_extraction_vlm.md`): 50 failure entries over 77 receipts. 46% are a wrong printed number copied or a digit misread, 34% are the rupiah thousands separator read as a decimal point (28.18 for 28,182), 10% are an amount of 0, 6% are amounts returned as formatted text such as "10x" in a quantity, and 4% are two calls that ran past the 300 s timeout. Of the 24 wrong totals, 9 are a factor of 1,000 off. The separator rule is specific to rupiah receipts; Pakistani invoices use commas as thousands separators, so this count says little about them. Latency is the other cost: a median 137 s, 15 of 77 receipts took over 300 s, and the slowest took 600 s.
+
+**Choice:** the vision model is the default extractor. It is the only system that is clearly better than the others (62.6% against about 26%), and the 35-point lead holds at the lower end of its interval (20.7 points). It is still wrong on about 37% of money fields, and slow on CPU, so the product keeps the full path: extraction, the arithmetic validators, the review queue and the owner's approval. OCR+rules stays as the fast baseline (1.6 s) but at 27% is not good enough to be the default. The check that the total is printed in the OCR text applies only to the OCR path, is measured offline here and is not part of ingestion; it has no equivalent for the vision model yet.
 
 **Robustness.**
 
@@ -320,7 +322,7 @@ Per-component latency from the benchmark runs (same laptop):
 | Chat agent, llama3.2:3b | 7.3 s | 24.4 s |
 | OCR+rules extraction (100 receipts) | 1.6 s | 24 s |
 | OCR+LLM extraction, qwen2.5:3b (100 receipts) | 36 s | 108 s |
-| VLM extraction, qwen2.5vl:3b | about 75 s per attempt (2 receipts tried) **[pending: the test-split run]** | |
+| VLM extraction, qwen2.5vl:3b (77 test receipts) | 137 s | 484 s |
 
 **Monitoring:** every model and tool call is logged to `logs/llm_calls.jsonl` with the component, model, prompt version and hash, latency, tokens, cost, status and a trace id. `/llm-stats` and the dashboard's Stats tab show the calls, error rate, p50/p95, tokens and cost for each component and model.
 

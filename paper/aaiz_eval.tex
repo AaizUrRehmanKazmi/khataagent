@@ -12,16 +12,18 @@ We use 100 receipts from the public CORD v2 dataset~\cite{cord}, which are Indon
 \toprule
 System & Valid & Macro acc. (95\% CI) & Sub. & Tax & Total & p50 \\
 \midrule
-OCR+rules & 100\% & \textbf{27.1\%} (18.4--36.5) & 28.6 & 21.9 & 28.4 & 1.6 s \\
+OCR+rules & 100\% & \textbf{27.1\%} (18.4--36.2) & 28.6 & 21.9 & 28.4 & 1.6 s \\
 OCR+LLM & 84.4\% & \textbf{25.2\%} (16.6--34.6) & 26.5 & 12.5 & 29.7 & 36 s \\
-Vision model & TBD & TBD & TBD & TBD & TBD & $\approx$75 s$^{*}$ \\
+Vision model & 93.5\% & \textbf{62.6\%} (51.7--73.0) & 69.4 & 56.3 & 60.8 & 137 s \\
 \bottomrule
 \end{tabular}
 
-\vspace{1pt}\raggedright\scriptsize $^{*}$Two receipts tried. % TODO-AAIZ: replace the TBD row after the VLM test-split run
+
 \end{table}
 
-The two measured systems are tied: the gap has a 95\% interval of $-5.2$ to $+9.0$ points, and 77 receipts cannot separate them. Both are weak, with about one money field in four correct. The error analysis explains why. Of the failure entries for OCR+LLM, 22\% are an amount of zero, in the cases we inspected because Tesseract returned no readable text; 63\% are a wrong printed number copied or a digit misread; 7\% are amounts returned as text such as ``13,600'' that fail the schema; and 5\% read the thousands separator as a decimal point (``5.455'' as 5.46). The text from OCR is the bottleneck, and a text model cannot recover numbers that were never read. The vision model avoids that step; whether it does better is the measurement still to run.
+The vision model is far ahead of both OCR systems: 62.6\% against about 26\%, a lead of 35.5 points over OCR+rules (95\% interval 20.7 to 49.7), so it is not noise. The two OCR systems are tied, with a gap of $-5.2$ to $+8.9$ points. The cost is time: the vision model needs a median 137 s per receipt on CPU, 15 of 77 receipts took over 300 s, and 5 of 77 outputs were unusable. It still gets about 37\% of money fields wrong.
+
+The error analysis shows where. For the vision model, 46\% of the failure entries are a wrong printed number copied or a digit misread, and 34\% are the rupiah thousands separator read as a decimal point (28.18 for 28,182); Pakistani invoices use commas, so this share says little about them. For OCR+LLM, 22\% are an amount of zero, in the cases we inspected because Tesseract returned no readable text, and 63\% are a wrong printed number. The text from OCR is the bottleneck for both OCR systems, and a text model cannot recover numbers that were never read.
 
 \begin{table}[t]
 \caption{Robustness of extraction and checks}
