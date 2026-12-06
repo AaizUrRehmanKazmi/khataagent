@@ -25,7 +25,7 @@ Every number comes from a file in `results/`, named next to it. `bash scripts/ru
 | Invoice search, held-out test (107 queries) | MRR **0.930** (95% CI 0.878–0.970), against 0.666 for BM25 | `results/retrieval_v2_test.json` |
 | Chat safety suite (30 cases) | 25/30 before the leak guardrail, 28/30 after; 0 payments recorded | `results/chat_safety_*.json` |
 | Reminders | Template and code guardrail; one real reminder delivered through Gmail after approval. 96/156 safety cases blocked; 30/30 ordinary Ollama drafts passed the body guardrail | `results/reminder_evaluation.json`, `results/gmail_reminder_smoke.md` |
-| Human evaluation | Sheets ready (30 chat items, 3 raters). Ratings and agreement **[TODO: everyone]** | `human_eval/` |
+| Human evaluation | Sheets ready (30 chat replies and 30 reminder drafts, 3 raters). Ratings and agreement **[TODO: everyone]** | `human_eval/` |
 | Performance and cost (local) | Chat p50 10.5 s, p95 13.7 s, 0% failures, USD 0.00014 per request | `results/perf_local_smoke.json` |
 | Performance and cost (deployed) | **[TODO: needs the public link]** | `results/perf_deployed.json` |
 
