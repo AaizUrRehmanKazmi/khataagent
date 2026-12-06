@@ -15,6 +15,7 @@ KhataAgent turns phone photos of shop invoices into a validated credit ledger (*
 - [Architecture](#architecture)
 - [Quick start](#quick-start)
 - [Configuration](#configuration)
+- [Product documentation](#product-documentation)
 - [Evaluation](#evaluation)
 - [Project structure](#project-structure)
 - [Testing](#testing)
@@ -141,6 +142,13 @@ python scripts/run_reminders.py --mode dry_run
 ```
 
 Before a real send, set a customer's email with `PUT /customers/{id}/email`, use `approval` mode first, and send only to addresses you own while testing.
+
+## Product documentation
+
+- [Product requirements](docs/PRD.md)
+- [API reference](docs/API.md) and [OpenAPI schema](docs/openapi.json)
+- [User guide](docs/user_guide.md)
+- [Deployment runbook](docs/deployment_runbook.md)
 
 ## Configuration
 
