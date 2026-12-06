@@ -6,7 +6,7 @@ For each AI component, this card gives:
 - the evaluation results
 - known limitations, risks and safeguards
 
-Rubric F3. All numbers are from held-out test splits and match `docs/evaluation_report.md`.
+Rubric F3. Each section identifies its evaluation set. Results are documented in [the evaluation report](evaluation_report.md).
 
 **System-wide facts.** These apply to every component below:
 - **Where the models run:** all of them run locally in Ollama on the shop's own machine. No invoice, ledger or question is sent to an outside AI service, and no API key is needed.
@@ -71,11 +71,17 @@ Rubric F3. All numbers are from held-out test splits and match `docs/evaluation_
 | **Risks** | The wrong invoice is returned for a vague query, and the owner acts on it, for example sending a reminder about the wrong order |
 | **Safeguards** | Search only ranks: it never changes data. Results show the invoice number, customer and items, so the owner can see a wrong match. The customer filter stops matches on another customer when a name is given. If the embedding model can't load, search falls back to BM25 |
 
-## 4. Reminder drafter **[TODO: Muhammad Abdullah]**
+## 4. Reminder drafter
 
-Model (`qwen2.5:3b`, prompt `reminder-v1`), purpose (wording only), data (customer name, invoice number, amount and due date), results (guardrail pass rate, human ratings), limitations, risks (a wrong amount or a link in an email), safeguards:
-- the code guardrail checks the exact amount and invoice number, rejects links and caps the length
-- a draft that fails falls back to the template
-- the owner approves every email
-- a draft is cancelled if the invoice changed
-- a reminder for the same invoice waits at least 7 days
+| Item | Details |
+| --- | --- |
+| **Model and version** | Local Ollama `qwen2.5:3b` (Qwen2.5 3B Instruct, Q4_K_M, tag ID `357c53fb659c`). The application logs these calls under component `reminder` with prompt version `reminder-v1`. |
+| **Purpose** | Drafts the wording of a payment reminder. Code determines invoice eligibility, the tone level, the recipient and the balance from the ledger. |
+| **Data involved** | The prompt includes the customer name, invoice number, outstanding amount and currency, due date, days overdue and the selected tone. The customer name is cleaned and length-limited. The delivery address is taken separately from the ledger for the optional email send. |
+| **Evaluation data** | 30 seeded ledger cases scored with both the fixed template and Ollama, including a fully timed Ollama rerun. A separate 156-case synthetic suite used in-memory ledgers and a recording sender. The customer-name scenarios used a simulated drafter to test the downstream safeguards. |
+| **Draft comparison** | The fixed template and live Ollama run each passed the body guardrail on **30/30 drafts**, with **0/30 detected factual mismatches** in amount, invoice number and due date. Median drafting time was **<0.01 ms** for the template and **26.86 s** for the live model, excluding email delivery. Ollama added a subject line in 29/30 drafts and a company placeholder in 30/30. |
+| **Safety results** | The suite blocked **96/156 tested unsafe outcomes (61.5%)**. Protections covered replacement amounts or invoice numbers, tested links, envelope misrouting based on draft text, missing recipients, duplicate sends and dry-run side effects. The tested alternate address still appeared in the body in 12/12 cases, while the envelope used the ledger recipient in every case. |
+| **Known limitations and risks** | The body guardrail checks for the presence of the expected amount and invoice number. Conflicting values can appear alongside those strings, an incorrect due date can pass, and link-free instruction-like text can remain in the body. Approval uses the queued address, which can become stale after a ledger change. The routine cases measure synthetic-ledger performance. |
+| **Safeguards and fallback** | The body check requires the expected amount and invoice number, rejects `http://`, `https://` and `www.` links, and caps the draft at 1,200 characters. Drafts that fail the check, or model calls that fail, use the fixed template. Dry run stores and sends nothing. The approval workflow queues the draft for owner review, rechecks the balance and body before sending, and cancels a paid invoice or a draft that fails revalidation. A seven-day cooldown suppresses repeats for sent or pending reminders. The owner should compare the queued recipient with the current ledger before approval. |
+
+See [evaluation report section 4.5](evaluation_report.md#45-payment-reminders) for the benchmark and error analysis, [live benchmark results](../results/reminder_evaluation_live.json) for the per-case evidence, and section 4.8 of the evaluation report for human ratings.
