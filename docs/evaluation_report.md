@@ -10,7 +10,7 @@ Assignment 4, Pure Product track (rubric E4). This report covers four things:
 
 Every number comes from a file in `results/`, named next to it. `bash scripts/run_all_evals.sh` re-runs the evaluations, and `python scripts/results_table.py` rebuilds `results/RESULTS.md` from them.
 
-> **Status (6 Dec).** Three items are still open and marked **[TODO]** or **[pending]**: the human ratings (two of the three sheets are still to be rated), the deployed-system measurement (it needs the public link), and the OCR+LLM noisy-image run. Everything else is final.
+> **Status (6 Dec).** Two items are still open and marked **[TODO]** or **[pending]**: the human ratings (two of the three sheets are still to be rated) and the OCR+LLM noisy-image run. Everything else is final.
 
 ---
 
@@ -27,7 +27,7 @@ Every number comes from a file in `results/`, named next to it. `bash scripts/ru
 | Reminders | Template and code guardrail; one real reminder delivered through Gmail after approval. 96/156 safety cases blocked; 30/30 ordinary Ollama drafts passed the body guardrail | `results/reminder_evaluation.json`, `results/gmail_reminder_smoke.md` |
 | Human evaluation | Sheets ready (30 chat replies and 30 reminder drafts, 3 raters). Ratings and agreement **[TODO: everyone]** | `human_eval/` |
 | Performance and cost (local) | Chat p50 10.5 s, p95 13.7 s, 0% failures, USD 0.00014 per request | `results/perf_local_smoke.json` |
-| Performance and cost (deployed) | **[TODO: needs the public link]** | `results/perf_deployed.json` |
+| Performance and cost (deployed) | 30 chat requests through the public link: p50 **10.9 s**, p95 **45.0 s**, 0% failures, 0% fallbacks, about **USD 0.0002** per request | `results/perf_deployed.json` |
 
 ## 2. Setup
 
@@ -312,7 +312,9 @@ Measured with `scripts/measure_deployed.py`, which sends real chat questions to 
 | Run | Requests | p50 | p95 | Failures | Fallbacks | Model calls per request | Cost per request | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Local (laptop CPU, qwen2.5:3b) | 8 | 10.5 s | 13.7 s | 0% | 0% | 2.0 | USD 0.00014 | `results/perf_local_smoke.json` |
-| **Deployed [TODO]** | 30 | | | | | | | `results/perf_deployed.json` |
+| **Deployed (public link, laptop CPU behind a Cloudflare tunnel)** | 30 | **10.9 s** | **45.0 s** | **0%** | **0%** | 2.0 | **USD 0.00021** | `results/perf_deployed.json` |
+
+The deployed run was measured on 6 December through the public HTTPS link, so its latency includes the round trip through Cloudflare. The app and Ollama ran on a team laptop with the same models and settings as Compose (`qwen2.5:3b` at temperature 0, cost rate USD 0.05 per hour), on the seeded demo ledger. All 30 requests answered, with 2 model calls each (one to choose the tool, one to phrase the result), and none fell back to the "model unavailable" reply. The median is close to the local run, while the 95th percentile of 45 s comes from the overdue questions (counts and totals over many invoices, where the model writes a longer reply), and is in line with the 37 s p95 of the chat benchmark plus the network. Total cost for the 30 requests was USD 0.0063. The questions come from the dev split of the chat benchmark, cycled in order.
 
 Per-component latency from the benchmark runs (same laptop):
 
