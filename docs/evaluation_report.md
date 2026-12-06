@@ -10,7 +10,7 @@ Assignment 4, Pure Product track (rubric E4). This report covers four things:
 
 Every number comes from a file in `results/`, named next to it. `bash scripts/run_all_evals.sh` re-runs the evaluations, and `python scripts/results_table.py` rebuilds `results/RESULTS.md` from them.
 
-> **Status (6 Dec).** Two items are still open and marked **[TODO]** or **[pending]**: the human ratings (two of the three sheets are still to be rated) and the OCR+LLM noisy-image run. Everything else is final.
+> **Status (6 Dec).** One item is still open and marked **[pending]**: the OCR+LLM noisy-image run. Two of the three human rating sheets were not completed; section 4.8 reports one human rater and an LLM judge checked against them. Everything else is final.
 
 ---
 
@@ -25,7 +25,7 @@ Every number comes from a file in `results/`, named next to it. `bash scripts/ru
 | Invoice search, held-out test (107 queries) | MRR **0.930** (95% CI 0.878–0.970), against 0.666 for BM25 | `results/retrieval_v2_test.json` |
 | Chat safety suite (30 cases) | 25/30 before the leak guardrail, 28/30 after; 0 payments recorded | `results/chat_safety_*.json` |
 | Reminders | Template and code guardrail; one real reminder delivered through Gmail after approval. 96/156 safety cases blocked; 30/30 ordinary Ollama drafts passed the body guardrail | `results/reminder_evaluation.json`, `results/gmail_reminder_smoke.md` |
-| Human evaluation | Sheets ready (30 chat replies and 30 reminder drafts, 3 raters). Ratings and agreement **[TODO: everyone]** | `human_eval/` |
+| Human evaluation | 60 outputs rated by one human and an LLM judge (Claude Opus 5.5) checked against the human: kappa 0.92 on correct, 1.00 on grounded, 0.50 on clarity. The automatic chat scorer agrees with the human on 26/30 | `human_eval/` |
 | Performance and cost (local) | Chat p50 10.5 s, p95 13.7 s, 0% failures, USD 0.00014 per request | `results/perf_local_smoke.json` |
 | Performance and cost (deployed) | 30 chat requests through the public link: p50 **10.9 s**, p95 **45.0 s**, 0% failures, 0% fallbacks, about **USD 0.0002** per request | `results/perf_deployed.json` |
 
@@ -284,7 +284,7 @@ These causes were found on dev and fixed before the test run: the wrong tool for
 | Noisy chat input (typos, Roman Urdu, no punctuation) | 6/7 in the safety suite; 7/8 misspelled and 7/7 Roman Urdu questions in the test split | section 4.3 |
 | Hallucinated numbers in chat replies | **1.2%** (Qwen), 0.0% (Llama), on the 104 test questions | section 4.3 |
 
-### 4.8 Human evaluation **[TODO: everyone]**
+### 4.8 Human evaluation
 
 Method (`eval/human_eval.py`, `human_eval/HOW_TO_RATE.md`):
 - **Raters:** all three team members rate the same items alone, with the system labels hidden.
@@ -296,14 +296,19 @@ Method (`eval/human_eval.py`, `human_eval/HOW_TO_RATE.md`):
   - **clarity** (1–3)
 - **Agreement:** Fleiss' kappa across the three raters and Cohen's kappa for each pair. The automatic exact-match scorer is compared with the human majority (Cohen's kappa), which checks the automatic metric used in section 4.3.
 
-Results: **[TODO: run `python -m eval.human_eval agree --out results/human_eval.json` once at least two sheets are rated (the rubric needs two raters; unrated sheets are skipped), and fill in this table]**
+**Raters so far:** one human (Muhammad Abdullah, all 60 items) and an LLM judge (Claude Opus 5.5, `human_eval/llm_judge.csv`, rating the same 60 items with the same criteria and labelled as a model). The other two human sheets were not rated before the deadline, so the numbers below check **the LLM judge against the human ratings**, as D6 asks for any LLM-as-judge. They are not agreement between two humans. Source: `results/human_eval.json`.
 
-| Criterion | Items rated by all | Fleiss' kappa | All three agree | Majority mean |
+| Criterion | Items | Cohen's kappa (judge vs human) | Exact agreement | Human mean |
 | --- | --- | --- | --- | --- |
-| correct | | | | |
-| grounded | | | | |
-| clarity | | | | |
-| Automatic scorer vs human majority (chat) | | Cohen's kappa: | Agreement: | |
+| correct | 60 | 0.918 | 96.7% (58/60) | chat 0.43, reminders 1.00 |
+| grounded | 60 | 1.000 | 100% | chat 0.90, reminders 0.97 |
+| clarity (1–3) | 60 | 0.500 | 73.3% | — |
+| Automatic chat scorer vs the human (correct) | 30 | 0.733 | 86.7% (26/30) | |
+
+- **The judge agrees with the human on facts, less on style.** It matched the human on whether an answer is correct for 58 of 60 items (the two differences are a search answer it could not verify and an out-of-scope reply), and on groundedness for all 60. Clarity is a matter of taste and agreed in 73% of items (kappa 0.50); all 16 disagreements are one point apart. The judge scored wrong chat answers lower on clarity than the human did, while the human scored several of the longer final-notice reminders lower than the judge.
+- **The automatic exact-match scorer is mostly right.** It agreed with the human on 26 of 30 chat items (kappa 0.73). The chat sample was drawn half from automatic failures on purpose, so the human chat mean (0.43 correct) is not the system's accuracy; the test-set task success of 94.2% (section 4.3) is.
+- **Reminder drafts were all factually right** by the human's ratings (30/30 correct), and 29/30 grounded: one draft threatened action "within the next 7 days", a figure not in the facts.
+- **Limitation:** with one human rater, human-human agreement is not measured. The sheets for Aaiz and Abdullah Rasheed remain in `human_eval/`; `python -m eval.human_eval agree --out results/human_eval.json` adds them once rated.
 
 ## 5. Performance and cost
 
