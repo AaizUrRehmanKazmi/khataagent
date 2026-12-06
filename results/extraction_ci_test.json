@@ -1,0 +1,51 @@
+{
+  "n_test": 77,
+  "boots": 10000,
+  "seed": 42,
+  "macro_accuracy_pct": {
+    "ocr_rules": {
+      "value": 27.1,
+      "ci95": [
+        18.4,
+        36.2
+      ]
+    },
+    "ocr_llm": {
+      "value": 25.2,
+      "ci95": [
+        16.6,
+        34.6
+      ]
+    },
+    "vlm": {
+      "value": 62.6,
+      "ci95": [
+        51.7,
+        73.0
+      ]
+    }
+  },
+  "paired_difference_pct": {
+    "vlm-ocr_rules": {
+      "value": 35.5,
+      "ci95": [
+        20.7,
+        49.7
+      ]
+    },
+    "vlm-ocr_llm": {
+      "value": 37.4,
+      "ci95": [
+        23.5,
+        50.7
+      ]
+    },
+    "ocr_rules-ocr_llm": {
+      "value": 1.9,
+      "ci95": [
+        -5.2,
+        8.9
+      ]
+    }
+  }
+}

@@ -34,6 +34,12 @@ FIX = {
     "null_or_missing_field": "The model returned null for a required field. Evaluation fills placeholders for fields CORD does not have; production queues it.",
     "other_output_failure": "One retry with the validation error, then the review queue (in place). An Ollama abort on repeated tokens shows up here.",
 }
+# The vision model reads the image itself, so the OCR explanations above do not apply to it.
+FIX_VLM = {
+    "no_amount": "The model returned 0 for an amount that is printed on the receipt. Not solved.",
+    "wrong_number": "A different printed number was copied, or a digit was misread. Not solved; the arithmetic checks flag only part of these.",
+    "other_output_failure": "A call that ran past the 300 s timeout. One retry, then the review queue (in place).",
+}
 SHORT = {
     "no_amount": "OCR preprocessing; unreadable text goes to review",
     "separator_as_decimal": "Prompt v2 separator rule; `_clean_number`",
@@ -90,10 +96,11 @@ def build(results: dict, system: str, meta_dir: str | None) -> str:
            "## Failures by cause", "",
            "| Cause | Count | Share of failures | Example ids | Fix and its status |", "| --- | --- | --- | --- | --- |"]
     total = max(len(fails), 1)
+    fix = {**FIX, **(FIX_VLM if system == "vlm" else {})}
     for c in ROOT:
         if c in cats:
             ex = ", ".join(sorted({f["file"] for f in cats[c]})[:3])
-            out.append(f"| {ROOT[c]} | {len(cats[c])} | {len(cats[c]) / total:.0%} | {ex} | {FIX[c]} |")
+            out.append(f"| {ROOT[c]} | {len(cats[c])} | {len(cats[c]) / total:.0%} | {ex} | {fix[c]} |")
     out += ["", f"Total: {len(fails)} failure entries (one per wrong field, plus one per unusable output; a receipt can have several).", ""]
 
     if meta_dir:
@@ -113,7 +120,8 @@ def build(results: dict, system: str, meta_dir: str | None) -> str:
                     wrong += len(sc)
                 else:
                     wrong += sum(f"wrong_{x}" in per_file[s] for x in sc)
-            if files and den:
+            ran = r["n"] == len(masks) or r["n"] == len(files)  # a split that was not run is not scored
+            if files and den and ran:
                 out.append(f"| {split} | {len(files)} | {1 - bad / len(files):.1%} | {1 - wrong / den:.1%} |")
         out += ["", "Prompts and rules were developed on the first receipts and on dev; report the test row.", ""]
 
