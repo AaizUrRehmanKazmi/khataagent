@@ -130,6 +130,13 @@ def fleiss_kappa(table: list[list[int]], labels: list[int]) -> float:
     return 1.0 if pe == 1 else (pbar - pe) / (1 - pe)
 
 
+def _majority(row: list, labels: list):
+    counts = sorted(((row.count(l), l) for l in labels), reverse=True)
+    if counts[0][0] == 0 or (len(counts) > 1 and counts[0][0] == counts[1][0]):
+        return None
+    return counts[0][1]
+
+
 def agreement(sheets: dict[str, dict], key: list[dict]) -> dict:
     names = sorted(sheets)
     out: dict = {"raters": names, "n_items": len(key), "criteria": {}}
@@ -140,11 +147,13 @@ def agreement(sheets: dict[str, dict], key: list[dict]) -> dict:
                                                   [sheets[y][i][c] for i in items], labels), 3)
                  for x, y in combinations(names, 2)}
         exact = sum(len(set(row)) == 1 for row in table) / len(table) if table else float("nan")
-        # majority label per item, used as the human reference
-        majority = {i: max(labels, key=lambda l: row.count(l)) for i, row in zip(items, table)}
+        # majority label per item, used as the human reference; a tie (two raters who
+        # disagree, or three different clarity scores) has no majority and is left out
+        majority = {i: m for i, row in zip(items, table) if (m := _majority(row, labels)) is not None}
         out["criteria"][c] = {"n_rated_by_all": len(items), "fleiss_kappa": round(fleiss_kappa(table, labels), 3),
                               "cohen_kappa_pairs": pairs, "all_agree": round(exact, 3),
-                              "mean_rating": round(sum(majority.values()) / len(majority), 3) if majority else None}
+                              "mean_rating": round(sum(majority.values()) / len(majority), 3) if majority else None,
+                              "no_majority": len(items) - len(majority)}
         if c == "correct":
             # how often the automatic exact-match scorer agrees with the human majority
             chat = [k for k in key if k["component"] == "chat" and k["item"] in majority]
@@ -157,9 +166,11 @@ def agreement(sheets: dict[str, dict], key: list[dict]) -> dict:
     for comp in ("chat", "reminder"):
         its = [k["item"] for k in key if k["component"] == comp]
         if its:
-            out[f"{comp}_majority_means"] = {
-                c: round(sum(max(l, key=lambda l: [sheets[n].get(i, {}).get(c) for n in names].count(l))
-                             for i in its) / len(its), 3) for c, l in CRITERIA.items()}
+            means = {}
+            for c, l in CRITERIA.items():
+                ms = [m for i in its if (m := _majority([sheets[n].get(i, {}).get(c) for n in names], l)) is not None]
+                means[c] = round(sum(ms) / len(ms), 3) if ms else None
+            out[f"{comp}_majority_means"] = means
     return out
 
 
@@ -178,7 +189,16 @@ def main():
         return
     key = json.loads((SHEETS / "key.json").read_text(encoding="utf-8"))
     sheets = {p.stem.removeprefix("sheet_"): read_sheet(p) for p in sorted(SHEETS.glob("sheet_*.csv"))}
+    # a sheet nobody has filled in yet would leave no item rated by everyone, so agreement
+    # is computed over the raters who have rated; the rubric needs at least two
+    blank = [n for n, s in sheets.items() if not any(s.values())]
+    sheets = {n: s for n, s in sheets.items() if n not in blank}
+    if blank:
+        print(f"skipping unrated sheets: {', '.join(blank)}")
+    if len(sheets) < 2:
+        raise SystemExit(f"agreement needs at least two rated sheets; rated so far: {', '.join(sheets) or 'none'}")
     res = agreement(sheets, key)
+    res["skipped_unrated"] = blank
     print(json.dumps(res, indent=2))
     if a.out:
         Path(a.out).write_text(json.dumps(res, indent=2), encoding="utf-8")

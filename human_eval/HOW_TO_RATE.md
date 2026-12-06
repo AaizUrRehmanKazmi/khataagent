@@ -15,7 +15,7 @@ Each of us rates the same 60 items **alone**, without looking at anyone else's s
 
 Do not open `human_eval/key.json` before you finish: it says which model produced each item and what the automatic scorer decided.
 
-When all three sheets are in, `python -m eval.human_eval agree --out results/human_eval.json` reports Fleiss' kappa across the three of us, Cohen's kappa for each pair, and how often the automatic scorer agrees with our majority vote.
+When at least two sheets are rated, `python -m eval.human_eval agree --out results/human_eval.json` reports (sheets nobody has filled in are skipped) Fleiss' kappa across the three of us, Cohen's kappa for each pair, and how often the automatic scorer agrees with our majority vote.
 
 **Reminder rows.** The facts are the customer, invoice number, outstanding amount, due date and days overdue. Rate `correct` 0 if any of these is wrong or missing, and `grounded` 0 if the draft adds a figure or date that isn't in the facts. Judge a subject line or a placeholder such as `[Your Company Name]` under `clarity` only.
 
