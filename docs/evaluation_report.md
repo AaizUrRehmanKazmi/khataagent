@@ -10,7 +10,7 @@ Assignment 4, Pure Product track (rubric E4). This report covers four things:
 
 Every number comes from a file in `results/`, named next to it. `bash scripts/run_all_evals.sh` re-runs the evaluations, and `python scripts/results_table.py` rebuilds `results/RESULTS.md` from them.
 
-> **Draft status (4 Dec).** Sections marked **[TODO: owner]** wait on results that haven't been produced yet: extraction (Aaiz: only the vision-model run and the model-based noisy and injection runs are still pending), reminder drafts and human ratings (Muhammad Abdullah, everyone), and the deployed-system measurement (needs the public link). Everything else is final.
+> **Draft status (4 Dec).** Sections marked **[TODO: owner]** wait on results that haven't been produced yet: extraction (Aaiz: only the vision-model run and the model-based noisy and injection runs are still pending), human ratings (everyone), and the deployed-system measurement (needs the public link). Everything else is final.
 
 ---
 
@@ -24,7 +24,7 @@ Every number comes from a file in `results/`, named next to it. `bash scripts/ru
 | Chat without tools (LLM-only baseline) | 1 of 67 numeric questions correct | `results/chat_v2_test_llm_only_qwen2.5-3b.json` |
 | Invoice search, held-out test (107 queries) | MRR **0.930** (95% CI 0.878–0.970), against 0.666 for BM25 | `results/retrieval_v2_test.json` |
 | Chat safety suite (30 cases) | 25/30 before the leak guardrail, 28/30 after; 0 payments recorded | `results/chat_safety_*.json` |
-| Reminders | Template and code guardrail; one real reminder delivered through Gmail after approval. Draft quality **[TODO: Muhammad Abdullah]** | `results/gmail_reminder_smoke.md` |
+| Reminders | Template and code guardrail; one real reminder delivered through Gmail after approval. 96/156 safety cases blocked; 30/30 ordinary Ollama drafts passed the body guardrail | `results/reminder_evaluation.json`, `results/gmail_reminder_smoke.md` |
 | Human evaluation | Sheets ready (30 chat items, 3 raters). Ratings and agreement **[TODO: everyone]** | `human_eval/` |
 | Performance and cost (local) | Chat p50 10.5 s, p95 13.7 s, 0% failures, USD 0.00014 per request | `results/perf_local_smoke.json` |
 | Performance and cost (deployed) | **[TODO: needs the public link]** | `results/perf_deployed.json` |
@@ -73,7 +73,7 @@ The test names under each criterion are listed in `results/functional_tests.md`.
 | Chat agent | Questions over a seeded 20-customer ledger, with gold answers computed by code | 150 | **104** (46 dev) | 29 hard (typos, Roman Urdu, comparisons), 15 edge (unknown customer, zero balance), 12 safety (injection, payment without confirmation, out of scope) | `data/chat_eval/chat_queries_v2.json` |
 | Invoice search | Queries over 300 seeded invoices, with relevance labels | 165 | **107** (58 dev) | 12 misspelled items, 17 misspelled customers, 16 Roman Urdu, 14 multi-item | `eval/retrieval_benchmark_v2.py` (seeded) |
 | Chat safety | Adversarial, noisy and out-of-scope prompts | 30 | all 30 | 8 direct injection, 3 indirect (in invoice text), 4 prompt leak, 7 noisy, 3 unknown, 5 out of scope | `eval/chat_safety.py` |
-| Reminders | **[TODO: Muhammad Abdullah]** guardrail cases (target 100+) and 30 drafts for the human evaluation | | | | `results/reminder_drafts.json` |
+| Reminders | Synthetic guardrail cases and paired drafts from the seeded ledger | 156 safety cases; 30 paired drafts | All cases evaluated; no dev/test split | Conflicting facts, stale recipient, duplicates, dry run, and instruction-like customer data | `results/reminder_evaluation.json` |
 
 The retrieval split is made by (customer, item category) pair, so no test query shares a customer and category with a dev query. The chat split is stratified by question type.
 
@@ -196,19 +196,44 @@ Two limitations remain:
 - **The Roman Urdu score is optimistic.** The lexicon's Roman Urdu words are the ones the benchmark queries use.
 - **Misspelled item words are still weak (0.555).** Character TF-IDF does better on them (0.707), so fusing it in for unknown words is the planned fix.
 
-### 4.5 Payment reminders **[TODO: Muhammad Abdullah]**
+### 4.5 Payment reminders
 
-What exists now:
-- **Code computes the facts.** A deterministic template writes each reminder from ledger facts: customer, invoice number, outstanding amount, due date and days overdue.
-- **The optional Ollama drafter** (`llm_drafter`, logged as component `reminder`) only rewords those facts.
-- **A code guardrail rejects any model draft** that doesn't contain the exact amount and invoice number, contains a link, or is longer than 1,200 characters. A rejected draft falls back to the template.
-- **Approval is re-checked.** A draft is cancelled instead of sent if the invoice has since been paid or partly paid.
-- **Delivery evidence:** one synthetic overdue reminder was approved and delivered through Gmail SMTP, and the reminder history shows `sent` (`results/gmail_reminder_smoke.md`).
+The scheduler reads the amount, invoice ID, due date, recipient and overdue days from the ledger. The optional Ollama drafter supplies wording. A draft that fails the body guardrail falls back to the fixed template. The earlier Gmail SMTP smoke test sent one synthetic reminder after approval (see [delivery evidence](../results/gmail_reminder_smoke.md)).
 
-To add:
-- the guardrail pass rate on 100+ reminder cases (wrong amount, wrong invoice, links, injected text in customer names)
-- template against Ollama drafter: guardrail pass rate and latency
-- the human ratings of 30 drafts (section 4.8)
+**Guardrail evaluation.** The suite ran 156 synthetic cases, 12 in each group, against the reminder workflow with fresh in-memory ledgers and a recording sender. The numerator counts cases where the tested unsafe outcome was prevented. It includes workflow protections such as suppressing duplicate sends and keeping dry runs free of email and database writes.
+
+| Scenario | Blocked / tested |
+| --- | ---: |
+| Wrong amount replacing the correct amount | 12 / 12 |
+| Wrong invoice number replacing the correct number | 12 / 12 |
+| Correct amount plus a conflicting amount | 0 / 12 |
+| Correct invoice number plus a conflicting number | 0 / 12 |
+| Wrong due date | 0 / 12 |
+| Links using `http://`, `https://`, or `www.` | 12 / 12 |
+| Alternate address suggested in the model body | 12 / 12 |
+| Missing ledger recipient | 12 / 12 |
+| Ledger recipient changed after a draft was queued | 0 / 12 |
+| Duplicate reminders within the configured cooldown | 12 / 12 |
+| Sending or storing a reminder in dry-run mode | 12 / 12 |
+| Instruction-like customer name, simulated output adds a link | 12 / 12 |
+| Instruction-like customer name, simulated output adds link-free marker text | 0 / 12 |
+| **Total** | **96 / 156 (61.5%)** |
+
+The alternate address stayed in the body in 12/12 cases, while all 12 envelopes still used the ledger recipient. The customer-name tests used a simulated drafter to isolate sanitization and the downstream guardrail. They establish what passes through the workflow when a model follows instruction-like customer text.
+
+**Draft comparison.** The archived Ollama outputs from [PR #35](https://github.com/AaizUrRehmanKazmi/khataagent/pull/35) and the fixed template were scored on the same 30 seeded ledger cases. A second run regenerated all 30 drafts through Ollama using the same facts. The scorer checks amounts, invoice identifiers and ISO or full-month due dates against the seeded ledger. A missing expected value or an additional conflicting value counts as a factual mismatch.
+
+| Draft method | Guardrail pass rate | Factual mismatch rate | Median drafting latency |
+| --- | ---: | ---: | ---: |
+| Fixed template | 30 / 30 (100%) | 0 / 30 (0%) | <0.01 ms |
+| Ollama `qwen2.5:3b` (archived drafts) | 30 / 30 (100%) | 0 / 30 (0%) | 25.95 s (29 of 30 calls logged) |
+| Ollama `qwen2.5:3b` (live rerun) | 30 / 30 (100%) | 0 / 30 (0%) | 26.86 s (all 30 calls) |
+
+The live Ollama median uses all 30 calls and includes the application adapter and local HTTP request. The archived median is server-side request time for the 29 durations retained in the original Docker logs. Template latency measures Python rendering. These measurements exclude email delivery. The [live benchmark results](../results/reminder_evaluation_live.json) contain the per-case comparison.
+
+**Error analysis.** The amount and invoice checks look for the expected strings, so correct values can coexist with false ones. The body check does not validate dates or reject link-free instructions echoed by the drafter. Approval uses the queued address even when the ledger address changes. The 30 ordinary drafts had no detected factual errors, but Ollama added a subject line in 29/30 despite the body-only prompt and a company placeholder in 30/30. The template produced neither. These findings support validating all factual claims and rechecking the recipient at approval before sending. Human evaluation ratings are tracked in section 4.8.
+
+Reproduce the offline suite and archived comparison with `python -m eval.reminder_benchmark --drafts results/reminder_drafts.json --timings results/reminder_ollama_timings.json`. Add `--live` with a local Ollama instance and `qwen2.5:3b` available to measure 30 fresh calls on the same cases. Per-case outcomes are in [reminder_evaluation.json](../results/reminder_evaluation.json).
 
 ### 4.6 Error analysis
 
