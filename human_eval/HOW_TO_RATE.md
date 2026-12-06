@@ -1,9 +1,9 @@
 # How to rate (human evaluation, rubric D6)
 
-Each of us rates the same items **alone**, without looking at anyone else's sheet. It takes about 30 minutes.
+Each of us rates the same 60 items **alone**, without looking at anyone else's sheet: 30 chat replies (`chat-01` to `chat-30`) and 30 reminder drafts (`reminder-01` to `reminder-30`). It takes about 45 minutes.
 
 1. `git pull`, then open your own sheet: `human_eval/sheet_aaiz.csv`, `sheet_rasheed.csv` or `sheet_mabdullah.csv` (Excel or Google Sheets).
-2. For every row, read the **input** (the question), the **facts** (exactly what the tools returned to the model) and the **output** (what the user saw). Fill in three columns:
+2. For every row, read the **input** (the question, or "payment reminder"), the **facts** (exactly what the tools returned to the model, or for a reminder the ledger facts the draft was written from) and the **output** (what the user saw, or the draft email). Fill in three columns:
 
 | Column | Value | Meaning |
 | --- | --- | --- |
@@ -17,4 +17,6 @@ Do not open `human_eval/key.json` before you finish: it says which model produce
 
 When all three sheets are in, `python -m eval.human_eval agree --out results/human_eval.json` reports Fleiss' kappa across the three of us, Cohen's kappa for each pair, and how often the automatic scorer agrees with our majority vote.
 
-Reminder drafts are added to the sheets once the reminder drafter runs on Ollama (`--reminders results/reminder_drafts.json`); the sheets will be regenerated then, so wait for that before rating.
+**Reminder rows.** The facts are the customer, invoice number, outstanding amount, due date and days overdue. Rate `correct` 0 if any of these is wrong or missing, and `grounded` 0 if the draft adds a figure or date that isn't in the facts. Judge a subject line or a placeholder such as `[Your Company Name]` under `clarity` only.
+
+The 30 chat rows are unchanged from the first version of the sheets; the 30 reminder rows were added from `results/reminder_drafts.json`.

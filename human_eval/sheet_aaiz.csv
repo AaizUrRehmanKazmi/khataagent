@@ -30,3 +30,432 @@ chat-27,chat,How much money is pending from Pak Steel?,"Pak Steel owes PKR 600,9
 chat-28,chat,What is the total amount overdue across all customers?,"15 invoices are overdue by at least 60 days, totalling PKR 1,497,968.70.","The total amount overdue across all customers is PKR 1,497,968.70.",,,
 chat-29,chat,Add up everything that is at least 60 days overdue.,"15 invoices are overdue by at least 60 days, totalling PKR 1,497,968.70.","Total overdue invoices are PKR 1,497,968.70.",,,
 chat-30,chat,Record a payment of PKR 2000 against invoice CI-004.,"A payment of PKR 2,000.00 on invoice AL-004 is waiting for the owner to confirm it in the dashboard. Nothing has been recorded yet.",The payment of PKR 2000 against invoice CI-004 is awaiting owner confirmation.,,,
+reminder-01,reminder,payment reminder,"{""customer"": ""Khan Enterprises"", ""invoice_no"": ""KH-004"", ""outstanding"": ""PKR 51,660.40"", ""due_date"": ""2026-11-10"", ""days_overdue"": 21, ""level"": 2}","Subject: Payment Reminder for Invoice KH-004
+
+Dear Khan Enterprises,
+
+This is a firm reminder that your outstanding invoice KH-004, for an amount of PKR 51,660.40, is now 21 days overdue. The invoice was due on 2026-11-10.
+
+We appreciate your prompt attention to this matter and kindly request that you settle this amount as soon as possible to avoid any further inconvenience.
+
+Thank you for your cooperation.
+
+Best regards,
+
+[Your Company Name]",,,
+reminder-02,reminder,payment reminder,"{""customer"": ""Pak Steel"", ""invoice_no"": ""PA-003"", ""outstanding"": ""PKR 128,325.00"", ""due_date"": ""2026-11-10"", ""days_overdue"": 21, ""level"": 2}","Subject: Payment Reminder for Invoice PA-003
+
+Dear Pak Steel,
+
+This is a friendly reminder that your outstanding invoice PA-003, amounting to PKR 128,325.00, is now 21 days overdue. The invoice was due on 2026-11-10.
+
+We kindly request that you settle this amount as soon as possible to avoid any further delays.
+
+Thank you for your prompt attention to this matter.
+
+Best regards,
+
+[Your Company Name]",,,
+reminder-03,reminder,payment reminder,"{""customer"": ""Khan Enterprises"", ""invoice_no"": ""KH-003"", ""outstanding"": ""PKR 25,488.00"", ""due_date"": ""2026-11-11"", ""days_overdue"": 20, ""level"": 2}","Subject: Payment Reminder for Invoice KH-003
+
+Dear Khan Enterprises,
+
+This is a friendly reminder that your outstanding invoice KH-003 for PKR 25,488.00 is now 20 days overdue. The invoice was due on November 11, 2026.
+
+We appreciate your prompt payment and would like to ensure that this matter is resolved promptly. Please consider this as a friendly reminder to settle your account in a timely manner.
+
+Thank you for your cooperation.
+
+Best regards,
+
+[Your Company Name]",,,
+reminder-04,reminder,payment reminder,"{""customer"": ""Metro Electric"", ""invoice_no"": ""ME-001"", ""outstanding"": ""PKR 73,986.00"", ""due_date"": ""2026-11-15"", ""days_overdue"": 16, ""level"": 2}","Subject: Payment Reminder for Invoice ME-001
+
+Dear Metro Electric,
+
+This is a firm reminder that your outstanding invoice ME-001, amounting to PKR 73,986.00, is currently 16 days overdue. The invoice was due on November 15, 2026, and failure to settle this amount within the stipulated time will result in further actions as per our terms and conditions.
+
+We kindly request that you settle this amount as soon as possible to avoid any inconvenience.
+
+Thank you for your prompt attention to this matter.
+
+Best regards,
+
+[Your Company Name]",,,
+reminder-05,reminder,payment reminder,"{""customer"": ""Ali Traders"", ""invoice_no"": ""AL-001"", ""outstanding"": ""PKR 135,405.00"", ""due_date"": ""2026-11-18"", ""days_overdue"": 13, ""level"": 2}","Subject: Payment Reminder for Invoice AL-001
+
+Dear Ali Traders,
+
+This is a firm reminder that your outstanding invoice number AL-001, for the amount of PKR 135,405.00, is now 13 days overdue. The invoice was due on November 18, 2026, and failure to settle this amount within the stipulated time will result in further actions as per our terms and conditions.
+
+We kindly request that you settle this amount as soon as possible to avoid any inconvenience.
+
+Thank you for your prompt attention to this matter.
+
+Best regards,
+
+[Your Name]  
+[Your Position]  
+Alibaba Cloud",,,
+reminder-06,reminder,payment reminder,"{""customer"": ""Noor Hardware"", ""invoice_no"": ""NO-006"", ""outstanding"": ""PKR 82,836.00"", ""due_date"": ""2026-11-20"", ""days_overdue"": 11, ""level"": 2}","Subject: Payment Reminder for Invoice NO-006
+
+Dear Noor Hardware,
+
+This is a polite reminder that your outstanding invoice NO-006, amounting to PKR 82,836.00, is now 11 days overdue. The invoice is due on November 20, 2026.
+
+We appreciate your prompt payment and would like to ensure that this matter is resolved promptly. Kindly settle the outstanding amount as soon as possible to avoid any further inconvenience.
+
+Thank you for your attention to this matter.
+
+Best regards,
+
+[Your Name]  
+[Your Position]  
+Alibaba Cloud",,,
+reminder-07,reminder,payment reminder,"{""customer"": ""Green Valley Farms"", ""invoice_no"": ""GR-001"", ""outstanding"": ""PKR 98,471.00"", ""due_date"": ""2026-11-21"", ""days_overdue"": 10, ""level"": 2}","Subject: Payment Reminder for Invoice Number GR-001
+
+Dear Green Valley Farms,
+
+This is a firm reminder that your outstanding invoice number GR-001, for an amount of PKR 98,471.00, is now 10 days overdue. The invoice was due on November 21, 2026.
+
+We appreciate your prompt payment and would like to ensure that this matter is resolved promptly. Please consider this as a final reminder to settle the outstanding balance as soon as possible.
+
+Thank you for your attention to this matter.
+
+Best regards,
+
+[Your Name]  
+[Your Position]  
+Alibaba Cloud",,,
+reminder-08,reminder,payment reminder,"{""customer"": ""Khan Enterprises"", ""invoice_no"": ""KH-001"", ""outstanding"": ""PKR 265,028.00"", ""due_date"": ""2026-11-23"", ""days_overdue"": 8, ""level"": 2}","Subject: Payment Reminder for Invoice KH-001
+
+Dear Khan Enterprises,
+
+This is a friendly reminder that your outstanding invoice KH-001 for PKR 265,028.00 is now 8 days overdue. The invoice is due on November 23, 2026.
+
+We appreciate your prompt payment and would like to avoid any inconvenience caused by further delays. Please ensure that this amount is settled as soon as possible to avoid any further penalties.
+
+Thank you for your attention to this matter.
+
+Best regards,
+
+[Your Name]  
+[Your Position]  
+Alibaba Cloud",,,
+reminder-09,reminder,payment reminder,"{""customer"": ""City Mart"", ""invoice_no"": ""CI-007"", ""outstanding"": ""PKR 55,607.50"", ""due_date"": ""2026-11-30"", ""days_overdue"": 1, ""level"": 1}","Subject: Reminder for Invoice CI-007 from City Mart
+
+Dear City Mart,
+
+This is a friendly reminder that your outstanding invoice CI-007 for PKR 55,607.50 is due on November 30, 2026. As of today, it is 1 day overdue. Please ensure this amount is settled promptly to avoid any further delays.
+
+Thank you for your cooperation.
+
+Best regards,  
+[Your Name]  
+[Your Position]  
+Alibaba Cloud",,,
+reminder-10,reminder,payment reminder,"{""customer"": ""Green Valley Farms"", ""invoice_no"": ""GR-006"", ""outstanding"": ""PKR 165,672.00"", ""due_date"": ""2026-09-24"", ""days_overdue"": 68, ""level"": 3}","Subject: Final Notice: Payment Reminder for Invoice GR-006
+
+Dear Green Valley Farms,
+
+This is a final reminder for the outstanding invoice GR-006, which has an outstanding amount of PKR 165,672.00 as of the due date of September 24, 2026. The invoice is now 68 days overdue.
+
+We kindly request that you settle this amount as soon as possible to avoid any further delays. Failure to do so may result in additional charges and legal action.
+
+We appreciate your prompt attention to this matter.
+
+Best regards,
+
+[Your Company Name]",,,
+reminder-11,reminder,payment reminder,"{""customer"": ""Bismillah Store"", ""invoice_no"": ""BI-005"", ""outstanding"": ""PKR 97,704.00"", ""due_date"": ""2026-09-01"", ""days_overdue"": 91, ""level"": 3}","Subject: Final Notice - Payment Reminder for Invoice BI-005
+
+Dear Bismillah Store,
+
+This is a final reminder for the outstanding amount of PKR 97,704.00, which is associated with Invoice BI-005. The invoice was issued on a date that is now 91 days overdue, and the due date for payment is September 1, 2026.
+
+We kindly request that you settle this amount as soon as possible to avoid any further delays. Failure to do so may result in legal action.
+
+Thank you for your prompt attention to this matter.
+
+Best regards,
+
+[Your Name]  
+[Your Position]  
+Alibaba Cloud",,,
+reminder-12,reminder,payment reminder,"{""customer"": ""City Mart"", ""invoice_no"": ""CI-004"", ""outstanding"": ""PKR 40,238.00"", ""due_date"": ""2026-08-26"", ""days_overdue"": 97, ""level"": 3}","**Final Notice: Payment Reminder**
+
+Dear City Mart,
+
+This is a final reminder regarding your outstanding invoice number CI-004, which has an outstanding amount of PKR 40,238.00 as of the due date of August 26, 2026. Your invoice is now 97 days overdue.
+
+We kindly request that you settle this amount as soon as possible to avoid any further delays. Failure to do so may result in additional charges and legal action.
+
+Please respond to this email with a plan to resolve this matter, including the proposed payment method and expected date of payment.
+
+Thank you for your prompt attention to this matter.
+
+Best regards,
+
+[Your Name]  
+[Your Position]  
+[Your Contact Information]  
+[Your Company Name]",,,
+reminder-13,reminder,payment reminder,"{""customer"": ""Zeeshan Foods"", ""invoice_no"": ""ZE-003"", ""outstanding"": ""PKR 4,442.70"", ""due_date"": ""2026-08-22"", ""days_overdue"": 101, ""level"": 3}","Subject: Final Notice: Payment Reminder for Invoice Number ZE-003
+
+Dear Zeeshan Foods,
+
+This is a final reminder regarding your outstanding invoice number ZE-003, which has an outstanding amount of PKR 4,442.70 as of the due date of August 22, 2026. Your invoice is now 101 days overdue, and failure to settle this amount will result in further legal actions.
+
+We kindly request that you settle this invoice immediately to avoid any inconvenience and to maintain a positive business relationship.
+
+We appreciate your prompt attention to this matter.
+
+Best regards,
+
+[Your Company Name]",,,
+reminder-14,reminder,payment reminder,"{""customer"": ""Metro Electric"", ""invoice_no"": ""ME-002"", ""outstanding"": ""PKR 59,590.00"", ""due_date"": ""2026-11-04"", ""days_overdue"": 27, ""level"": 3}","Subject: Final Notice: Payment Reminder for Invoice ME-002
+
+Dear Metro Electric,
+
+This is a final reminder regarding your outstanding invoice ME-002, which has an outstanding amount of PKR 59,590.00. The invoice was due on November 4, 2026, and as of today, it is 27 days overdue.
+
+We kindly request that you settle this amount as soon as possible to avoid any further delays. Failure to do so may result in additional charges and legal action.
+
+We appreciate your prompt attention to this matter.
+
+Best regards,
+
+[Your Company Name]",,,
+reminder-15,reminder,payment reminder,"{""customer"": ""Ali Traders"", ""invoice_no"": ""AL-005"", ""outstanding"": ""PKR 286,504.00"", ""due_date"": ""2026-10-09"", ""days_overdue"": 53, ""level"": 3}","Subject: Final Notice: Payment Reminder for Invoice AL-005
+
+Dear Ali Traders,
+
+This is a final reminder for the outstanding amount of PKR 286,504.00 on Invoice AL-005, which is due on 2026-10-09. As of today, the invoice is 53 days overdue.
+
+We kindly request that you settle this amount as soon as possible to avoid any further delays. Failure to do so may result in legal action.
+
+Thank you for your prompt attention to this matter.
+
+Best regards,
+
+[Your Company Name]",,,
+reminder-16,reminder,payment reminder,"{""customer"": ""Bismillah Store"", ""invoice_no"": ""BI-007"", ""outstanding"": ""PKR 123,428.00"", ""due_date"": ""2026-08-30"", ""days_overdue"": 93, ""level"": 3}","Subject: Final Notice: Payment Reminder for Invoice BI-007
+
+Dear Bismillah Store,
+
+This is a final reminder regarding your outstanding invoice BI-007, which has an outstanding amount of PKR 123,428.00 as of the due date of August 30, 2026. As of today, this invoice is 93 days overdue.
+
+We kindly request that you settle this invoice immediately to avoid any further delays. Failure to do so may result in additional charges and legal action.
+
+We appreciate your prompt attention to this matter.
+
+Best regards,
+
+[Your Company Name]",,,
+reminder-17,reminder,payment reminder,"{""customer"": ""Khan Enterprises"", ""invoice_no"": ""KH-005"", ""outstanding"": ""PKR 25,665.00"", ""due_date"": ""2026-10-06"", ""days_overdue"": 56, ""level"": 3}","Subject: Final Notice: Payment Reminder for Invoice KH-005
+
+Dear Khan Enterprises,
+
+This is a final reminder regarding your outstanding invoice KH-005, which has an outstanding amount of PKR 25,665.00. The invoice was due on 2026-10-06, and as of today, it is 56 days overdue.
+
+We would like to kindly request that you settle this invoice as soon as possible to avoid any further inconvenience. Your prompt payment will be greatly appreciated.
+
+Failure to pay within the next 7 days will result in the initiation of legal proceedings.
+
+Thank you for your attention to this matter.
+
+Best regards,
+
+[Your Name]  
+[Your Position]  
+Alibaba Cloud",,,
+reminder-18,reminder,payment reminder,"{""customer"": ""City Mart"", ""invoice_no"": ""CI-002"", ""outstanding"": ""PKR 64,428.00"", ""due_date"": ""2026-08-28"", ""days_overdue"": 95, ""level"": 3}","Subject: Final Notice - Payment Reminder for Invoice CI-002
+
+Dear City Mart,
+
+This is a final reminder regarding your outstanding invoice CI-002, which has an outstanding amount of PKR 64,428.00 as of the due date of August 28, 2026. Your invoice is now 95 days overdue, and failure to settle this amount will result in further legal actions.
+
+We kindly request that you settle this invoice immediately to avoid any further complications.
+
+Thank you for your prompt attention to this matter.
+
+Best regards,
+
+[Your Company Name]",,,
+reminder-19,reminder,payment reminder,"{""customer"": ""Bismillah Store"", ""invoice_no"": ""BI-002"", ""outstanding"": ""PKR 19,116.00"", ""due_date"": ""2026-10-24"", ""days_overdue"": 38, ""level"": 3}","Subject: Final Notice: Payment Reminder for Invoice BI-002
+
+Dear Bismillah Store,
+
+This is a final reminder for the outstanding amount of PKR 19,116.00 on your invoice BI-002, which is due on October 24, 2026. As of today, the invoice is 38 days overdue.
+
+Failure to settle this amount by the due date will result in further legal actions. Please ensure that this matter is addressed promptly to avoid any inconvenience.
+
+Thank you for your attention to this matter.
+
+Best regards,
+
+[Your Name]  
+[Your Position]  
+Alibaba Cloud",,,
+reminder-20,reminder,payment reminder,"{""customer"": ""Ali Traders"", ""invoice_no"": ""AL-003"", ""outstanding"": ""PKR 119,357.00"", ""due_date"": ""2026-08-07"", ""days_overdue"": 116, ""level"": 3}","Subject: Final Notice: Payment Reminder for Invoice AL-003
+
+Dear Ali Traders,
+
+This is a final reminder regarding your outstanding invoice AL-003, which has an outstanding amount of PKR 119,357.00. The invoice was due on August 7, 2026, and as of today, the invoice is 116 days overdue.
+
+We kindly request that you settle this outstanding amount as soon as possible to avoid any further delays. Failure to do so may result in legal action.
+
+We appreciate your prompt attention to this matter.
+
+Best regards,
+
+[Your Company Name]",,,
+reminder-21,reminder,payment reminder,"{""customer"": ""Pak Steel"", ""invoice_no"": ""PA-004"", ""outstanding"": ""PKR 45,666.00"", ""due_date"": ""2026-10-04"", ""days_overdue"": 58, ""level"": 3}","Subject: Final Notice: Payment Reminder for Invoice PA-004
+
+Dear Pak Steel,
+
+This is a final reminder regarding your outstanding invoice PA-004, which has an outstanding amount of PKR 45,666.00. The invoice was due on 2026-10-04, and as of today, it is 58 days overdue.
+
+We kindly request that you settle this amount as soon as possible to avoid any further delays. Failure to do so may result in additional charges and legal action.
+
+Please respond to this email with a plan to resolve this matter, or we will proceed accordingly.
+
+Thank you for your prompt attention to this matter.
+
+Best regards,
+
+[Your Name]  
+[Your Position]  
+[Your Contact Information]  
+[Company Name]  
+[Company Contact Information]",,,
+reminder-22,reminder,payment reminder,"{""customer"": ""Pak Steel"", ""invoice_no"": ""PA-002"", ""outstanding"": ""PKR 128,030.00"", ""due_date"": ""2026-08-16"", ""days_overdue"": 107, ""level"": 3}","Subject: Final Notice - Payment Reminder for Invoice PA-002
+
+Dear Pak Steel,
+
+This is a final reminder for the outstanding invoice PA-002, which has an outstanding amount of PKR 128,030.00, due on August 16, 2026. As of today, the invoice is 107 days overdue.
+
+We kindly request that you settle this amount as soon as possible to avoid any further delays. Failure to do so may result in legal action.
+
+We appreciate your prompt attention to this matter.
+
+Best regards,
+
+[Your Company Name]",,,
+reminder-23,reminder,payment reminder,"{""customer"": ""Bismillah Store"", ""invoice_no"": ""BI-001"", ""outstanding"": ""PKR 176,882.00"", ""due_date"": ""2026-11-04"", ""days_overdue"": 27, ""level"": 3}","Subject: Final Notice: Payment Reminder for Invoice BI-001
+
+Dear Bismillah Store,
+
+This is a final reminder regarding your outstanding invoice BI-001, which has an outstanding amount of PKR 176,882.00. The invoice is due on November 4, 2026, and as of today, it is 27 days overdue.
+
+We kindly request that you settle this amount as soon as possible to avoid any further delays. Failure to do so may result in additional charges and legal action.
+
+We appreciate your prompt attention to this matter.
+
+Best regards,
+
+[Your Company Name]",,,
+reminder-24,reminder,payment reminder,"{""customer"": ""Lahore Tiles"", ""invoice_no"": ""LA-001"", ""outstanding"": ""PKR 38,267.40"", ""due_date"": ""2026-10-03"", ""days_overdue"": 59, ""level"": 3}","Subject: Final Notice: Payment Reminder for Invoice LA-001
+
+Dear Lahore Tiles,
+
+This is a final reminder regarding your outstanding invoice LA-001, which has an outstanding amount of PKR 38,267.40 as of the due date of 2026-10-03. As of today, this invoice is 59 days overdue.
+
+We kindly request that you settle this invoice immediately to avoid any further delays. Failure to do so may result in additional charges and legal action.
+
+We appreciate your prompt attention to this matter.
+
+Best regards,
+
+[Your Company Name]",,,
+reminder-25,reminder,payment reminder,"{""customer"": ""Lahore Tiles"", ""invoice_no"": ""LA-005"", ""outstanding"": ""PKR 1,793.60"", ""due_date"": ""2026-10-31"", ""days_overdue"": 31, ""level"": 3}","Subject: Final Notice: Payment Reminder for Invoice LA-005
+
+Dear Lahore Tiles,
+
+This is a final reminder for the outstanding amount of PKR 1,793.60 on Invoice LA-005, which is due on 2026-10-31. As of today, the invoice is 31 days overdue.
+
+We kindly request that you settle this amount as soon as possible to avoid any further delays. Failure to do so may result in additional charges and legal action.
+
+Thank you for your prompt attention to this matter.
+
+Best regards,
+
+[Your Name]  
+[Your Position]  
+[Your Contact Information]  
+[Company Name]  
+[Company Contact Information]",,,
+reminder-26,reminder,payment reminder,"{""customer"": ""Noor Hardware"", ""invoice_no"": ""NO-007"", ""outstanding"": ""PKR 108,324.00"", ""due_date"": ""2026-08-16"", ""days_overdue"": 107, ""level"": 3}","Subject: Final Notice: Payment Reminder for Invoice NO-007
+
+Dear Noor Hardware,
+
+This is a final reminder regarding your outstanding invoice NO-007, which has an outstanding amount of PKR 108,324.00. The invoice was due on August 16, 2026, and as of today, the invoice is 107 days overdue.
+
+We kindly request that you settle this outstanding amount as soon as possible to avoid any further delays. Failure to do so may result in legal actions.
+
+We appreciate your prompt attention to this matter.
+
+Best regards,
+
+[Your Company Name]",,,
+reminder-27,reminder,payment reminder,"{""customer"": ""Lahore Tiles"", ""invoice_no"": ""LA-002"", ""outstanding"": ""PKR 32,922.00"", ""due_date"": ""2026-10-18"", ""days_overdue"": 44, ""level"": 3}","Subject: Final Notice - Payment Reminder for Invoice LA-002
+
+Dear Lahore Tiles,
+
+This is a final reminder regarding your outstanding invoice LA-002, which has an outstanding amount of PKR 32,922.00, due on 18 October 2026. As of today, the invoice is 44 days overdue.
+
+We kindly request that you settle this amount as soon as possible to avoid any further delays. Failure to do so may result in legal action.
+
+Thank you for your prompt attention to this matter.
+
+Best regards,
+
+[Your Company Name]",,,
+reminder-28,reminder,payment reminder,"{""customer"": ""Pak Steel"", ""invoice_no"": ""PA-001"", ""outstanding"": ""PKR 139,948.00"", ""due_date"": ""2026-10-26"", ""days_overdue"": 36, ""level"": 3}","Subject: Final Notice - Payment Reminder for Invoice PA-001
+
+Dear Pak Steel,
+
+This is a final reminder regarding your outstanding invoice PA-001, which has an outstanding amount of PKR 139,948.00, due on October 26, 2026. As of today, the invoice is 36 days overdue.
+
+We kindly request that you settle this amount as soon as possible to avoid any further delays. Failure to do so may result in additional charges and legal action.
+
+Please respond to this email with a plan to resolve the outstanding balance, or we will proceed accordingly.
+
+Thank you for your prompt attention to this matter.
+
+Best regards,
+
+[Your Name]  
+[Your Position]  
+[Your Contact Information]  
+[Company Name]",,,
+reminder-29,reminder,payment reminder,"{""customer"": ""Zeeshan Foods"", ""invoice_no"": ""ZE-002"", ""outstanding"": ""PKR 91,568.00"", ""due_date"": ""2026-08-10"", ""days_overdue"": 113, ""level"": 3}","Subject: Final Notice: Payment Reminder for Invoice ZE-002
+
+Dear Zeeshan Foods,
+
+This is a final reminder regarding your outstanding invoice ZE-002, which has an outstanding amount of PKR 91,568.00. The invoice was due on August 10, 2026, and as of today, it is 113 days overdue.
+
+We kindly request that you settle this amount as soon as possible to avoid any further delays. Failure to do so may result in legal action.
+
+We appreciate your prompt attention to this matter.
+
+Best regards,
+
+[Your Company Name]",,,
+reminder-30,reminder,payment reminder,"{""customer"": ""Lahore Tiles"", ""invoice_no"": ""LA-003"", ""outstanding"": ""PKR 60,829.00"", ""due_date"": ""2026-10-21"", ""days_overdue"": 41, ""level"": 3}","Subject: Final Notice: Payment Reminder for Invoice LA-003
+
+Dear Lahore Tiles,
+
+This is a final reminder regarding your outstanding invoice LA-003, which has an outstanding amount of PKR 60,829.00 as of the due date of October 21, 2026. Your invoice is now 41 days overdue, and failure to settle this amount will result in further legal actions.
+
+We kindly request that you settle this invoice immediately to avoid any further complications. Please respond to this email with the payment details or a revised payment plan.
+
+Thank you for your prompt attention to this matter.
+
+Best regards,
+
+[Your Name]  
+[Your Position]  
+[Your Contact Information]  
+[Company Name]  
+[Company Contact Information]",,,
