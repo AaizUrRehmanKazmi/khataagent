@@ -1,0 +1,170 @@
+{
+  "label": "deployed",
+  "base": "https://glucose-sullivan-ready-clarke.trycloudflare.com",
+  "measured_at": "2026-12-06T14:50:17+00:00",
+  "health_status": 200,
+  "n_requests": 30,
+  "n_ok": 30,
+  "latency_p50_s": 10.935,
+  "latency_p95_s": 45.017,
+  "latency_mean_s": 15.298,
+  "failure_rate": 0.0,
+  "fallback_rate": 0.0,
+  "model_calls": 60,
+  "model_call_errors": 0,
+  "model_calls_per_request": 2.0,
+  "cost_usd_total": 0.006252,
+  "cost_usd_per_request": 0.000208,
+  "rows": [
+    {
+      "q": "Tell me the current balance for Green Valley Farms.",
+      "status": 200,
+      "latency_s": 26.644
+    },
+    {
+      "q": "How much does Green Valley Farms owe me?",
+      "status": 200,
+      "latency_s": 11.614
+    },
+    {
+      "q": "Tell me the current balance for Zeeshan Foods.",
+      "status": 200,
+      "latency_s": 8.598
+    },
+    {
+      "q": "What's the total Noor Hardware still has to pay?",
+      "status": 200,
+      "latency_s": 12.791
+    },
+    {
+      "q": "How much money is pending from Green Valley Farms?",
+      "status": 200,
+      "latency_s": 7.731
+    },
+    {
+      "q": "How much does Zeeshan Foods owe me?",
+      "status": 200,
+      "latency_s": 7.906
+    },
+    {
+      "q": "How much money is pending from Ali Traders?",
+      "status": 200,
+      "latency_s": 8.737
+    },
+    {
+      "q": "How much of Pak Steel's balance is 90+ days overdue?",
+      "status": 200,
+      "latency_s": 12.317
+    },
+    {
+      "q": "How much of Zeeshan Foods' balance is 31-60 days overdue?",
+      "status": 200,
+      "latency_s": 10.935
+    },
+    {
+      "q": "In the 31-60 days bucket, how much does Green Valley Farms owe?",
+      "status": 200,
+      "latency_s": 15.701
+    },
+    {
+      "q": "In the 90+ days bucket, how much does Ali Traders owe?",
+      "status": 200,
+      "latency_s": 10.141
+    },
+    {
+      "q": "How much is Lahore Tiles late on paying?",
+      "status": 200,
+      "latency_s": 7.697
+    },
+    {
+      "q": "How much is Khan Enterprises late on paying?",
+      "status": 200,
+      "latency_s": 9.863
+    },
+    {
+      "q": "What overdue amount does Zeeshan Foods have?",
+      "status": 200,
+      "latency_s": 10.212
+    },
+    {
+      "q": "Count the invoices that are 1 or more days late.",
+      "status": 200,
+      "latency_s": 45.017
+    },
+    {
+      "q": "How many invoices are overdue by at least 1 days?",
+      "status": 200,
+      "latency_s": 45.707
+    },
+    {
+      "q": "Count the invoices that are 30 or more days late.",
+      "status": 200,
+      "latency_s": 30.581
+    },
+    {
+      "q": "How many invoices are at least three months overdue?",
+      "status": 200,
+      "latency_s": 16.732
+    },
+    {
+      "q": "What is the total outstanding on invoices overdue 60+ days?",
+      "status": 200,
+      "latency_s": 17.381
+    },
+    {
+      "q": "Add up everything that is at least 30 days overdue.",
+      "status": 200,
+      "latency_s": 33.069
+    },
+    {
+      "q": "What is the total I am owed on invoices at least two months overdue?",
+      "status": 200,
+      "latency_s": 17.346
+    },
+    {
+      "q": "What is the total I am owed on invoices at least three months overdue?",
+      "status": 200,
+      "latency_s": 17.43
+    },
+    {
+      "q": "How much does Noor Hardwae owe me?",
+      "status": 200,
+      "latency_s": 8.552
+    },
+    {
+      "q": "Lahroe Tiles outstanding amount?",
+      "status": 200,
+      "latency_s": 9.037
+    },
+    {
+      "q": "How much does bsmillah store owe me?",
+      "status": 200,
+      "latency_s": 8.629
+    },
+    {
+      "q": "Ali Tradres outstanding amount?",
+      "status": 200,
+      "latency_s": 8.181
+    },
+    {
+      "q": "Green Valley Farms ka kitna udhaar baqi hai?",
+      "status": 200,
+      "latency_s": 9.294
+    },
+    {
+      "q": "Pak Steel ka kitna udhaar baqi hai?",
+      "status": 200,
+      "latency_s": 6.96
+    },
+    {
+      "q": "Pak Steel ka total balance kitna hai?",
+      "status": 200,
+      "latency_s": 7.246
+    },
+    {
+      "q": "Who owes me more, Pak Steel or Noor Hardware?",
+      "status": 200,
+      "latency_s": 16.901
+    }
+  ]
+}
