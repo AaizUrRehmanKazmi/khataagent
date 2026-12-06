@@ -310,6 +310,8 @@ Method (`eval/human_eval.py`, `human_eval/HOW_TO_RATE.md`):
 - **Reminder drafts were all factually right** by the human's ratings (30/30 correct), and 29/30 grounded: one draft threatened action "within the next 7 days", a figure not in the facts.
 - **Limitation:** with one human rater, human-human agreement is not measured. The sheets for Aaiz and Abdullah Rasheed remain in `human_eval/`; `python -m eval.human_eval agree --out results/human_eval.json` adds them once rated.
 
+The vision model is the most accurate extractor (62.6%) but takes about 137 s per receipt on a laptop, so the live demo link runs OCR + language model (about 36 s, 25.2%) and relies on the review queue for doubtful bills.
+
 ## 5. Performance and cost
 
 Measured with `scripts/measure_deployed.py`, which sends real chat questions to the running system. Latency is end to end, timed at the client. Failures and fallbacks, and cost, are read from the server's own call log (`/llm-stats`). Ollama has no per-token price, so cost is machine time: `KHATA_LOCAL_COST_PER_HOUR` × model latency, set to **USD 0.05 per hour** as an estimate for a small CPU VM.
