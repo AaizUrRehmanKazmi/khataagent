@@ -55,6 +55,9 @@ RULES = [
     ("test_retrieval", "query_type", "E"), ("test_retrieval", "score_reports", "E"),
     ("test_retrieval", "semantic_phrases", "E"), ("test_retrieval", "", "F6"),
     ("test_safety", "", "S"),
+    # product extraction code (app/extractor.py), not evaluation tooling
+    ("test_ocr_rules", "", "F2"), ("test_ocr_preprocess", "", "F2"), ("test_local_model_output", "", "F2"),
+    ("test_extraction_robustness", "", "R"),
 ]
 
 

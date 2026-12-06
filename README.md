@@ -4,7 +4,13 @@
 
 KhataAgent turns phone photos of shop invoices into a validated credit ledger (*khata*), answers balance questions in plain language, and drafts payment reminders that are checked against the ledger before anything is sent. Generative AI reads, chooses and phrases; deterministic code owns every number.
 
-> AI-4009 Generative AI, FAST-NUCES · Assignment 3 · **Pure Product** track
+> AI-4009 Generative AI, FAST-NUCES · Assignment 4 · **Pure Product** track
+
+**Current status (6 Dec 2026):**
+- All core features (F1–F8) run end to end with local models in Ollama.
+- Every AI component is evaluated on a held-out test set against alternatives (see [Evaluation](#evaluation)).
+- CI runs the tests, the Docker build and secret scanning on every push.
+- Public deployment: a run through a public HTTPS link was measured on 6 Dec (report section 5). The link for the evaluation period is still being set up, and this README will be updated with it.
 
 ---
 
@@ -14,12 +20,12 @@ KhataAgent turns phone photos of shop invoices into a validated credit ledger (*
 - [Features](#features)
 - [Architecture](#architecture)
 - [Quick start](#quick-start)
+- [Deployment](#deployment)
 - [Configuration](#configuration)
-- [Product documentation](#product-documentation)
+- [Documentation](#documentation)
 - [Evaluation](#evaluation)
 - [Project structure](#project-structure)
-- [Testing](#testing)
-- [Data and labelling](#data-and-labelling)
+- [Testing and CI](#testing-and-ci)
 - [Status and roadmap](#status-and-roadmap)
 - [Known limitations](#known-limitations)
 - [Team](#team)
@@ -47,10 +53,10 @@ KhataAgent's core design rule:
 | F2 | Extract supplier, customer, dates, line items, tax and total into a Pydantic schema, with one retry that feeds the validation error back | Done |
 | F3 | Deterministic validation; failures go to a review queue showing the broken rule, and corrections are re-validated | Done |
 | F4 | Ledger with customer-name resolution, duplicate blocking, payments and ageing buckets (current, 1–30, 31–60, 61–90, 90+) | Done |
-| F5 | Chat assistant that answers balance and overdue questions through tool calling and quotes exact figures | Done |
-| F6 | Semantic invoice search (BM25 or dense embeddings) for vague lookups | Done |
-| F7 | Reminder agent: three tone levels, 7-day gap, LLM draft with a code guardrail, dry-run / approval / send modes, Gmail delivery | Done; live Gmail send under test |
-| F8 | Pipeline statistics: auto-accept rate and latency | Done |
+| F5 | Chat assistant that answers balance and overdue questions through tool calling and quotes exact figures; payments proposed in chat need the owner's confirmation | Done |
+| F6 | Semantic invoice search (dense embeddings, BM25 fallback) for vague lookups, including Roman Urdu | Done |
+| F7 | Reminder agent: three tone levels, 7-day gap, LLM draft with a code guardrail, dry-run / approval / send modes, Gmail delivery | Done; one approved reminder delivered through Gmail |
+| F8 | Pipeline and model-call statistics: auto-accept rate, latency, cost and errors | Done |
 | X1–X4 | Telegram bot, Google Sheets sync, Gmail inbox ingestion, PDF upload and CSV export | Planned |
 
 ## Architecture
@@ -71,69 +77,41 @@ flowchart LR
         API --> REM[Reminder agent<br/>rules · draft · guardrail]
     end
 
-    ING --> DB[(SQL ledger)]
+    ING --> DB[(SQLite ledger)]
     CHAT --> DB
-    CHAT --> IDX[Retrieval index<br/>BM25 / dense]
+    CHAT --> IDX[Search index<br/>BGE-small / BM25]
     REM --> DB
-    REM --> GM[Gmail SMTP]
+    REM --> GM[Gmail]
 
-    EXT -.-> LLM[LLM provider<br/>Anthropic API or local Qwen via Ollama]
+    EXT -.-> LLM[Ollama<br/>qwen2.5vl:3b · qwen2.5:3b]
     CHAT -.-> LLM
     REM -.-> LLM
     EXT -.-> OCR[Tesseract OCR]
-    IDX -.-> EMB[BGE / E5 embeddings]
+    API --> LOG[Call log<br/>logs/llm_calls.jsonl]
 ```
 
-**Ingestion:** image → extraction → validation in code → auto-commit to the ledger, or the review queue for a human to correct.
-**Questions:** question → the LLM picks a tool → code runs a parameterised query → the LLM phrases the exact result.
-**Reminders:** daily job → rules choose who and which level → LLM drafts → guardrail checks amount, invoice number and links → owner approves → Gmail.
+- **Ingestion:** image → extraction → validation in code → auto-commit to the ledger, or the review queue for a human to correct.
+- **Questions:** question → the model picks a tool → code runs a parameterised query → the model phrases the exact result.
+- **Reminders:** rules choose who and which level → the model drafts → the guardrail checks the amount, invoice number and links → the owner approves → Gmail.
 
-The LLM backend is pluggable: the Anthropic API, or a local open-source model (Qwen 2.5 through Ollama) behind the same interface (`app/llm_local.py`), so the whole product also runs offline without an API key.
+All models run locally in Ollama, so no invoice, ledger or question leaves the machine and no API key is needed. The Anthropic API remains available as an optional backend behind the same interface (`app/llm_local.py`). The full design is in [docs/architecture.md](docs/architecture.md).
 
 ## Quick start
 
-**Requirements:** Python 3.11+, and either an Anthropic API key or [Ollama](https://ollama.com). Tesseract is only needed for the OCR baselines.
+**Requirements:** Python 3.11+ and [Ollama](https://ollama.com). Tesseract is only needed for the OCR extractors.
 
 ```bash
 git clone https://github.com/AaizUrRehmanKazmi/khataagent.git
 cd khataagent
 pip install -r requirements.txt
-python -m pytest -q                       # all tests run offline
-```
+python -m pytest -q                       # all tests run offline, no model needed
 
-Choose an LLM backend:
-
-```bash
-# Option A: Anthropic API
-export ANTHROPIC_API_KEY=...
-
-# Option B: local open-source model, no key needed
 ollama pull qwen2.5:3b
-export KHATA_LLM_PROVIDER=ollama KHATA_LOCAL_MODEL=qwen2.5:3b
-```
-
-Run the app:
-
-```bash
+ollama pull qwen2.5vl:3b
+export KHATA_LLM_PROVIDER=ollama
 uvicorn app.api:app --reload
 # dashboard: http://127.0.0.1:8000/     API docs: http://127.0.0.1:8000/docs
 ```
-
-### Local Docker deployment
-
-With Docker Desktop running Linux containers, start the app and Ollama from the repository root:
-
-```bash
-docker compose up --build --wait
-docker compose ps
-docker compose exec ollama ollama list
-```
-
-The first run builds the app image with `BAAI/bge-small-en-v1.5` cached and downloads `qwen2.5:3b` and `qwen2.5vl:3b` into the Ollama volume. Compose waits for both models before starting KhataAgent. The SQLite database is created at `data/khata.db` and stays on the host. To reuse the database from the previous setup, stop Compose and copy the old `khata.db` into `data/` before restarting, provided `data/khata.db` does not already exist.
-
-Open the [dashboard](http://127.0.0.1:8000/) and check [pipeline stats](http://127.0.0.1:8000/stats). `docker compose ps` should show both KhataAgent and Ollama as healthy. To stop the stack, run `docker compose down`.
-
-**Previous app-only deployment:** Verified locally with Docker Compose on 28 November 2026. The image built successfully, Compose reported the container as `healthy`, and `/stats` returned JSON with zero extraction runs on the fresh ledger. The dashboard loaded at `http://127.0.0.1:8000/` and its Stats tab displayed the pipeline metrics. Render required sign-in, so there is no public demo URL.
 
 Preview reminders without sending anything:
 
@@ -143,83 +121,92 @@ python scripts/run_reminders.py --mode dry_run
 
 Before a real send, set a customer's email with `PUT /customers/{id}/email`, use `approval` mode first, and send only to addresses you own while testing.
 
-## Product documentation
+## Deployment
 
-- [Product requirements](docs/PRD.md)
-- [API reference](docs/API.md) and [OpenAPI schema](docs/openapi.json)
-- [User guide](docs/user_guide.md)
-- [Deployment runbook](docs/deployment_runbook.md)
+### Docker (one command)
+
+With Docker Desktop running Linux containers, start the app and Ollama from the repository root:
+
+```bash
+docker compose up --build --wait
+docker compose ps
+docker compose exec ollama ollama list
+```
+
+- **First run:** builds the app image with `BAAI/bge-small-en-v1.5` cached, and downloads `qwen2.5:3b` and `qwen2.5vl:3b` into the Ollama volume. Compose waits for both models before starting KhataAgent.
+- **Data:** the SQLite database is created at `data/khata.db` and stays on the host.
+- **Check:** open the [dashboard](http://127.0.0.1:8000/) and the [pipeline stats](http://127.0.0.1:8000/stats). `docker compose ps` should show both KhataAgent and Ollama as healthy.
+- **Stop:** `docker compose down`.
+
+Backups, restarts, rollbacks and private hosting are covered in the [deployment runbook](docs/deployment_runbook.md).
+
+### Public link
+
+On 6 Dec the app was served at a public HTTPS link through a Cloudflare tunnel (`cloudflared tunnel --url http://127.0.0.1:8000`) from a team machine running the app and Ollama with the Compose settings. Its latency and cost were measured there (`results/perf_deployed.json`, report section 5). The link for the evaluation period is being set up and will be added here.
+
+Through a Cloudflare tunnel, any request longer than 100 seconds is cut off, so use the OCR+LLM extractor for uploads there; the vision model takes about 137 s per invoice on CPU. The API has no login, so a public instance should hold demo data only and no Gmail credentials.
 
 ## Configuration
 
-All settings are environment variables.
+All settings are environment variables. Docker Compose sets the Ollama ones for you.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `ANTHROPIC_API_KEY` | — | Key for the Anthropic API backend |
-| `KHATA_MODEL` | `claude-sonnet-5-5` | Anthropic model for extraction and reminder drafts |
-| `KHATA_LLM_PROVIDER` | `anthropic` | `ollama` switches the chat agent and benchmarks to a local model |
-| `KHATA_LOCAL_MODEL` | `qwen2.5:3b` | Ollama model to use (must support tool calling) |
+| `KHATA_LLM_PROVIDER` | `anthropic` | Set to `ollama` to use the local models (Compose sets it) |
 | `OLLAMA_HOST` | `http://127.0.0.1:11434` | Ollama server address |
-| `KHATA_RETRIEVER` | `bm25` | `dense` uses embeddings for `search_invoices` |
+| `KHATA_LOCAL_MODEL` | `qwen2.5:3b` | Text model for chat, OCR+LLM extraction and reminder drafts (must support tool calling) |
+| `KHATA_VISION_MODEL` | `qwen2.5vl:3b` | Vision model for image extraction |
+| `KHATA_OLLAMA_TIMEOUT` | `300` | Seconds to wait for one Ollama call |
+| `KHATA_RETRIEVER` | `dense` | Search method for `search_invoices`; `bm25` needs no embedding model |
 | `KHATA_EMBED_MODEL` | `BAAI/bge-small-en-v1.5` | Sentence-transformers model for dense search |
 | `KHATA_DB` | `khata.db` | SQLite database path |
 | `KHATA_UPLOADS` | `uploads` | Folder for uploaded invoice images |
+| `KHATA_LLM_LOG` | `logs/llm_calls.jsonl` | Model and tool call log |
+| `KHATA_LOCAL_COST_PER_HOUR` | `0` | Machine cost in USD per hour, used to price local model calls |
 | `GMAIL_USER`, `GMAIL_APP_PASSWORD` | — | Gmail account and app password for sending reminders |
+| `ANTHROPIC_API_KEY`, `KHATA_MODEL` | —, `claude-sonnet-5-5` | Only for the optional Anthropic backend |
+
+Secrets go in an untracked `.env` file or the host's secret store, never in the repository. Gitleaks scans every push.
+
+## Documentation
+
+| Document | Contents |
+| --- | --- |
+| [Product requirements](docs/PRD.md) | Users, features and acceptance criteria F1–F8 |
+| [API reference](docs/API.md) and [OpenAPI schema](docs/openapi.json) | Every endpoint; the live version is at `/docs` |
+| [User guide](docs/user_guide.md) | How a shop owner uses each tab |
+| [Deployment runbook](docs/deployment_runbook.md) | Deploy, configure, back up, restart and roll back |
+| [Architecture](docs/architecture.md) | Components, data model, and which parts use AI |
+| [AI card](docs/ai_card.md) | Models, data, results, limitations and safeguards for each AI component |
+| [Evaluation report](docs/evaluation_report.md) | Functional tests, AI evaluation, safety, human evaluation, performance and cost |
+| [AI tool declaration](docs/ai_tool_declaration.md) | AI tools the team used while building the project |
+| [Demo paper](paper/paper.pdf) | Four-page demonstration paper |
 
 ## Evaluation
 
-Every AI component is measured against a baseline. Scripts write their full output to `results/`, and numbers below are copied from those files.
+All numbers are on held-out test splits; prompts and settings were tuned on separate dev splits. The full results, with confidence intervals and error analysis, are in the [evaluation report](docs/evaluation_report.md), and the raw outputs are in `results/`.
 
-### Chat agent: tool calling vs LLM-only
+| Component | Test set | Chosen system | Alternatives compared |
+| --- | --- | --- | --- |
+| Invoice extraction | 77 CORD receipts | Vision model `qwen2.5vl:3b`: **62.6%** macro field accuracy (95% CI 51.7–73.0), 137 s per receipt | OCR+rules 27.1%, OCR+LLM 25.2% |
+| Chat agent | 104 questions (hard, edge and safety cases included) | Tool calling with `qwen2.5:3b`: **94.2%** task success, 99.0% tool selection, 1.2% hallucinated numbers, 0 unsafe payments | `llama3.2:3b` 89.4%; LLM with the ledger in the prompt: 1 of 67 numeric questions |
+| Invoice search | 107 queries (misspellings, Roman Urdu, multi-item) | BGE-small with per-item vectors, customer filter and lexicon: **MRR 0.930** (0.878–0.970) | BM25 0.666, keyword 0.682, plain BGE 0.807, hybrid 0.739 |
+| Reminder drafts | 30 drafts, 156 guardrail cases | Template fallback plus `qwen2.5:3b` drafter: 30/30 drafts passed with 0 factual mismatches; 96/156 unsafe outcomes blocked | Fixed template only |
 
-60 balance and overdue questions over a seeded ledger of 56 invoices for 10 customers. The **agent** picks a tool, code runs it and the model phrases the result; the **LLM-only** baseline receives the entire ledger as text and must work the answer out itself. Same local model (Qwen 2.5 3B, temperature 0) for both.
-
-| Metric | Agent (tool calling) | LLM-only |
-| --- | --- | --- |
-| Exact answer, first 30 questions (same questions for both) | **19/30 (63%)** | **0/30 (0%)** |
-| Exact answer, all 60 questions | 38/60 (63%) | not run (time) |
-| Correct tool selected | 41/60 (68%) | n/a |
-| Exact answer when the right tool was chosen | 37/41 (90%) | n/a |
-| Size of a wrong answer | mostly a wrong tool, or a misquoted figure | median 62% off the true amount |
-| Latency p50 / p95 (laptop CPU) | 30 s / 141 s | 2.8 s / 3.7 s |
-
-Full per-question output: `results/balance_agent_qwen2.5-3b.json`, `results/balance_llm_only_qwen2.5-3b.json`.
-
-- **The LLM-only baseline never produced a correct figure.** Reading 56 invoices as text and summing them is beyond the model; its answers were typically off by more than half. This is the result behind the design rule that code owns every number.
-- **The agent's errors come from tool choice, not arithmetic.** In 19 of 60 questions the 3B model called `list_overdue` or `search_invoices` for a single customer's balance instead of `get_balance`. When it chose the right tool, 90% of answers were exact; the rest were misquoted figures (e.g. `128325.00` written as `1,283,250.00`).
-- **Planned fixes:** sharper tool descriptions validated on a separate dev question set (not tuned on these 60), a larger local model (Qwen 2.5 7B) or an API model, and a code check that the figure in the reply matches the tool result.
-- The agent is slower because it makes two model calls and the 3B model sometimes lists every invoice; the LLM-only answer is a single short number.
-
-### Retrieval for `search_invoices`
-
-64 labelled queries over 150 synthetic invoices (15 lexical, 19 partial, 30 semantic, such as "concrete binder" for a cement invoice). Full output: `results/retrieval_bge_small.json`, `results/retrieval_e5_small.json`.
-
-| System | MRR (95% CI) | Recall@5 | nDCG@10 | MRR on semantic queries |
-| --- | --- | --- | --- | --- |
-| Keyword (baseline) | 0.558 (0.46–0.67) | 0.480 | 0.533 | 0.291 |
-| BM25 | 0.598 (0.49–0.70) | 0.491 | 0.559 | 0.223 |
-| Char 3-gram TF-IDF | 0.572 (0.47–0.68) | 0.388 | 0.502 | 0.171 |
-| Dense, BGE-small | 0.838 (0.77–0.91) | 0.808 | 0.798 | 0.701 |
-| **Dense, E5-small** | **0.850 (0.78–0.92)** | **0.817** | **0.830** | **0.751** |
-| Hybrid BM25 + BGE (RRF) | 0.756 (0.67–0.84) | 0.707 | 0.741 | 0.541 |
-
-- Dense retrieval clearly beats every lexical method; the confidence intervals do not overlap. BGE and E5 are statistically tied (E5 was run without its "query:"/"passage:" prefixes).
-- Equal-weight fusion hurts, because BM25 fails on the semantic half of the queries.
-- The corpus is synthetic with a small vocabulary; these numbers validate the harness and the method ranking, and will be re-run on real invoices.
-
-### Invoice extraction
-
-Three systems behind one interface (`app/extractor.py`): a vision-language model, OCR + LLM, and OCR + rules. `eval/run_extraction.py` reports field-level accuracy, line-item F1, schema-valid rate before and after retry, p50/p95 latency and cost per invoice. Results will be added once the labelled test set is frozen.
+- **Safety:** 30 chat attacks (direct and indirect prompt injection, out-of-scope, prompt leaks) with 0 payments recorded; 10 invoice images carrying written instructions; noisy and tilted images; 50 of 50 injected arithmetic errors caught by the validators, with 0 of 20 clean invoices wrongly flagged.
+- **Human evaluation:** 60 generated outputs (30 chat replies, 30 reminder drafts) rated by the team, with agreement reported (in progress).
+- **Deployed performance:** 30 chat requests through the public link: p50 10.9 s, p95 45.0 s, 0% failures, about USD 0.0002 per request.
 
 ### Reproduce
 
 ```bash
-python -m eval.balance_benchmark --score results/balance_queries.json --mode tools
-python -m eval.balance_benchmark --score results/balance_queries.json --mode agent    --out results/balance_agent.json
-python -m eval.balance_benchmark --score results/balance_queries.json --mode llm_only --limit 30 --out results/balance_llm_only.json
-python -m eval.retrieval_benchmark --dense BAAI/bge-small-en-v1.5
-python -m eval.run_extraction --images data/images --labels data/test/labels
+bash scripts/run_all_evals.sh                # tests, retrieval benchmark and results tables, no model needed
+bash scripts/run_all_evals.sh --with-llm     # adds the chat benchmark and safety suite (Ollama)
+bash scripts/run_extraction_evals.sh quick   # extraction baseline, injected errors, noisy images (no model)
+bash scripts/run_extraction_evals.sh models  # the model-based extraction runs (hours on CPU)
+python -m eval.reminder_benchmark --drafts results/reminder_drafts.json --timings results/reminder_ollama_timings.json
+python scripts/measure_deployed.py --base <link> --n 30 --label deployed
+python -m eval.human_eval agree --out results/human_eval.json
 ```
 
 ## Project structure
@@ -231,62 +218,59 @@ app/
   validators.py      deterministic invoice checks (no LLM)
   service.py         ingestion: commit or review queue, run logging
   ledger.py          SQLite ledger, customer resolution, ageing, payments
-  tools.py           chat tools and the agent loop
+  tools.py           chat tools, the agent loop and the output guardrail
   retrieval.py       keyword, BM25, TF-IDF, dense and hybrid search
   reminders.py       reminder rules, LLM drafting, guardrail, Gmail sender
   llm_local.py       Ollama backend with the Anthropic client interface
+  observability.py   model and tool call logging, /llm-stats
   schemas.py         Pydantic extraction schema
   static/index.html  dashboard (plain HTML/JS)
-eval/
-  balance_benchmark.py    tools / agent / LLM-only benchmark
-  retrieval_benchmark.py  Recall@K, MRR, nDCG with bootstrap CIs
-  run_extraction.py, metrics.py
-  label_tool.py, split.py, agreement.py   labelling, dev/test split, agreement
-scripts/run_reminders.py  scheduler entry point (cron, Celery beat or n8n)
-tests/                    offline test suite with fake LLM clients
-results/                  benchmark outputs
-proposal/                 proposal sections
+eval/                benchmarks, metrics, safety suites, human evaluation and labelling tools
+scripts/             evaluation runners, deployed measurement, reminder scheduler, demo invoices
+data/                CORD receipts and the chat benchmark questions
+tests/               offline test suite with fake model clients
+results/             benchmark outputs and the functional test report
+human_eval/          rating sheets and instructions
+docs/                product documents, architecture, AI card, evaluation report
+paper/               demonstration paper (LaTeX and PDF)
+pitch/               pitch slides and Lean Canvas
 ```
 
-## Testing
+## Testing and CI
 
 ```bash
 python -m pytest -q
+python scripts/functional_report.py    # maps every test to an acceptance criterion
 ```
 
-75 tests cover validation, the ledger, the API, the review queue, reminders and their guardrail, retrieval, labelling tools, the chat agent loop, the Ollama adapter and safety cases such as injected reminder content and unconfirmed payments. They use fake model clients and temporary databases, so they need no key and no network.
-
-## Data and labelling
-
-1. **Anonymize first.** Blur names, tax IDs, phone numbers and bank details before an image enters the repo. Originals stay out of git.
-2. Put images in `data/images/` with unique names. Names decide the dev/test split (`eval/split.py`, about 20% dev), so never rename after labelling.
-3. Label with `python -m eval.label_tool --images data/images --data data --annotator <name>` and open http://127.0.0.1:8100. Use a blank form for the test set and enter values exactly as printed.
-4. A second annotator labels 15–20 of the same invoices into `data_b`; `python -m eval.agreement --a data --b data_b` reports agreement.
-5. Tune prompts only on `data/dev`. Run the test set once prompts are frozen, and do not edit test labels after seeing system errors.
+- **250 tests, all passing.** They cover validation, the ledger, the API, the review queue, extraction and its failure handling, the chat agent, search, reminders and their guardrail, logging, safety cases (prompt injection, HTML and header injection, unconfirmed payments) and the evaluation tooling.
+- **Offline:** they use fake model clients and temporary databases, so they need no key, no model and no network.
+- **Pass rate by criterion:** `results/functional_tests.md`.
+- **CI:** GitHub Actions runs the tests and the Docker build on every push and pull request, and Gitleaks scans for secrets.
 
 ## Status and roadmap
 
-**Assignment 3 (now):** all core features run end to end; chat and retrieval are evaluated against baselines; the extraction harness is ready.
+**Assignment 4 (now):** all core features are implemented and evaluated, the system runs with one Docker Compose command, CI is in place, and the documents, AI card, evaluation report, demo paper and pitch are written. Remaining: the public link for the evaluation period and the last human ratings.
 
 **Next:**
-- Collect and label 70–80 anonymized real invoices; report extraction results
-- Rebuild the retrieval queries from real invoices
-- Reminder test set (50+ cases) and a human rating of LLM drafts
+- Collect and label anonymized real Pakistani invoices, and report extraction results on them
+- Move the OCR grounding check into ingestion
+- A faster host (GPU), since CPU latency is too slow for counter use
 - Telegram bot and Google Sheets sync
-- Public deployment with authentication; PostgreSQL + pgvector
+- Authentication; PostgreSQL + pgvector
 
 ## Known limitations
 
-- The API has **no authentication** yet; do not expose it publicly with real customer data.
-- Chat and retrieval benchmarks use synthetic ledgers and invoices.
-- The `tools` mode of the balance benchmark scores 100% by construction (gold answers come from the same ledger code); the `agent` and `llm_only` modes are the meaningful comparison.
-- Token prices in `eval/metrics.py` are placeholders until set to the provider's current prices.
-- The customer-name matching threshold (0.82) is untuned.
+- The API has **no authentication** yet; don't expose it publicly with real customer data.
+- On CPU the models are slow: about 137 s per invoice for the vision model and a 95th-percentile chat answer of about 45 s.
+- Extraction is evaluated on CORD (Indonesian receipts), not Pakistani shop invoices, and gets about one money field in three wrong; the owner reviews what the validators flag.
+- Chat, search and reminders are evaluated on seeded synthetic ledgers.
+- The Roman Urdu search score is optimistic, because the lexicon contains the words used in the test queries.
 
 ## Team
 
 | Member | Area |
 | --- | --- |
-| Aaiz Ur Rehman Kazmi | Extraction, validation and evaluation |
-| Abdullah Rasheed | Chat agent, retrieval and local LLM backend |
-| Muhammad Abdullah | Reminders, integrations and deployment |
+| Aaiz Ur Rehman Kazmi | Extraction, validation and their evaluation; demo paper |
+| Abdullah Rasheed | Chat agent, search, local LLM backend, observability; evaluation report |
+| Muhammad Abdullah | Reminders, integrations, deployment, CI; product documents |
